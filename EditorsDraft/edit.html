@@ -325,7 +325,7 @@ This specification is divided into three main sections:
 
 1. **Introduction** - provides a broad definition of Route Guide data and goals for this specification
 2. **Data Model** - a data model that maps the key concepts to some standard vocabularies
-3. **Worked Example** - in order to ground the specification and illustrate its application, an extensive worked example (The Avebury Archaeology Walk) is provided.
+3. **Worked Example** - in order to ground the specification and illustrate its application, an extensive worked example (The Wildlife Walk at Attingham Park) is provided.
 
   </section>
 
@@ -458,7 +458,7 @@ This specification provides three properties for identifying resources:
  indexing opportunity data <em class="rfc2119">SHOULD</em> use this as the unique identifier for the resource
 * [schema:url](https://schema.org/url) - provides a link to a public web page about the resource. Further machine-readable metadata
 <em class="rfc2119">MAY</em> be discoverable from that web page. Applications <em class="rfc2119">MUST</em> be able to use this URL as a means for providing users with a link to more information about a resource
-* [schema:identifier](https://schema.org/identifier) - provides a means of sharing other identifiers for a resource, e.g. a company or registration number for an Organization, or an internal identifier for an Event. Other public identifiers can be via a [schema:PropertyValue](https://schema.org/PropertyValue). Applications <em class="rfc2119">MAY</em> use this
+* [schema:identifier](https://schema.org/identifier) - provides a means of sharing other identifiers for a resource, e.g. a company or registration number for an Organization, or an internal identifier for an Event. Other public identifiers can be provided via a [schema:PropertyValue](https://schema.org/PropertyValue). Applications <em class="rfc2119">MAY</em> use this
 as a unique identifier for the resource, if there is no `@id` available.
 
 In short, the `@id` property provides a unique global identifier, while the `schema:url` provides a means to provide a link to
@@ -616,7 +616,7 @@ Note that `RouteGuide` is a subclass of [`schema:CreativeWork`](https://schema.o
 |[rt:accessibiltyDescription](https://openactive.io/accessibilityDescription)|RECOMMENDED|Array of [schema:Text](https://schema.org/Text)|e.g. 'wheelchair friendly', 'hearing loop'|
 |[rt:gradient](https://openactive.io/gradient)|RECOMMENDED|[rt:RouteGradient](https://openactive.io/RouteGradient)||
 |[rt:surface](https://openactive.io/surface)|RECOMMENDED|Array of [schema:Text](https://schema.org/Text)|Should be drawn from the values "Gravel", "Paved", "Bare Earth or Bedrock", "Short Vegetation", "Rough Vegetation or Crop", "Hard Surface (Stoney)", "Hard Surface (Sealed)", or "Boardwalk or Timber".|
-|[rt:routeDifficulty](https://openactive.io/routeDifficulty)|OPTIONAL|Array of [rt:RouteDifficulty](https://openactive.io/RouteDifficulty)|Although typically only one `RouteDiffulty` is expected, Routes suitable for more than one kind of activity (e.g., walking and horse-riding) may require multiple values here.|
+|[rt:routeDifficulty](https://openactive.io/routeDifficulty)|OPTIONAL|Array of [rt:RouteDifficulty](https://openactive.io/RouteDifficulty)|Although typically only one `RouteDifficulty` is expected, Routes suitable for more than one kind of activity (e.g., walking and horse-riding) may require multiple values here.|
 |[rt:geoPath](https://openactive.io/geoPath)|RECOMMENDED|Array of [schema:Map](https://schema.org/Map)|REQUIRED if no mapImage is provided. URL MUST resolve to a file in a format that natively supports geo encoding, e.g. geoJSON or GPX|
 |[rt:mapImage](https://openactive.io/mapImage)|OPTIONAL|Array of [schema:Map](https://schema.org/Map)|REQUIRED if no geoPath is provided.|
 |[oa:category](https://openactive.io/category)|OPTIONAL|Array of [schema:Text](https://schema.org/Text) or [skos:Concept](https://www.w3.org/2009/08/skos-reference/skos.html#Concept)|e.g. "pushchair-friendly", "family", "forest walk"|
@@ -624,14 +624,14 @@ Note that `RouteGuide` is a subclass of [`schema:CreativeWork`](https://schema.o
 |[schema:amenityFeature](https://schema.org/amenityFeature)|RECOMMENDED|Array of [schema:LocationFeatureSpecification](https://schema.org/LocationFeatureSpecification)|e.g., “Parking”, “Toilets”. Where an `amenityFeature` may be modelled as a feature either of `RouteGuide` or of a `RoutePoint`, preference should be given to the `RoutePoint` (that is to say, to the more-specific level of modelling). For further guidance on modelling amenities, see [Describing Amenities](https://www.openactive.io/modelling-opportunity-data/#describing-amenities) in the [Opportunity Specification](https://www.openactive.io/modelling-opportunity-data/)|
 |[rt:isLoop](https://openactive.io/isLoop)|OPTIONAL|Boolean|Whether the route returns to its point of origin|
 |[rt:isMaintained](https://openactive.io/isMaintained)|OPTIONAL|Boolean|Indicates whether the Route is actively maintained by e.g. a landowner or charitable organisation. Typically does not apply to urban Routes.|
-|[rt:isMaintainedBy](https://openactive.io/isMaintainedBy)|OPTIONAL|[schema:Person](https://schema.org/Person) or [schema:Organization](https://schema.org/Organization)|The Organization or or Person responsible for maintaining the Route. MUST NOT have a value if isMaintained is 'false'.|
+|[rt:isMaintainedBy](https://openactive.io/isMaintainedBy)|OPTIONAL|[schema:Person](https://schema.org/Person) or [schema:Organization](https://schema.org/Organization)|The Organization or Person responsible for maintaining the Route. MUST NOT have a value if isMaintained is 'false'.|
 |[rt:riskInformation](https://openactive.io/riskInformation)|RECOMMENDED|Array of [rt:RouteRiskAdvisory](https://openactive.io/RouteRiskAdvisory)||
 |[rt:legalAdvisory](https://openactive.io/legalAdvisory)|RECOMMENDED|Array of [rt:RouteLegalAdvisory](https://openactive.io/RouteLegalAdvisory)||
 |[rt:routeAccessRestriction](https://openactive.io/routeAccessRestriction)|OPTIONAL|Array of [rt:RouteAccessRestriction](https://openactive.io/RouteAccessRestriction)|Restrictions on or obstacles to use of the route|
 |[rt:suggestedEquipment](https://openactive.io/suggestedEquipment)|OPTIONAL|Array of [schema:Text](https://schema.org/Text)|Items users of the Route are advised to bring. For Routes intended for novice use, advice on footwear, bicycle frame, etc. may not be out of place here.|
 |[schema:image](https://schema.org/image)|OPTIONAL|Array of [schema:ImageObject](https://schema.org/ImageObject)|Images of the Route.|
 |[schema:review](https://schema.org/review)|OPTIONAL|Array of [schema:Review](https://schema.org/Review)|User-submitted ratings of the Route.|
-|[schema:contactPoint](https://schema.org/contactPoint)|RECOMMENDED|[schema:ContactPoint](https://schema.org/ContactPoint)|Contact details for those responsible for managing and maintaining the Route. While data-publishers may of course use any attriibutes of `schema:contactPoint` they judge useful, `ContactPoint.telephone`, `ContactPoint.email` and `ContactPoint.url` should be provided as a minimum.|
+|[schema:contactPoint](https://schema.org/contactPoint)|RECOMMENDED|[schema:ContactPoint](https://schema.org/ContactPoint)|Contact details for those responsible for managing and maintaining the Route. While data-publishers may of course use any attributes of `schema:contactPoint` they judge useful, `ContactPoint.telephone`, `ContactPoint.email` and `ContactPoint.url` should be provided as a minimum.|
 |[rt:userGeneratedContent](https://openactive.io/userGeneratedContent)|OPTIONAL|Array of [schema:CreativeWork](https://schema.org/CreativeWork)|Links to user-generated content, such as e.g. images or descriptions of the Route, video or path-recordings of their traversal of the Route, etc. If this field is populated, it is recommended that the data-publisher have some means of filtering and otherwise curating user-generated content prior to publication.|
 |[schema:isBasedOn](https://schema.org/isBasedOn)|RECOMMENDED|Array of [rt:RouteGuide](https://openactive.io/RouteGuide)|Provides a means of linking back to the `RouteGuide`s originating site and providing context. See [Describing `RouteGuide` Provenance](#describing-routeguide-provenance-schema-isbasedon), below.|
 |[rt:isJoinableThroughoutLength](https://openactive.io/isJoinableThroughoutLength)|OPTIONAL|[schema:Boolean](https://schema.org/Boolean)|Indicates whether or not it is possible to join the Route at every point along its length - for instance, as in most urban streets and roads. In cases where joining the Route is only possible at selected points (as for instance in many rural Routes with restricted public thoroughfares), these should be modelled using `RoutePoint`s. Defaults to `false`.|
@@ -674,7 +674,7 @@ Such points, for the purpose of describing Routes, are a specialisation and exte
 |[schema:name](https://schema.org/name)|OPTIONAL|[schema:Text](https://schema.org.Text)||
 |[schema:geo](https://schema.org/geo)|OPTIONAL|[schema:GeoCoordinates](https://schema.org/GeoCoordinates)|The geographic co-ordinates, specified as a latitude and longitude of a Place|
 |[rt:isAccessPoint](https://openactive.io/isAccessPoint)|OPTIONAL|[schema:Boolean](https://schema.org/Boolean)|Whether or not it is possible to join the Route as a whole at this point.|
-|[rt:isRecommendedAccessPoint](https://openactive.io/isRecommendedAccessPoint)|OPTIONAL|[schema:Boolean](https://schema.org/Boolean)|Whether or not it is recommended to join the Route as a whole at this point, because of e.g. particular amentities at this point, or because the `RouteGuide` has been specifically tailored to facilitate this particular experience of it. On `RouteGuide` `startPoint` and `endPoint` attributes this defaults to `true`; otherwise it defaults to `false`.|
+|[rt:isRecommendedAccessPoint](https://openactive.io/isRecommendedAccessPoint)|OPTIONAL|[schema:Boolean](https://schema.org/Boolean)|Whether or not it is recommended to join the Route as a whole at this point, because of e.g. particular amenities at this point, or because the `RouteGuide` has been specifically tailored to facilitate this particular experience of it. On `RouteGuide` `startPoint` and `endPoint` attributes this defaults to `true`; otherwise it defaults to `false`.|
 |[rt:mapReference](https://openactive.io/mapReference)|OPTIONAL|Array of [rt:MapReference](https://openactive.io/MapReference)||
 |[rt:transportNote](https://openactive.io/transportNote)|OPTIONAL|Array of [rt:TransportNote](https://openactive.io/TransportNote)|Information about how to reach the `RoutePoint`.|
 |[schema:headline](https://schema.org/headline)|OPTIONAL|[schema:Text](https://schema.org/Text)|A short summary description of the RoutePoint, for use as a tagline or preview.|
@@ -834,7 +834,7 @@ To avoid potential confusion between absence of risk information and absence of 
 
 <div class="note" title="Modelling COVID-19 risk">
 <p>
-Data publishers should be aware that the legal and/or recommended use of recreational trails can be affected by COVID-19-related restrictions - as in cases where groups above a certain size or composed of more than one social 'bubble' are involved. Publishers should accoordingly take care to ensure that such constraints are reflected in their Risk Advisories, and provide links to the most current guidance where possible. E.g.,
+Data publishers should be aware that the legal and/or recommended use of recreational trails can be affected by COVID-19-related restrictions - as in cases where groups above a certain size or composed of more than one social 'bubble' are involved. Publishers should accordingly take care to ensure that such constraints are reflected in their Risk Advisories, and provide links to the most current guidance where possible. E.g.,
 </p>
 <code>
 {
@@ -850,7 +850,7 @@ Data publishers should be aware that the legal and/or recommended use of recreat
 |Property|Status|Type|Notes|
 |--- |--- |--- |--- |
 |@type|REQUIRED|String|"RouteRiskAdvisory"|
-|[rt:identifiedRisk](https://openactive.io/identifiedRisk)|OPTIONAL|[schema:Text](https://schema.org/Text)|e.g., "crime incidence","harrassment reported", "shared with heavy traffic"|
+|[rt:identifiedRisk](https://openactive.io/identifiedRisk)|OPTIONAL|[schema:Text](https://schema.org/Text)|e.g., "crime incidence","harassment reported", "shared with heavy traffic"|
 |[rt:riskModifiers](https://openactive.io/riskModifiers)|OPTIONAL|Array of [schema:Text](https://schema.org/Text)|Contextual factors influencing identifiedRisks, e.g. "time of day", "season"|
 |[rt:riskMitigators](https://openactive.io/riskMitigators)|OPTIONAL|Array of [schema:Text](https://schema.org/Text)|Contextual factors reducing identifiedRisks, e.g. "guardrails provided", "well-lit"|
 |[rt:riskDescription](https://openactive.io/riskDescription)|RECOMMENDED|[schema:Text](https://schema.org/Text)||
@@ -1024,7 +1024,7 @@ The `schema:CreativeWork` model is extremely flexible, and implementers are enco
 |--- |--- |--- |--- |
 |@type|REQUIRED|String|"CreativeWork"|
 |[schema:creator](https://schema.org/creator)|RECOMMENDED|[Person](http://schema.org/Person)|The individual, howsoever identified (e.g. full name, user handle), responsible for creating the content.|
-|[schema:accountablePerson](http://schema.org/accountablePerson)|RECOMMENDED|[Person](http://schema.org/Person)|In the context of user-generated content, the `accountablePerson` is the editor, curator, or reviewer who approves and if necessary edits the user-contented submissions prior to publication.|
+|[schema:accountablePerson](http://schema.org/accountablePerson)|RECOMMENDED|[Person](http://schema.org/Person)|In the context of user-generated content, the `accountablePerson` is the editor, curator, or reviewer who approves and if necessary edits the user-contributed submissions prior to publication.|
 |[schema:spatialCoverage](https://schema.org/spatialCoverage)|REQUIRED|`schema:Place`|The spatialCoverage of a CreativeWork indicates the place(s) which are the focus of the content - typically, in this context, the location of the Route, or points along it.|
 |[schema:associatedMedia](https://schema.org/spatialCoverage)|REQUIRED|`schema:MediaObject`|The video, photograph, or other digital object contributed by the user.|
 
@@ -1038,7 +1038,7 @@ To assist users and curators, it is therefore RECOMMENDED to provide links back 
 |--- |--- |--- |--- |
 |`@type`|REQUIRED|String|`CreativeWork`|
 |[schema:publisher](https://schema.org/publisher)|REQUIRED|[schema:Organization](https://schema.org/Organization) of [schema:Person](https://schema.org/Person)|The Organization or Person originally providing the information about the Route|
-|[schema:url](https://schema.org/url)|RECOMMENDED|[schema:URL](https://schema.org/URL)|Link to a webpage displaying the `RouteGuide`. For a more precise semantics linking the `RouteGuide` to its originating site, see `isBasedOn`, beloow.|
+|[schema:url](https://schema.org/url)|RECOMMENDED|[schema:URL](https://schema.org/URL)|Link to a webpage displaying the `RouteGuide`. For a more precise semantics linking the `RouteGuide` to its originating site, see `isBasedOn`, below.|
 |[rt:version](https://openactive.io/version)|RECOMMENDED|[schema:Date](https://schema.org/Date) or [schema:DateTime](https://schema.org/DateTime)|The date upon which this `RouteGuide` information was harvested from the providing `schema:publisher`|
 |[schema:description](https://schema.org/description)|OPTIONAL|[schema:Text](https://schema.org/Text)|Any further relevant information relevant to previous publications of the `RouteGuide` - e.g., any paper publications that might exist, etc.|
 
@@ -1345,7 +1345,7 @@ These new requirements might result in:
 
 * submission of proposals to the OpenActive Community Group for revisions to this
 specification
-* creation of new specifications that support the needs fo specific types of publisher.
+* creation of new specifications that support the needs of specific types of publisher.
 For example a group of publishers might wish to define a detailed specification for
 describing the characteristics of cycle tracks
 * creation of bespoke properties that support the needs of a specific publisher
