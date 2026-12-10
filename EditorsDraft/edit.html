@@ -257,7 +257,7 @@ In the course of development, it has become apparent that the requirements for d
 
 ### Support a wide variety of users
 
-The purpose of the OpenActive initiative is to increase participation in physical activity, particularly amongst those who are currently less active than they would like to be due to barriers of access or enjoyment. Issues of accessibility, safety, and amenities accordingly play an large role in the specification. Though it may be the case that few publishers can currently populate all accessibility and safety fields with sufficient data, the model is deliberately designed prospectively, to support rich modelling in these areas and guide future data-gathering (see 'continuous curation', above).
+The purpose of the OpenActive initiative is to increase participation in physical activity, particularly amongst those who are currently less active than they would like to be due to barriers of access or enjoyment. Issues of accessibility, safety, and amenities accordingly play a large role in the specification. Though it may be the case that few publishers can currently populate all accessibility and safety fields with sufficient data, the model is deliberately designed prospectively, to support rich modelling in these areas and guide future data-gathering (see 'continuous curation', above).
 
 ### Be agnostic to formats and APIs
 
@@ -294,7 +294,7 @@ For further information, see the [Realtime Paged Data Exchange 1.0](https://www.
 Note one specific implication of publishing RouteGuide data is that:
 
 1. The `lastModfied` attribute **must** be populated
-1. It's value **must** be made available as a Unix 'epoch' value in the `modified` attribute of the RPDE wrapper.
+1. Its value **must** be made available as a Unix 'epoch' value in the `modified` attribute of the RPDE wrapper.
 
 ### The Activity List
 
@@ -309,7 +309,7 @@ Various sub-classes of these top-level concepts may also be appropriate.
 
 ### Modelling Opportunity Data
 
-In cases where a recreational route serves as the site of some planned group activity, this recreational route is best modelled using the `routeGuide` property of the `Event` class, as outlined in the current Modelling Opportunity Data[Editors Draft](https://www.openactive.io/modelling-opportunity-data/EditorsDraft/).
+In cases where a recreational route serves as the site of some planned group activity, this recreational route is best modelled using the `routeGuide` property of the `Event` class, as outlined in the current Modelling Opportunity Data [Editors Draft](https://www.openactive.io/modelling-opportunity-data/EditorsDraft/).
 
 The `RouteGuide` data object itself may be fully represented as the value of this property. Alternatively, it may be populated by a URL that resolves to such a data object.
 
@@ -317,7 +317,7 @@ The `RouteGuide` data object itself may be fully represented as the value of thi
 
 Recreational routes are not normally 'bookable', in the sense that one must reserve access to them at a given time, place, and/or price. In cases where this functionality is required, the `RouteGuide` should normally be modelled as a property of an `Event` (or one of its subclasses), and the `Event` then be treated as the bookable entity.
 
-Modelling booking can be complex. Readers with this use-case in mind are advised to consult both the [Modelling Opportunities Data](https://www.openactive.io/modelling-opportunity-data/EditorsDraft) standard and the [Open Booking API](https://www.openactive.io/open-booking-api/EditorsDraft/) standard documentation in detail
+Modelling booking can be complex. Readers with this use-case in mind are advised to consult both the [Modelling Opportunity Data](https://www.openactive.io/modelling-opportunity-data/EditorsDraft) standard and the [Open Booking API](https://www.openactive.io/open-booking-api/EditorsDraft/) standard documentation in detail.
 
 ## Structure of this document
 
@@ -355,7 +355,7 @@ square brackets and links to the references section.</dd>
 
 
 <div class="note">
-Notes are in light green boxes with a green left border and with a "Note" header in green. Notes are normative or informative depending on the whether they are in a normative or informative section, respectively.
+Notes are in light green boxes with a green left border and with a "Note" header in green. Notes are normative or informative depending on whether they are in a normative or informative section, respectively.
 </div>
 <pre class="example">
 Examples are in light khaki boxes, with khaki left border, and with a
@@ -412,7 +412,7 @@ The rest of this specification makes use of the following namespaces:
 <div class="note">
 <p>
 In the following sections all referenced terms have been qualified using their namespace prefix. This highlights the
-source vocabulary in which they have been defined. Terms have also been linked to their definitionsrt:/ad.
+source vocabulary in which they have been defined. Terms have also been linked to their definitions.
 </p>
 <p>
 The examples in each section use [[JSON-LD]] syntax and reference the [OpenActive JSON-LD context](https://openactive.io/ns/oa.jsonld) defined by [[OpenActive-Vocabulary]], which is accessible at `https://openactive.io/` when using an `Accept` header that includes `application/ld+json`.
@@ -664,7 +664,7 @@ The first kind of map should populate the `rt:geoPath` property; for the second,
 
 ### Describing Route Points: Start, End, and Of Interest (`rt:RoutePoint`)
 
-Routes are typically characterised by a number of points of special significance along their path. At a minimum, a looping Route will requires at least a single `startPoint` to be usable. Often, however, Routes will also have an `endPoint` and sometimes various other `pointsOfInterest` along the way.
+Routes are typically characterised by a number of points of special significance along their path. At a minimum, a looping Route will require at least a single `startPoint` to be usable. Often, however, Routes will also have an `endPoint` and sometimes various other points of interest (`pointOfInterest`) along the way.
 
 Such points, for the purpose of describing Routes, are a specialisation and extension of Schema.org's  [Place](https://schema.org/Place) type. While all properties defined for [schema:Place](https://schema.org/Place) are thus available to implementers, those listed below are considered to be most applicable to `RouteGuide`s.
 
@@ -679,7 +679,7 @@ Such points, for the purpose of describing Routes, are a specialisation and exte
 |[rt:transportNote](https://openactive.io/transportNote)|OPTIONAL|Array of [rt:TransportNote](https://openactive.io/TransportNote)|Information about how to reach the `RoutePoint`.|
 |[schema:headline](https://schema.org/headline)|OPTIONAL|[schema:Text](https://schema.org/Text)|A short summary description of the RoutePoint, for use as a tagline or preview.|
 |[schema:description](https://schema.org/description)|REQUIRED|[schema:Text](https://schema.org/Text)|A free text description of the RoutePoint.|
-|[schema:amenityFeature](https://schema.org/amenityFeature)|RECOMMENDED|Array of [schema:LocationFeatureSpecification](https://schema.org/LocationFeatureSpecification)|Used to indicate whether specific amenities are available at a location. The value of this property will be an array of [schema:LocationFeatureSpecification](https://schema.org/LocationFeatureSpecification) objects. For examples and further information see ["Describing Amenities"](https://www.openactive.io/modelling-opportunity-data/#describing-amenities) in the Modelling Opportunity Data specification. Other examples of amenties in a `RouteGuide` context might be a cafe or bicycle parking.|
+|[schema:amenityFeature](https://schema.org/amenityFeature)|RECOMMENDED|Array of [schema:LocationFeatureSpecification](https://schema.org/LocationFeatureSpecification)|Used to indicate whether specific amenities are available at a location. The value of this property will be an array of [schema:LocationFeatureSpecification](https://schema.org/LocationFeatureSpecification) objects. For examples and further information see ["Describing Amenities"](https://www.openactive.io/modelling-opportunity-data/#describing-amenities) in the Modelling Opportunity Data specification. Other examples of amenities in a `RouteGuide` context might be a cafe or bicycle parking.|
 |[rt:additionalInformation](https://openactive.io/additionalInformation)|OPTIONAL|Array of [schema:Article](https://schema.org/Article)|Historical, scientific, or any other information providing interesting background detail regarding the RoutePoint.|
 |[rt:userGeneratedContent](https://openactive.io/userGeneratedContent)|OPTIONAL|Array of [schema:CreativeWork](https://schema.org/CreativeWork)|Links to user-generated content, such as e.g. images, video, or descriptions of the RoutePoint, etc. If this field is populated, it is recommended that the data-publisher have some means of filtering and otherwise curating user-generated content prior to publication.|
 |[schema:sameAs](https://schema.org/sameAd)|OPTIONAL|[schema:URL](https://schema.org/URL)|URL of a reference Web page that unambiguously indicates the Place's identity. E.g. the URL of the item's Wikipedia page, Wikidata entry, or official website.|
@@ -860,7 +860,7 @@ Data publishers should be aware that the legal and/or recommended use of recreat
 
 ### Describing Route Restrictions (`rt:RouteAccessRestriction`)
 
-Route Access Restrictions convey information regardihg restrictions on use or access to the Route that arising from reasons other than legal status, e.g., social convention, wildlife protection, or seasonal factors.
+Route Access Restrictions convey information regarding restrictions on use of or access to the Route that arise from reasons other than legal status, e.g., social convention, wildlife protection, or seasonal factors.
 
 |Property|Status|Type|Notes|
 |--- |--- |--- |--- |
@@ -868,7 +868,7 @@ Route Access Restrictions convey information regardihg restrictions on use or ac
 |[rt:routeAccessRestrictionTerm](https://openactive.io/routeAccessRestrictionTerm)|OPTIONAL|[schema:Text](https://schema.org/Text)|e.g. "Routine maintenance", "Closed in deer mating season", "Dogs not allowed"|
 |[schema:description](https://schema.org/description)|RECOMMENDED|[schema:Text](https://schema.org/Text)|Further information regarding the nature of the restriction, in the event that the `routeAccessRestrictionTerm` is not sufficiently clear or full on its own.|
 |[rt:routeAccessRestrictionInformationURL](https://openactive.io/routeAccessRestrictionInformationURL)|OPTIONAL|[schema:URL](https://schema.org/URL)|Should point to further advice about the restriction, e.g. https://canalrivertrust.org.uk/notices/winter|
-|[rt:routeAccessRestrictionTimeSpan](https://openactive.io/routeAccessRestrictionTimeSpan)|OPTIONAL|[schema:Text](https://schema.org/Text)|Brief text indicating when the AccessRestriction applies, e.g, "Winter", "2020-01-01 to 2020-03-31"|
+|[rt:routeAccessRestrictionTimeSpan](https://openactive.io/routeAccessRestrictionTimeSpan)|OPTIONAL|[schema:Text](https://schema.org/Text)|Brief text indicating when the AccessRestriction applies, e.g. "Winter", "2020-01-01 to 2020-03-31"|
 
 <div class="note" title="Legal and access restrictions">
 Note that `RouteAccessRestriction` and `RouteLegalAdvisory` are intended to be orthogonal. That is to say, `RouteLegalAdvisory` is intended to capture **only** the legal status of the route, while `RouteAccessRestriction` encompasses all other access barriers, **excluding** legal restrictions.
@@ -886,7 +886,7 @@ Because the condition and maintenance status of Routes can change over time, it 
 
 ### Segmenting Routes: Routes as a collection of sub-Routes
 
-In practice, Routes are often broken down into a series of smaller units - so that, for instance, a scenic walk may be described in terms of traversals to various landmarks, or a multi-day cycle tour broken down into individual day or half-day progressions. These smaller units are here referred to as __Route Segments__, and they are described by __Route Segment Guide__.
+In practice, Routes are often broken down into a series of smaller units - so that, for instance, a scenic walk may be described in terms of traversals to various landmarks, or a multi-day cycle tour broken down into individual day or half-day progressions. These smaller units are here referred to as __Route Segments__, and they are described by __Route Segment Guides__.
 
 __Route Segment Guides__ are treated, for the purposes of this specification, as essentially identical to __Route Guides__: that is to say, they are themselves simply small __Route Guides__ that happen to fall in a particular sequence and thereby comprise a larger whole.
 
@@ -896,9 +896,9 @@ Route Segment Guides, then, are identical to Route Guides, with the following ex
 
 1. The availability of an OPTIONAL `alternativeSegmentTo` attribute, in cases where the end user has two alternative `Route Segment`s or series thereof (e.g., a short and steep `Segment` alongside a longer, more leisurely, alternative) to complete their journey.
 
-1. Segments MUST NOT themselves contains Segments. That is to say, the `segments` attribute is FORBIDDEN for Route Segment Guides.
+1. Segments MUST NOT themselves contain Segments. That is to say, the `segments` attribute is FORBIDDEN for Route Segment Guides.
 
-1. Because the parent Route Guide can be assumed to convey the necessary information to users, all attributes are OPTIONAL for Route Segment Guides, even those that marked as REQUIRED for Route Guides.
+1. Because the parent Route Guide can be assumed to convey the necessary information to users, all attributes are OPTIONAL for Route Segment Guides, even those that are marked as REQUIRED for Route Guides.
 
 In addition, the following structural constraints apply:
 
@@ -909,7 +909,7 @@ In addition, the following structural constraints apply:
 |Property|Status|Type|Notes|
 |--- |--- |--- |--- |
 |@type|REQUIRED|"RouteSegmentGuide"||
-|[schema:positioon](https://schema.org/position)|RECOMMENDED|Integer|Indicates the presentation order of `Route Segment`s within the parent Route. This ordering should normally be present, except for unusual situations such as e.g., modelling `RouteGuide`s that are otherwise unsegmented but for access points. In cases where `RouteSegmentGroup`s are provided, this property is REQUIRED (See below, [Grouping Route Segments](#grouping-route-segments-rt-routesegmentgroup)).|
+|[schema:position](https://schema.org/position)|RECOMMENDED|Integer|Indicates the presentation order of `Route Segment`s within the parent Route. This ordering should normally be present, except for unusual situations such as e.g., modelling `RouteGuide`s that are otherwise unsegmented but for access points. In cases where `RouteSegmentGroup`s are provided, this property is REQUIRED (See below, [Grouping Route Segments](#grouping-route-segments-rt-routesegmentgroup)).|
 |[schema:alternativeRouteSegmentGuide](https://schema.org/alternativeSegmentTo)|OPTIONAL|Array of schema:URL|An array of `@id` values pointing to Route Segment Guides describing alternative Route Segments that may be taken in preference to the declaring `Segment`.|
 
 <div class="note">
@@ -927,7 +927,7 @@ Given that, for the most part, Route Guides and Route Segment Guides contain the
 
 Modelling here is to be guided by the principle that some properties (e.g., `publisher`, `author`) are relatively generic, and hence heritable downwards from parent Route Guides to their Route Segment Guide children. Others, however, are specific to one level or another (for example, `distance`: the total length of a Route will necessarily be different from that of its individual Segments).
 
-The table below indicates which Route Guide properties should be viewed as inherited, and which not. A 'Yes' value indicates that values for these properties defined on the parent `Route Guide` should be assumed to be shared by and relevant to children, unless values these properties are also declared on the children. `Route Segment Guide`s. A 'No' indicates they should not: the values given at the `Route Guide` level can be assumed to be untrue or inaccurate in relation to individual Segments.
+The table below indicates which Route Guide properties should be viewed as inherited, and which not. A 'Yes' value indicates that values for these properties defined on the parent `Route Guide` should be assumed to be shared by and relevant to children, unless values for these properties are also declared on the children (`Route Segment Guide`s). A 'No' indicates they should not: the values given at the `Route Guide` level can be assumed to be untrue or inaccurate in relation to individual Segments.
 
 |Property|Inherited?|
 |--- |--- |
@@ -991,7 +991,7 @@ In the case of exceptionally lengthy routes (see e.g. ExploreKent's [Elham Valle
 
 ### Providing additional historical, scientific, or cultural information (`schema:Article`)
 
-Many Routes are designed around locations of particular historical, scientific, or cultural interest - or may even link a number of such locations together (as in the case, e.g., of the Canterbury pilgrimate). In such cases, deeper and contextual information in the form of short notes or essays can be central to the visitor experience.
+Many Routes are designed around locations of particular historical, scientific, or cultural interest - or may even link a number of such locations together (as in the case, e.g., of the Canterbury pilgrimage). In such cases, deeper and contextual information in the form of short notes or essays can be central to the visitor experience.
 
 In the context of RouteGuides, such pieces are modelled as [schema:Articles](https://schema.org/Article). While any of the attributes of `schema:Article` are available for modelling purposes, the below are seen as a useful and simple minimum.
 
@@ -1032,15 +1032,15 @@ The `schema:CreativeWork` model is extremely flexible, and implementers are enco
 
 As noted above, `RouteGuide`s are often highly curated, with new information being added by Route maintainers, by users, or by other authors and editors. Because of this, there is a considerable chance of divergence in cases where a single `RouteGuide` has been republished by various organisations or on different websites.
 
-To assist users and curators, it is therefore RECOMMENDED to provide links back to any earlier publications of the `RouteGuide` from which information has been harvested.  Because each earlier publications is also a `RouteGuide`, and hence a [`schema:CreativeWork`], any of the properties characteristic of a `schema:CreativeWork` may be used here. The list below provides a recommended minimum.
+To assist users and curators, it is therefore RECOMMENDED to provide links back to any earlier publications of the `RouteGuide` from which information has been harvested.  Because each earlier publication is also a `RouteGuide`, and hence a [`schema:CreativeWork`](https://schema.org/CreativeWork), any of the properties characteristic of a `schema:CreativeWork` may be used here. The list below provides a recommended minimum.
 
 |Property|Status|Format|Notes|
 |--- |--- |--- |--- |
 |`@type`|REQUIRED|String|`CreativeWork`|
-|[schema:publisher](https://schema.org/publisher)|REQUIRED|[schema:Organization](https://schema.org/Organization) of [schema:Person](https://schema.org/Person)|The Organization or Person originally providing the information about the Route|
-|[schema:url](https://schema.org/url)|RECOMMENDED|[schema:URL](https://schema.org/URL)|Link to a webpage displaying the `RouteGuide`. For a more precise semantics linking the `RouteGuide` to its originating site, see `isBasedOn`, below.|
+|[schema:publisher](https://schema.org/publisher)|REQUIRED|[schema:Organization](https://schema.org/Organization) or [schema:Person](https://schema.org/Person)|The Organization or Person originally providing the information about the Route|
+|[schema:url](https://schema.org/url)|RECOMMENDED|[schema:URL](https://schema.org/URL)|Link to a webpage displaying the `RouteGuide`.|
 |[rt:version](https://openactive.io/version)|RECOMMENDED|[schema:Date](https://schema.org/Date) or [schema:DateTime](https://schema.org/DateTime)|The date upon which this `RouteGuide` information was harvested from the providing `schema:publisher`|
-|[schema:description](https://schema.org/description)|OPTIONAL|[schema:Text](https://schema.org/Text)|Any further relevant information relevant to previous publications of the `RouteGuide` - e.g., any paper publications that might exist, etc.|
+|[schema:description](https://schema.org/description)|OPTIONAL|[schema:Text](https://schema.org/Text)|Any further information relevant to previous publications of the `RouteGuide` - e.g., any paper publications that might exist, etc.|
 
 # Worked Example - The Wildlife Walk at Attingham Park
 
@@ -1228,7 +1228,7 @@ As will be evident from what follows, the intention of the example is not to dem
          "pointofInterest":{
             "@type":"RoutePoint",
             "landmark":"Attingham Deer",
-            "description":"Attingham is home to approximately 250 semi-wild fallow deer, all direct descendents of the fallow deer here at the creation of the Deer Park in 1797. Attingham's last lord Thomas was particularly fond of the deer and fed them daily, with special favourites eating from his hand. Family activity: during the winter you can watch the deer being fed at 2pm on Saturdays, Sundays and every day in the Christmas and half term school holidays (except 25 December).",
+            "description":"Attingham is home to approximately 250 semi-wild fallow deer, all direct descendants of the fallow deer here at the creation of the Deer Park in 1797. Attingham's last lord Thomas was particularly fond of the deer and fed them daily, with special favourites eating from his hand. Family activity: during the winter you can watch the deer being fed at 2pm on Saturdays, Sundays and every day in the Christmas and half term school holidays (except 25 December).",
             "category":[
                "Wildlife"
             ]
@@ -1283,7 +1283,7 @@ As will be evident from what follows, the intention of the example is not to dem
 }
 </pre>
 
-All example data provided by kind permission of the National Trust
+All example data provided by kind permission of the National Trust.
 
 ## Extending the Model
 
@@ -1322,7 +1322,7 @@ chosen to include those types and properties that:
 
 * are necessary to document a basic framework for publishing opportunity data
 * are useful to highlight to encourage consistent usage across the community
-* have stricter conformance rules that used by [[SCHEMA-ORG]]. For example where
+* have stricter conformance rules than those used by [[SCHEMA-ORG]]. For example where
 we have agreed to specific uses of properties to increase quality and consistency
 in how data is being published
 
@@ -1352,7 +1352,7 @@ describing the characteristics of cycle tracks
 and their data users
 
 In all of these cases we encourage discussion of requirements and extensions via
-the OpenActive Community Group, as the primary forum for standarding the
+the OpenActive Community Group, as the primary forum for standardising the
 publication of opportunity data.
 
 #### Defining and Using Custom Namespaces
@@ -1360,7 +1360,7 @@ publication of opportunity data.
 The data model described in this specification is defined in
 the [OpenActive JSON-LD context](https://openactive.io/ns/oa.jsonld) defined by [[OpenActive-Vocabulary]].
 
-They <em class="rfc2119">SHOULD</em> also:
+Publishers who extend the data model <em class="rfc2119">SHOULD</em>:
 
 * publish public, human-readable documentation that describes their extension,
 including any custom properties, types and controlled vocabularies that are
@@ -1369,7 +1369,7 @@ being used
 * look for opportunities to align their data model with revisions to the
 standard and other extensions defined in the community
 
-Publish <em class="rfc2119">MUST</em> also
+Publishers <em class="rfc2119">MUST</em> also:
 
 * avoid using names for custom types or properties that clash with the core
 data model
