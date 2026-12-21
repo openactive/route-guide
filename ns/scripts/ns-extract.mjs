@@ -253,6 +253,23 @@ async function main() {
 
       if (intro) propertyNode["rdfs:comment"] = intro;
 
+      // e.g. "`rt:routeGuide`, a property of [`schema:Event`](...)"
+      const domainMatch = /property of\s+\[?\s*`?([A-Za-z][A-Za-z0-9_-]*:[A-Za-z0-9_]+)`?/i.exec(joinedSection);
+      if (domainMatch) propertyNode["schema:domainIncludes"] = normalizeQname(domainMatch[1]);
+
+      // A property section may have its own table with a row for the property itself.
+      const ownTableIndex = findFirstTableHeader(section.lines, 0);
+      if (ownTableIndex >= 0) {
+        const { rows } = parseTableRows(section.lines, ownTableIndex);
+        const ownRow = rows.find((r) => new RegExp(`rt:${term}\\b`).test(r.property));
+        if (ownRow) {
+          const ranges = parseRangeIncludes(ownRow.type);
+          if (ranges.length) propertyNode["schema:rangeIncludes"] = ranges.length === 1 ? ranges[0] : ranges;
+          const notes = stripMarkdown(ownRow.notes);
+          if (notes) propertyNode["rdfs:comment"] = notes;
+        }
+      }
+
       const modelled = parseModelledUsingRange(joinedSection);
       if (modelled) {
         const existing = propertyNode["schema:rangeIncludes"];

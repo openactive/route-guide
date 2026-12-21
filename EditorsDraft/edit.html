@@ -313,11 +313,13 @@ The [OpenActive Activity List](https://www.openactive.io/activity-list/) is a cu
 
 Various sub-classes of these top-level concepts may also be appropriate.
 
-### Modelling Opportunity Data
+### Modelling Opportunity Data (`rt:routeGuide`)
 
-In cases where a recreational route serves as the site of some planned group activity, this recreational route is best modelled using the `routeGuide` property of the `Event` class, as outlined in the current Modelling Opportunity Data [Editors Draft](https://www.openactive.io/modelling-opportunity-data/EditorsDraft/).
+In cases where a recreational route serves as the site of some planned group activity, this recreational route is best linked from the `Event` with `rt:routeGuide`, a property of [`schema:Event`](https://schema.org/Event) and its subclasses, as outlined in the current Modelling Opportunity Data [Editors Draft](https://www.openactive.io/modelling-opportunity-data/EditorsDraft/).
 
-The `RouteGuide` data object itself may be fully represented as the value of this property. Alternatively, it may be populated by a URL that resolves to such a data object.
+|Property|Status|Type|Notes|
+|--- |--- |--- |--- |
+|[rt:routeGuide](https://openactive.io/route-guide/ns/routeGuide/)|OPTIONAL|[rt:RouteGuide](https://openactive.io/route-guide/ns/RouteGuide/) or [schema:URL](https://schema.org/URL)|A route or trail used by the `Event`. The `RouteGuide` data object may be fully represented as the value of this property, or the value may be a URL that resolves to such a data object.|
 
 ### The Booking API
 

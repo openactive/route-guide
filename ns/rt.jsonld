@@ -398,6 +398,17 @@
       "rdfs:comment": "An rt:RouteGradient captures the steepness of climb and descent along a Route. Data providers should bear in mind that many descriptors of gradient are mathematical and/or unstandardised in nature (e.g., when specified in terms of percentages), and may convey little to novice users. The provision of a gradient description is therefore RECOMMENDED."
     },
     {
+      "@id": "rt:routeGuide",
+      "@type": "rdf:Property",
+      "rdfs:label": "routeGuide",
+      "rdfs:comment": "A route or trail used by the Event. The RouteGuide data object may be fully represented as the value of this property, or the value may be a URL that resolves to such a data object.",
+      "schema:domainIncludes": "schema:Event",
+      "schema:rangeIncludes": [
+        "rt:RouteGuide",
+        "schema:URL"
+      ]
+    },
+    {
       "@id": "rt:RouteGuide",
       "@type": "rdfs:Class",
       "rdfs:label": "RouteGuide",
