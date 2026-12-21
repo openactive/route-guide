@@ -3,7 +3,7 @@ module.exports = {
     baseDir: ".",
     directory: true,
   },
-  startPath: ".",
+  startPath: "EditorsDraft/edit.html",
   files: ["EditorsDraft/**/*", "out/**/*"],
   ui: false,
   notify: false,
