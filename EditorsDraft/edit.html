@@ -132,6 +132,11 @@
     "title": "OpenActive Vocabulary",
     "publisher": "OpenActive Community Group",
 },
+"Route-Guide-Vocabulary": {
+    "href": "https://openactive.io/route-guide/ns/",
+    "title": "OpenActive Route Guide Vocabulary",
+    "publisher": "OpenActive Community Group",
+},
 "Open-Booking-API": {
     "href": "https://www.openactive.io/open-booking-api/EditorsDraft/index.html",
     "title": "OpenActive Open Booking API",
@@ -291,10 +296,10 @@ Generally, the most convenient form for publishing `RouteGuide` data will be as 
 
 For further information, see the [Realtime Paged Data Exchange 1.0](https://www.w3.org/2017/08/realtime-paged-data-exchange/) specification.
 
-Note one specific implication of publishing RouteGuide data is that:
+Note two specific implications of publishing RouteGuide data:
 
-1. The `lastModfied` attribute **must** be populated
-1. Its value **must** be made available as a Unix 'epoch' value in the `modified` attribute of the RPDE wrapper.
+1. The `kind` attribute of the RPDE wrapper **must** be `RouteGuide`.
+1. The `lastModfied` attribute **must** be populated, and its value **must** be made available as a Unix 'epoch' value in the `modified` attribute of the RPDE wrapper.
 
 ### The Activity List
 
@@ -386,7 +391,9 @@ Places.
 Both standards are widely used, and can be used to publish data in a variety of structured formats, including
 [[JSON-LD]].
 
-This __[*OpenActive Vocabulary*](https://www.openactive.io/ns/)__ [[OpenActive-Vocabulary]] is a custom vocabulary designed to support the publication of `RouteGuide` data. It defines a number of new terms that extend SKOS and Schema.org to cover additional requirements highlighted in this specification.
+The __[*OpenActive Vocabulary*](https://openactive.io/ns/)__ [[OpenActive-Vocabulary]] defines the core terms used across OpenActive specifications, such as `oa:activity` and `oa:category`.
+
+The __[*Route Guide Vocabulary*](https://openactive.io/route-guide/ns/)__ [[Route-Guide-Vocabulary]] is a custom vocabulary designed to support the publication of `RouteGuide` data. It defines a number of new terms, in the `rt:` namespace, that extend SKOS, Schema.org and the OpenActive Vocabulary to cover additional requirements highlighted in this specification.
 
 Note that the fundamental object-type described in this document (`RouteGuide`) is itself a specialisation and extension of schema.org's [`CreativeWork`](https://schema.org/CreativeWork) type.
 
@@ -406,7 +413,7 @@ The rest of this specification makes use of the following namespaces:
 <dt>`oa:`</dt>
 <dd>`https://openactive.io/`</dd>
 <dt>`rt:`</dt>
-<dd>`https://openactive.io/routes/`</dd>
+<dd>`https://openactive.io/route-guide/ns/`</dd>
 </dl>
 
 <div class="note">
@@ -420,12 +427,15 @@ The examples in each section use [[JSON-LD]] syntax and reference the [OpenActiv
 <p>
 The context removes the need to use explicit namespace prefixes in the JSON documents. The context also maps the JSON-LD [@type](https://www.w3.org/TR/json-ld/#specifying-the-type) and [@id](https://www.w3.org/TR/json-ld/#node-identifiers) properties to simple keys (`type` and `id`). This further limits the amount of JSON-LD syntax exposed to developers.
 </p>
+<p>
+Terms in the `rt:` namespace are defined by the [[Route-Guide-Vocabulary]]. Human-readable definitions are published at [`https://openactive.io/route-guide/ns/`](https://openactive.io/route-guide/ns/), and the vocabulary is available in JSON-LD at [`https://openactive.io/route-guide/ns/rt.jsonld`](https://openactive.io/route-guide/ns/rt.jsonld) for production use.
+</p>
 </div>
 
 ## Data Model Overview
 
 The following table provides a high-level summary of how the concepts introduced in the previous sections map to
-definitions in SKOS, Schema.org and the OpenActive Vocabulary ([[OpenActive-Vocabulary]]).
+definitions in SKOS, Schema.org, the OpenActive Vocabulary ([[OpenActive-Vocabulary]]) and the Route Guide Vocabulary ([[Route-Guide-Vocabulary]]).
 
 |Concept|Mapping|Notes|
 |--- |--- |--- |
@@ -604,39 +614,39 @@ Note that `RouteGuide` is a subclass of [`schema:CreativeWork`](https://schema.o
 |[schema:author](https://schema.org/author)|OPTIONAL|Array of [schema:Person](https://schema.org/Person) or [schema:Organization](https://schema.org/Organization)|Individual(s) or group(s) responsible for creating the original Route Guide information|
 |[schema:datePublished](https://schema.org/datePublished)|RECOMMENDED|[schema:Date](https://schema.org/Date)|Date the Route Guide was originally published|
 |[schema:dateModified](https://schema.org/dateModified)|RECOMMENDED|[schema:Date](https://schema.org/Date) or [schema:DateTime](https://schema.org/DateTime)|Last point at which route information was added or edited. If this RouteGuide forms an item in an [RPDE feed](https://developer.openactive.io/publishing-data/data-feeds) this value is REQUIRED.|
-|[rt:verificationRecord](https://openactive.io/verificationRecord)|RECOMMENDED|[`rt:VerificationRecord`](https://openactive.io/VerificationRecord)|See below, [Describing Route Verification](#describing-route-verification-rt-verificationrecord).|
+|[rt:verificationRecord](https://openactive.io/route-guide/ns/verificationRecord/)|RECOMMENDED|[`rt:VerificationRecord`](https://openactive.io/route-guide/ns/VerificationRecord/)|See below, [Describing Route Verification](#describing-route-verification-rt-verificationrecord).|
 |[schema:description](https://schema.org/description)|REQUIRED|[schema:Text](https://schema.org/Text)|A free text description of the Route.|
 |[schema:headline](https://schema.org/headline)|OPTIONAL|[schema:Text](https://schema.org/Text)|A short summary of the Route, for use as a tagline or preview.|
 |[oa:activity](https://openactive.io/activity)|REQUIRED|Array of [skos:Concept](https://www.w3.org/2009/08/skos-reference/skos.html#Concept)|Specifies one or more physical activities that will take place during an event. The activities should ideally be taken from an activity list. In the context of Route Guides, the activity specified will normally be one or more of https://openactive.io/activity-list#_4a19873e-118e-43f4-b86e-05acba8fb1de ("cycling"), https://openactive.io/activity-list#_95092977-5a20-4d6e-b312-8fddabe71544 ("walking") https://openactive.io/activity-list#_72ddb2dc-7d75-424e-880a-d90eabe91381 ("running"), https://openactive.io/activity-list#_45a372d9-baca-4f6c-859f-04de3efae742 ("Horse riding"), or a narrower term within these. For further guidance, see the Opportunity specification, [Describing Physical Activities](https://www.openactive.io/modelling-opportunity-data/EditorsDraft/#describing-physical-activities)|
-|[rt:distance](https://openactive.io/distance)|REQUIRED|[schema:QuantitativeValue](https://schema.org/QuantitativeValue)|Length of Route. Must include both number and unit.|
-|[rt:indicativeDuration](https://openactive.io/indicativeDuration)|RECOMMENDED|Array of [rt:IndicativeDuration](https://openactive.io/IndicativeDuration)|See [Describing Indicative Duration](#describing-indicative-durations-rt-indicativeduration)|
-|[rt:startPoint](https://openactive.io/startPoint)|REQUIRED|[rt:RoutePoint](https://openactive.io/RoutePoint)|On modelling values here, see below: [Describing Route Points](#describing-route-points-start-end-and-of-interest-rt-routepoint).|
-|[rt:endPoint](https://openactive.io/endPoint)|OPTIONAL|[rt:RoutePoint](https://openactive.io/RoutePoint)|REQUIRED if isLoop is 'false'. On modelling values here, see below: [Describing Route Points](#describing-route-points-start-end-and-of-interest-rt-routepoint).|
-|[rt:pointOfInterest](https://openactive.io/pointOfInterest)|OPTIONAL|Array of [rt:RoutePoint](https://openactive.io/RoutePoint)|Noteworthy points along the Route. On modelling values here, see below: [Describing Route Points](#describing-route-points-start-end-and-of-interest-rt-routepoint).|
-|[rt:accessibiltyDescription](https://openactive.io/accessibilityDescription)|RECOMMENDED|Array of [schema:Text](https://schema.org/Text)|e.g. 'wheelchair friendly', 'hearing loop'|
-|[rt:gradient](https://openactive.io/gradient)|RECOMMENDED|[rt:RouteGradient](https://openactive.io/RouteGradient)||
-|[rt:surface](https://openactive.io/surface)|RECOMMENDED|Array of [schema:Text](https://schema.org/Text)|Should be drawn from the values "Gravel", "Paved", "Bare Earth or Bedrock", "Short Vegetation", "Rough Vegetation or Crop", "Hard Surface (Stoney)", "Hard Surface (Sealed)", or "Boardwalk or Timber".|
-|[rt:routeDifficulty](https://openactive.io/routeDifficulty)|OPTIONAL|Array of [rt:RouteDifficulty](https://openactive.io/RouteDifficulty)|Although typically only one `RouteDifficulty` is expected, Routes suitable for more than one kind of activity (e.g., walking and horse-riding) may require multiple values here.|
-|[rt:geoPath](https://openactive.io/geoPath)|RECOMMENDED|Array of [schema:Map](https://schema.org/Map)|REQUIRED if no mapImage is provided. URL MUST resolve to a file in a format that natively supports geo encoding, e.g. geoJSON or GPX|
-|[rt:mapImage](https://openactive.io/mapImage)|OPTIONAL|Array of [schema:Map](https://schema.org/Map)|REQUIRED if no geoPath is provided.|
+|[rt:distance](https://openactive.io/route-guide/ns/distance/)|REQUIRED|[schema:QuantitativeValue](https://schema.org/QuantitativeValue)|Length of Route. Must include both number and unit.|
+|[rt:indicativeDuration](https://openactive.io/route-guide/ns/indicativeDuration/)|RECOMMENDED|Array of [rt:IndicativeDuration](https://openactive.io/route-guide/ns/IndicativeDuration/)|See [Describing Indicative Duration](#describing-indicative-durations-rt-indicativeduration)|
+|[rt:startPoint](https://openactive.io/route-guide/ns/startPoint/)|REQUIRED|[rt:RoutePoint](https://openactive.io/route-guide/ns/RoutePoint/)|On modelling values here, see below: [Describing Route Points](#describing-route-points-start-end-and-of-interest-rt-routepoint).|
+|[rt:endPoint](https://openactive.io/route-guide/ns/endPoint/)|OPTIONAL|[rt:RoutePoint](https://openactive.io/route-guide/ns/RoutePoint/)|REQUIRED if isLoop is 'false'. On modelling values here, see below: [Describing Route Points](#describing-route-points-start-end-and-of-interest-rt-routepoint).|
+|[rt:pointOfInterest](https://openactive.io/route-guide/ns/pointOfInterest/)|OPTIONAL|Array of [rt:RoutePoint](https://openactive.io/route-guide/ns/RoutePoint/)|Noteworthy points along the Route. On modelling values here, see below: [Describing Route Points](#describing-route-points-start-end-and-of-interest-rt-routepoint).|
+|[rt:accessibiltyDescription](https://openactive.io/route-guide/ns/accessibiltyDescription/)|RECOMMENDED|Array of [schema:Text](https://schema.org/Text)|e.g. 'wheelchair friendly', 'hearing loop'|
+|[rt:gradient](https://openactive.io/route-guide/ns/gradient/)|RECOMMENDED|[rt:RouteGradient](https://openactive.io/route-guide/ns/RouteGradient/)||
+|[rt:surface](https://openactive.io/route-guide/ns/surface/)|RECOMMENDED|Array of [schema:Text](https://schema.org/Text)|Should be drawn from the values "Gravel", "Paved", "Bare Earth or Bedrock", "Short Vegetation", "Rough Vegetation or Crop", "Hard Surface (Stony)", "Hard Surface (Sealed)", or "Boardwalk or Timber".|
+|[rt:routeDifficulty](https://openactive.io/route-guide/ns/routeDifficulty/)|OPTIONAL|Array of [rt:RouteDifficulty](https://openactive.io/route-guide/ns/RouteDifficulty/)|Although typically only one `RouteDifficulty` is expected, Routes suitable for more than one kind of activity (e.g., walking and horse-riding) may require multiple values here.|
+|[rt:geoPath](https://openactive.io/route-guide/ns/geoPath/)|RECOMMENDED|Array of [schema:Map](https://schema.org/Map)|REQUIRED if no mapImage is provided. URL MUST resolve to a file in a format that natively supports geo encoding, e.g. geoJSON or GPX|
+|[rt:mapImage](https://openactive.io/route-guide/ns/mapImage/)|OPTIONAL|Array of [schema:Map](https://schema.org/Map)|REQUIRED if no geoPath is provided.|
 |[oa:category](https://openactive.io/category)|OPTIONAL|Array of [schema:Text](https://schema.org/Text) or [skos:Concept](https://www.w3.org/2009/08/skos-reference/skos.html#Concept)|e.g. "pushchair-friendly", "family", "forest walk"|
-|[rt:additionalInformation](https://openactive.io/additionalInformation)|OPTIONAL|Array of [schema:Article](https://schema.org/Article)|Historical, scientific, or any other information providing interesting background detail regarding the Route. If this information relates to a specific point or structure along the Route, it may be more appropriate to attach this information to a `pointOfInterest`.|
+|[rt:additionalInformation](https://openactive.io/route-guide/ns/additionalInformation/)|OPTIONAL|Array of [schema:Article](https://schema.org/Article)|Historical, scientific, or any other information providing interesting background detail regarding the Route. If this information relates to a specific point or structure along the Route, it may be more appropriate to attach this information to a `pointOfInterest`.|
 |[schema:amenityFeature](https://schema.org/amenityFeature)|RECOMMENDED|Array of [schema:LocationFeatureSpecification](https://schema.org/LocationFeatureSpecification)|e.g., “Parking”, “Toilets”. Where an `amenityFeature` may be modelled as a feature either of `RouteGuide` or of a `RoutePoint`, preference should be given to the `RoutePoint` (that is to say, to the more-specific level of modelling). For further guidance on modelling amenities, see [Describing Amenities](https://www.openactive.io/modelling-opportunity-data/#describing-amenities) in the [Opportunity Specification](https://www.openactive.io/modelling-opportunity-data/)|
-|[rt:isLoop](https://openactive.io/isLoop)|OPTIONAL|Boolean|Whether the route returns to its point of origin|
-|[rt:isMaintained](https://openactive.io/isMaintained)|OPTIONAL|Boolean|Indicates whether the Route is actively maintained by e.g. a landowner or charitable organisation. Typically does not apply to urban Routes.|
-|[rt:isMaintainedBy](https://openactive.io/isMaintainedBy)|OPTIONAL|[schema:Person](https://schema.org/Person) or [schema:Organization](https://schema.org/Organization)|The Organization or Person responsible for maintaining the Route. MUST NOT have a value if isMaintained is 'false'.|
-|[rt:riskInformation](https://openactive.io/riskInformation)|RECOMMENDED|Array of [rt:RouteRiskAdvisory](https://openactive.io/RouteRiskAdvisory)||
-|[rt:legalAdvisory](https://openactive.io/legalAdvisory)|RECOMMENDED|Array of [rt:RouteLegalAdvisory](https://openactive.io/RouteLegalAdvisory)||
-|[rt:routeAccessRestriction](https://openactive.io/routeAccessRestriction)|OPTIONAL|Array of [rt:RouteAccessRestriction](https://openactive.io/RouteAccessRestriction)|Restrictions on or obstacles to use of the route|
-|[rt:suggestedEquipment](https://openactive.io/suggestedEquipment)|OPTIONAL|Array of [schema:Text](https://schema.org/Text)|Items users of the Route are advised to bring. For Routes intended for novice use, advice on footwear, bicycle frame, etc. may not be out of place here.|
+|[rt:isLoop](https://openactive.io/route-guide/ns/isLoop/)|OPTIONAL|Boolean|Whether the route returns to its point of origin|
+|[rt:isMaintained](https://openactive.io/route-guide/ns/isMaintained/)|OPTIONAL|Boolean|Indicates whether the Route is actively maintained by e.g. a landowner or charitable organisation. Typically does not apply to urban Routes.|
+|[rt:isMaintainedBy](https://openactive.io/route-guide/ns/isMaintainedBy/)|OPTIONAL|[schema:Person](https://schema.org/Person) or [schema:Organization](https://schema.org/Organization)|The Organization or Person responsible for maintaining the Route. MUST NOT have a value if isMaintained is 'false'.|
+|[rt:riskInformation](https://openactive.io/route-guide/ns/riskInformation/)|RECOMMENDED|Array of [rt:RouteRiskAdvisory](https://openactive.io/route-guide/ns/RouteRiskAdvisory/)||
+|[rt:legalAdvisory](https://openactive.io/route-guide/ns/legalAdvisory/)|RECOMMENDED|Array of [rt:RouteLegalAdvisory](https://openactive.io/route-guide/ns/RouteLegalAdvisory/)||
+|[rt:routeAccessRestriction](https://openactive.io/route-guide/ns/routeAccessRestriction/)|OPTIONAL|Array of [rt:RouteAccessRestriction](https://openactive.io/route-guide/ns/RouteAccessRestriction/)|Restrictions on or obstacles to use of the route|
+|[rt:suggestedEquipment](https://openactive.io/route-guide/ns/suggestedEquipment/)|OPTIONAL|Array of [schema:Text](https://schema.org/Text)|Items users of the Route are advised to bring. For Routes intended for novice use, advice on footwear, bicycle frame, etc. may not be out of place here.|
 |[schema:image](https://schema.org/image)|OPTIONAL|Array of [schema:ImageObject](https://schema.org/ImageObject)|Images of the Route.|
 |[schema:review](https://schema.org/review)|OPTIONAL|Array of [schema:Review](https://schema.org/Review)|User-submitted ratings of the Route.|
 |[schema:contactPoint](https://schema.org/contactPoint)|RECOMMENDED|[schema:ContactPoint](https://schema.org/ContactPoint)|Contact details for those responsible for managing and maintaining the Route. While data-publishers may of course use any attributes of `schema:contactPoint` they judge useful, `ContactPoint.telephone`, `ContactPoint.email` and `ContactPoint.url` should be provided as a minimum.|
-|[rt:userGeneratedContent](https://openactive.io/userGeneratedContent)|OPTIONAL|Array of [schema:CreativeWork](https://schema.org/CreativeWork)|Links to user-generated content, such as e.g. images or descriptions of the Route, video or path-recordings of their traversal of the Route, etc. If this field is populated, it is recommended that the data-publisher have some means of filtering and otherwise curating user-generated content prior to publication.|
-|[schema:isBasedOn](https://schema.org/isBasedOn)|RECOMMENDED|Array of [rt:RouteGuide](https://openactive.io/RouteGuide)|Provides a means of linking back to the `RouteGuide`s originating site and providing context. See [Describing `RouteGuide` Provenance](#describing-routeguide-provenance-schema-isbasedon), below.|
-|[rt:isJoinableThroughoutLength](https://openactive.io/isJoinableThroughoutLength)|OPTIONAL|[schema:Boolean](https://schema.org/Boolean)|Indicates whether or not it is possible to join the Route at every point along its length - for instance, as in most urban streets and roads. In cases where joining the Route is only possible at selected points (as for instance in many rural Routes with restricted public thoroughfares), these should be modelled using `RoutePoint`s. Defaults to `false`.|
-|[rt:segments](https://openactive.io/segments)|OPTIONAL|Array of [rt:RouteSegmentGuide](https://openactive.io/RouteSegmentGuide)|See [Segmenting Routes](#segmenting-routes-routes-as-a-collection-of-sub-routes)|
-|[rt:segmentGroups](https://openactive.io/segmentGroupings)|OPTIONAL|Array of [rt:RouteSegmentGroup](https://openactive.io/RouteSegmentGroup)|See [Grouping Route Segments](#grouping-route-segments-rt-routesegmentgroup)
+|[rt:userGeneratedContent](https://openactive.io/route-guide/ns/userGeneratedContent/)|OPTIONAL|Array of [schema:CreativeWork](https://schema.org/CreativeWork)|Links to user-generated content, such as e.g. images or descriptions of the Route, video or path-recordings of their traversal of the Route, etc. If this field is populated, it is recommended that the data-publisher have some means of filtering and otherwise curating user-generated content prior to publication.|
+|[schema:isBasedOn](https://schema.org/isBasedOn)|RECOMMENDED|Array of [rt:RouteGuide](https://openactive.io/route-guide/ns/RouteGuide/)|Provides a means of linking back to the `RouteGuide`s originating site and providing context. See [Describing `RouteGuide` Provenance](#describing-routeguide-provenance-schema-isbasedon), below.|
+|[rt:isJoinableThroughoutLength](https://openactive.io/route-guide/ns/isJoinableThroughoutLength/)|OPTIONAL|[schema:Boolean](https://schema.org/Boolean)|Indicates whether or not it is possible to join the Route at every point along its length - for instance, as in most urban streets and roads. In cases where joining the Route is only possible at selected points (as for instance in many rural Routes with restricted public thoroughfares), these should be modelled using `RoutePoint`s. Defaults to `false`.|
+|[rt:segments](https://openactive.io/route-guide/ns/segments/)|OPTIONAL|Array of [rt:RouteSegmentGuide](https://openactive.io/route-guide/ns/RouteSegmentGuide/)|See [Segmenting Routes](#segmenting-routes-routes-as-a-collection-of-sub-routes-rt-routesegmentguide)|
+|[rt:segmentGroups](https://openactive.io/route-guide/ns/segmentGroups/)|OPTIONAL|Array of [rt:RouteSegmentGroup](https://openactive.io/route-guide/ns/RouteSegmentGroup/)|See [Grouping Route Segments](#grouping-route-segments-rt-routesegmentgroup)
 
 ### Describing Maps: `rt:geoPath` and `rt:mapImage`
 
@@ -673,15 +683,15 @@ Such points, for the purpose of describing Routes, are a specialisation and exte
 |@type|REQUIRED|String|"RoutePoint"|
 |[schema:name](https://schema.org/name)|OPTIONAL|[schema:Text](https://schema.org.Text)||
 |[schema:geo](https://schema.org/geo)|OPTIONAL|[schema:GeoCoordinates](https://schema.org/GeoCoordinates)|The geographic co-ordinates, specified as a latitude and longitude of a Place|
-|[rt:isAccessPoint](https://openactive.io/isAccessPoint)|OPTIONAL|[schema:Boolean](https://schema.org/Boolean)|Whether or not it is possible to join the Route as a whole at this point.|
-|[rt:isRecommendedAccessPoint](https://openactive.io/isRecommendedAccessPoint)|OPTIONAL|[schema:Boolean](https://schema.org/Boolean)|Whether or not it is recommended to join the Route as a whole at this point, because of e.g. particular amenities at this point, or because the `RouteGuide` has been specifically tailored to facilitate this particular experience of it. On `RouteGuide` `startPoint` and `endPoint` attributes this defaults to `true`; otherwise it defaults to `false`.|
-|[rt:mapReference](https://openactive.io/mapReference)|OPTIONAL|Array of [rt:MapReference](https://openactive.io/MapReference)||
-|[rt:transportNote](https://openactive.io/transportNote)|OPTIONAL|Array of [rt:TransportNote](https://openactive.io/TransportNote)|Information about how to reach the `RoutePoint`.|
+|[rt:isAccessPoint](https://openactive.io/route-guide/ns/isAccessPoint/)|OPTIONAL|[schema:Boolean](https://schema.org/Boolean)|Whether or not it is possible to join the Route as a whole at this point.|
+|[rt:isRecommendedAccessPoint](https://openactive.io/route-guide/ns/isRecommendedAccessPoint/)|OPTIONAL|[schema:Boolean](https://schema.org/Boolean)|Whether or not it is recommended to join the Route as a whole at this point, because of e.g. particular amenities at this point, or because the `RouteGuide` has been specifically tailored to facilitate this particular experience of it. On `RouteGuide` `startPoint` and `endPoint` attributes this defaults to `true`; otherwise it defaults to `false`.|
+|[rt:mapReference](https://openactive.io/route-guide/ns/mapReference/)|OPTIONAL|Array of [rt:MapReference](https://openactive.io/route-guide/ns/MapReference/)||
+|[rt:transportNote](https://openactive.io/route-guide/ns/transportNote/)|OPTIONAL|Array of [rt:TransportNote](https://openactive.io/route-guide/ns/TransportNote/)|Information about how to reach the `RoutePoint`.|
 |[schema:headline](https://schema.org/headline)|OPTIONAL|[schema:Text](https://schema.org/Text)|A short summary description of the RoutePoint, for use as a tagline or preview.|
 |[schema:description](https://schema.org/description)|REQUIRED|[schema:Text](https://schema.org/Text)|A free text description of the RoutePoint.|
 |[schema:amenityFeature](https://schema.org/amenityFeature)|RECOMMENDED|Array of [schema:LocationFeatureSpecification](https://schema.org/LocationFeatureSpecification)|Used to indicate whether specific amenities are available at a location. The value of this property will be an array of [schema:LocationFeatureSpecification](https://schema.org/LocationFeatureSpecification) objects. For examples and further information see ["Describing Amenities"](https://www.openactive.io/modelling-opportunity-data/#describing-amenities) in the Modelling Opportunity Data specification. Other examples of amenities in a `RouteGuide` context might be a cafe or bicycle parking.|
-|[rt:additionalInformation](https://openactive.io/additionalInformation)|OPTIONAL|Array of [schema:Article](https://schema.org/Article)|Historical, scientific, or any other information providing interesting background detail regarding the RoutePoint.|
-|[rt:userGeneratedContent](https://openactive.io/userGeneratedContent)|OPTIONAL|Array of [schema:CreativeWork](https://schema.org/CreativeWork)|Links to user-generated content, such as e.g. images, video, or descriptions of the RoutePoint, etc. If this field is populated, it is recommended that the data-publisher have some means of filtering and otherwise curating user-generated content prior to publication.|
+|[rt:additionalInformation](https://openactive.io/route-guide/ns/additionalInformation/)|OPTIONAL|Array of [schema:Article](https://schema.org/Article)|Historical, scientific, or any other information providing interesting background detail regarding the RoutePoint.|
+|[rt:userGeneratedContent](https://openactive.io/route-guide/ns/userGeneratedContent/)|OPTIONAL|Array of [schema:CreativeWork](https://schema.org/CreativeWork)|Links to user-generated content, such as e.g. images, video, or descriptions of the RoutePoint, etc. If this field is populated, it is recommended that the data-publisher have some means of filtering and otherwise curating user-generated content prior to publication.|
 |[schema:sameAs](https://schema.org/sameAd)|OPTIONAL|[schema:URL](https://schema.org/URL)|URL of a reference Web page that unambiguously indicates the Place's identity. E.g. the URL of the item's Wikipedia page, Wikidata entry, or official website.|
 
 ### Describing Map References (`rt:MapReference`)
@@ -692,9 +702,9 @@ An `rt:MapReference` is simply a geographic reference specified in terms of some
 |--- |--- |--- |--- |
 |@type|REQUIRED|String|"MapReference"|
 |[schema:publisher](https://schema.org/publisher)|REQUIRED|[schema:Organization](https://schema.org/Organization) or [schema:Person](https://schema.org/Person)||
-|[rt:mapSeries](https://openactive.io/mapSeries)|OPTIONAL|[schema:Text](https://schema.org/Text)|e.g. 'Explorer', 'Landranger'|
-|[rt:mapNumber](https://openactive.io/mapNumber)|OPTIONAL|[schema:Text](https://schema.org/Text)|REQUIRED if no gridReference supplied|
-|[rt:gridReference](https://openactive.io/gridReference)|OPTIONAL|[schema:Text](https://schema.org/Text)|REQUIRED if no mapNumber supplied|
+|[rt:mapSeries](https://openactive.io/route-guide/ns/mapSeries/)|OPTIONAL|[schema:Text](https://schema.org/Text)|e.g. 'Explorer', 'Landranger'|
+|[rt:mapNumber](https://openactive.io/route-guide/ns/mapNumber/)|OPTIONAL|[schema:Text](https://schema.org/Text)|REQUIRED if no gridReference supplied|
+|[rt:gridReference](https://openactive.io/route-guide/ns/gridReference/)|OPTIONAL|[schema:Text](https://schema.org/Text)|REQUIRED if no mapNumber supplied|
 
 ### Describing Route Gradients (`rt:RouteGradient`)
 
@@ -707,12 +717,12 @@ It is important that the gradient information conveyed by the `RouteGradient` ob
 |Property|Status|Type|Notes|
 |--- |--- |--- |--- |
 |@type|REQUIRED|String|"RouteGradient"|
-|[rt:maxGradient](https://openactive.io/maxGradient)|RECOMMENDED|[schema:Text](https://schema.org/Text)|e.g. "7.5%", "4.2°"|
-|[rt:avgGradient](https://openactive.io/avgGradient)|RECOMMENDED|[schema:Text](https://schema.org/Text)||
-|[rt:totalElevationGain](https://openactive.io/totalElevationGain)|OPTIONAL|Integer|Unit is metres.|
-|[rt:totalElevationLoss](https://openactive.io/totalElevationLoss)|OPTIONAL|Integer|Unit is metres.|
-|[rt:gradientTerm](https://openactive.io/gradientTerm)|OPTIONAL|Array of [schema:Text](https://schema.org/Text)|e.g. "Easy", "Moderate", "3"|
-|[rt:gradientDefinitionURL](https://openactive.io/gradientDefinitionURL)|OPTIONAL|[schema:URL](https://schema.org/URL)|This will typically be a link to a page describing the meaning of the `gradientTerm` in more detail.|
+|[rt:maxGradient](https://openactive.io/route-guide/ns/maxGradient/)|RECOMMENDED|[schema:Text](https://schema.org/Text)|e.g. "7.5%", "4.2°"|
+|[rt:avgGradient](https://openactive.io/route-guide/ns/avgGradient/)|RECOMMENDED|[schema:Text](https://schema.org/Text)||
+|[rt:totalElevationGain](https://openactive.io/route-guide/ns/totalElevationGain/)|OPTIONAL|Integer|Unit is metres.|
+|[rt:totalElevationLoss](https://openactive.io/route-guide/ns/totalElevationLoss/)|OPTIONAL|Integer|Unit is metres.|
+|[rt:gradientTerm](https://openactive.io/route-guide/ns/gradientTerm/)|OPTIONAL|Array of [schema:Text](https://schema.org/Text)|e.g. "Easy", "Moderate", "3"|
+|[rt:gradientDefinitionURL](https://openactive.io/route-guide/ns/gradientDefinitionURL/)|OPTIONAL|[schema:URL](https://schema.org/URL)|This will typically be a link to a page describing the meaning of the `gradientTerm` in more detail.|
 |[schema:description](https://schema.org/description)|RECOMMENDED|[schema:Text](https://schema.org/Text)||
 
 ### Describing Transport to and from the Route (`rt:TransportNote`)
@@ -720,7 +730,7 @@ It is important that the gradient information conveyed by the `RouteGradient` ob
 |Property|Status|Type|Notes|
 |--- |--- |--- |--- |
 |@type|REQUIRED|String|"TransportNote"|
-|[rt:transportMode](https://openactive.io/transportMode)|REQUIRED|[schema:Text](https://schema.org/Text)|It is RECOMMENDED that the value of `rt:transportMode` be taken from the following list: https://openactive.io/Bus, https://openactive.io/Rail, https://openactive.io/Bicycle, https://openactive.io/Road, or https://openactive.io/Foot.|
+|[rt:transportMode](https://openactive.io/route-guide/ns/transportMode/)|REQUIRED|[schema:Text](https://schema.org/Text)|It is RECOMMENDED that the value of `rt:transportMode` be taken from the following list: https://openactive.io/Bus, https://openactive.io/Rail, https://openactive.io/Bicycle, https://openactive.io/Road, or https://openactive.io/Foot.|
 |[schema:description](https://schema.org/description)|REQUIRED|[schema:Text](https://schema.org/Text)|Instructions for navigation to the destination by means of the `rt:transportMode`|
 
 ### Describing Route Difficulty (`rt:RouteDifficulty`)
@@ -737,10 +747,10 @@ Data publishers are advised that prospective Route users - and in particular nov
 |Property|Status|Type|Notes|
 |--- |--- |--- |--- |
 |@type|REQUIRED|String|"RouteDifficulty"|
-|[rt:difficultyTerm](https://openactive.io/difficultyTerm)|OPTIONAL|[schema:Text](https://schema.org/Text)|e.g., 'Easy', 'Strenuous'. If this value is taken from a controlled vocabulary, a `rt:difficultyDefinitionURL` SHOULD be provided pointing to the definition of these terms.|
+|[rt:difficultyTerm](https://openactive.io/route-guide/ns/difficultyTerm/)|OPTIONAL|[schema:Text](https://schema.org/Text)|e.g., 'Easy', 'Strenuous'. If this value is taken from a controlled vocabulary, a `rt:difficultyDefinitionURL` SHOULD be provided pointing to the definition of these terms.|
 |[oa:activity](https://openactive.io/activity)|OPTIONAL|[skos:Concept](https://www.w3.org/2009/08/skos-reference/skos.html#Concept)](https://www.w3.org/2009/08/skos-reference/skos.html#Concept)|Specifies the physical activity for which the [rt:RouteDifficulty](https://schema.org/duration) is relevant. This activity SHOULD ideally be taken from an activity list.|
 |[schema:description](https://schema.org/description)|OPTIONAL|[schema:Text](https://schema.org/Text)||
-|[rt:difficultyDefinitionURL](https://openactive.io/difficultyDefinitionURL)|OPTIONAL|[schema:URL](https://schema.org/URL)|e.g. https://www.ramblers.org.uk/go-walking/about-group-walks/walks-difficulty.aspx|
+|[rt:difficultyDefinitionURL](https://openactive.io/route-guide/ns/difficultyDefinitionURL/)|OPTIONAL|[schema:URL](https://schema.org/URL)|e.g. https://www.ramblers.org.uk/go-walking/about-group-walks/walks-difficulty.aspx|
 
 ### Describing Route Legal Advisories (`rt:RouteLegalAdvisory`)
 
@@ -749,9 +759,9 @@ Users of Routes, particularly in rural areas, need to be apprised of their legal
 |Property|Status|Type|
 |--- |--- |--- |
 |@type|REQUIRED|String|"RouteLegalAdvisory"|
-|[rt:routeDesignation](https://openactive.io/routeDesignation)|RECOMMENDED|[rt:RouteDesignation](https://openactive.io/RouteDesignation)|
+|[rt:routeDesignation](https://openactive.io/route-guide/ns/routeDesignation/)|RECOMMENDED|[rt:RouteDesignation](https://openactive.io/route-guide/ns/RouteDesignation/)|
 |[schema:description](https://schema.org/description)|OPTIONAL|[schema:Text](https://schema.org/Text)|
-|[rt:legalInformationURL](https://openactive.io/legalInformationURL)|OPTIONAL|[schema:URL](https://schema.org/URL)|
+|[rt:legalInformationURL](https://openactive.io/route-guide/ns/legalInformationURL/)|OPTIONAL|[schema:URL](https://schema.org/URL)|
 
 ### Describing Indicative Durations (`rt:IndicativeDuration`)
 
@@ -770,7 +780,7 @@ An `rt:RouteDesignation` is a formal, legal declaration of the status of a given
 |Property|Status|Type|Notes|
 |--- |--- |--- |--- |
 |@type|REQUIRED|String|"RouteDesignation"|
-|[rt:routeDesignationTerm](https://openactive.io/routeDesignationTerm)|REQUIRED|[schema:Text](https://schema.org/Text)|See example below.|
+|[rt:routeDesignationTerm](https://openactive.io/route-guide/ns/routeDesignationTerm/)|REQUIRED|[schema:Text](https://schema.org/Text)|See example below.|
 |[schema:description](https://schema.org/description)|OPTIONAL|[schema:Text](https://schema.org/Text)|See example below.|
 |[schema:url](https://schema.org/url)|OPTIONAL|[schema:URL](https://schema.org/URL)|See example below.|
 
@@ -850,13 +860,13 @@ Data publishers should be aware that the legal and/or recommended use of recreat
 |Property|Status|Type|Notes|
 |--- |--- |--- |--- |
 |@type|REQUIRED|String|"RouteRiskAdvisory"|
-|[rt:identifiedRisk](https://openactive.io/identifiedRisk)|OPTIONAL|[schema:Text](https://schema.org/Text)|e.g., "crime incidence","harassment reported", "shared with heavy traffic"|
-|[rt:riskModifiers](https://openactive.io/riskModifiers)|OPTIONAL|Array of [schema:Text](https://schema.org/Text)|Contextual factors influencing identifiedRisks, e.g. "time of day", "season"|
-|[rt:riskMitigators](https://openactive.io/riskMitigators)|OPTIONAL|Array of [schema:Text](https://schema.org/Text)|Contextual factors reducing identifiedRisks, e.g. "guardrails provided", "well-lit"|
-|[rt:riskDescription](https://openactive.io/riskDescription)|RECOMMENDED|[schema:Text](https://schema.org/Text)||
-|[rt:userSafetyFeedback](https://openactive.io/userSafetyFeedback)|OPTIONAL|[schema:Review](https://schema.org/Review)||
-|[rt:riskInformationURL](https://openactive.io/riskInformationURL)|OPTIONAL|[schema:URL](https://schema.org/URL)|Should point to a formal definition outlining risk and mitigating factors, e.g. https://vscg.org/guiding-principles/risk-control|
-|[rt:trafficDescription](https://openactive.io/trafficDescription)|OPTIONAL|[schema:Text](https://schema.org/Text)|A freetext description of the kinds of traffic (e.g. foot, bicycle, equestrian) likely to be encountered on the route, along with any other relevant information - e.g., busy or peak periods, etc.|
+|[rt:identifiedRisk](https://openactive.io/route-guide/ns/identifiedRisk/)|OPTIONAL|[schema:Text](https://schema.org/Text)|e.g., "crime incidence","harassment reported", "shared with heavy traffic"|
+|[rt:riskModifiers](https://openactive.io/route-guide/ns/riskModifiers/)|OPTIONAL|Array of [schema:Text](https://schema.org/Text)|Contextual factors influencing identifiedRisks, e.g. "time of day", "season"|
+|[rt:riskMitigators](https://openactive.io/route-guide/ns/riskMitigators/)|OPTIONAL|Array of [schema:Text](https://schema.org/Text)|Contextual factors reducing identifiedRisks, e.g. "guardrails provided", "well-lit"|
+|[rt:riskDescription](https://openactive.io/route-guide/ns/riskDescription/)|RECOMMENDED|[schema:Text](https://schema.org/Text)||
+|[rt:userSafetyFeedback](https://openactive.io/route-guide/ns/userSafetyFeedback/)|OPTIONAL|[schema:Review](https://schema.org/Review)||
+|[rt:riskInformationURL](https://openactive.io/route-guide/ns/riskInformationURL/)|OPTIONAL|[schema:URL](https://schema.org/URL)|Should point to a formal definition outlining risk and mitigating factors, e.g. https://vscg.org/guiding-principles/risk-control|
+|[rt:trafficDescription](https://openactive.io/route-guide/ns/trafficDescription/)|OPTIONAL|[schema:Text](https://schema.org/Text)|A freetext description of the kinds of traffic (e.g. foot, bicycle, equestrian) likely to be encountered on the route, along with any other relevant information - e.g., busy or peak periods, etc.|
 
 ### Describing Route Restrictions (`rt:RouteAccessRestriction`)
 
@@ -865,10 +875,10 @@ Route Access Restrictions convey information regarding restrictions on use of or
 |Property|Status|Type|Notes|
 |--- |--- |--- |--- |
 |@type|REQUIRED|String|"RouteAccessRestriction"|
-|[rt:routeAccessRestrictionTerm](https://openactive.io/routeAccessRestrictionTerm)|OPTIONAL|[schema:Text](https://schema.org/Text)|e.g. "Routine maintenance", "Closed in deer mating season", "Dogs not allowed"|
+|[rt:routeAccessRestrictionTerm](https://openactive.io/route-guide/ns/routeAccessRestrictionTerm/)|OPTIONAL|[schema:Text](https://schema.org/Text)|e.g. "Routine maintenance", "Closed in deer mating season", "Dogs not allowed"|
 |[schema:description](https://schema.org/description)|RECOMMENDED|[schema:Text](https://schema.org/Text)|Further information regarding the nature of the restriction, in the event that the `routeAccessRestrictionTerm` is not sufficiently clear or full on its own.|
-|[rt:routeAccessRestrictionInformationURL](https://openactive.io/routeAccessRestrictionInformationURL)|OPTIONAL|[schema:URL](https://schema.org/URL)|Should point to further advice about the restriction, e.g. https://canalrivertrust.org.uk/notices/winter|
-|[rt:routeAccessRestrictionTimeSpan](https://openactive.io/routeAccessRestrictionTimeSpan)|OPTIONAL|[schema:Text](https://schema.org/Text)|Brief text indicating when the AccessRestriction applies, e.g. "Winter", "2020-01-01 to 2020-03-31"|
+|[rt:routeAccessRestrictionInformationURL](https://openactive.io/route-guide/ns/routeAccessRestrictionInformationURL/)|OPTIONAL|[schema:URL](https://schema.org/URL)|Should point to further advice about the restriction, e.g. https://canalrivertrust.org.uk/notices/winter|
+|[rt:routeAccessRestrictionTimeSpan](https://openactive.io/route-guide/ns/routeAccessRestrictionTimeSpan/)|OPTIONAL|[schema:Text](https://schema.org/Text)|Brief text indicating when the AccessRestriction applies, e.g. "Winter", "2020-01-01 to 2020-03-31"|
 
 <div class="note" title="Legal and access restrictions">
 Note that `RouteAccessRestriction` and `RouteLegalAdvisory` are intended to be orthogonal. That is to say, `RouteLegalAdvisory` is intended to capture **only** the legal status of the route, while `RouteAccessRestriction` encompasses all other access barriers, **excluding** legal restrictions.
@@ -880,11 +890,11 @@ Because the condition and maintenance status of Routes can change over time, it 
 
 |Property|Status|Type|Notes|
 |--- |--- |--- |--- |
-|[rt:verifiedBy](https://openactive.io/verifiedBy)|REQUIRED|Array of [schema:Person](https://schema.org/Person) or [schema:Organization](https://schema.org/Organization)|Person or organisation who has confirmed accuracy of Route information|
-|[rt:dateVerified](https://openactive.io/dateVerified)|REQUIRED|[schema:Date](https://schema.org/Date) or [schema:DateTime](https://schema.org/DateTime)|The most recent date upon which accuracy of Route information was verified by the [schema:Person](https://schema.org/Person) or [schema:Organization](https://schema.org/Organization) responsible. |
+|[rt:verifiedBy](https://openactive.io/route-guide/ns/verifiedBy/)|REQUIRED|Array of [schema:Person](https://schema.org/Person) or [schema:Organization](https://schema.org/Organization)|Person or organisation who has confirmed accuracy of Route information|
+|[rt:dateVerified](https://openactive.io/route-guide/ns/dateVerified/)|REQUIRED|[schema:Date](https://schema.org/Date) or [schema:DateTime](https://schema.org/DateTime)|The most recent date upon which accuracy of Route information was verified by the [schema:Person](https://schema.org/Person) or [schema:Organization](https://schema.org/Organization) responsible. |
 
 
-### Segmenting Routes: Routes as a collection of sub-Routes
+### Segmenting Routes: Routes as a collection of sub-Routes (`rt:RouteSegmentGuide`)
 
 In practice, Routes are often broken down into a series of smaller units - so that, for instance, a scenic walk may be described in terms of traversals to various landmarks, or a multi-day cycle tour broken down into individual day or half-day progressions. These smaller units are here referred to as __Route Segments__, and they are described by __Route Segment Guides__.
 
@@ -910,7 +920,7 @@ In addition, the following structural constraints apply:
 |--- |--- |--- |--- |
 |@type|REQUIRED|"RouteSegmentGuide"||
 |[schema:position](https://schema.org/position)|RECOMMENDED|Integer|Indicates the presentation order of `Route Segment`s within the parent Route. This ordering should normally be present, except for unusual situations such as e.g., modelling `RouteGuide`s that are otherwise unsegmented but for access points. In cases where `RouteSegmentGroup`s are provided, this property is REQUIRED (See below, [Grouping Route Segments](#grouping-route-segments-rt-routesegmentgroup)).|
-|[schema:alternativeRouteSegmentGuide](https://schema.org/alternativeSegmentTo)|OPTIONAL|Array of schema:URL|An array of `@id` values pointing to Route Segment Guides describing alternative Route Segments that may be taken in preference to the declaring `Segment`.|
+|[rt:alternativeSegmentTo](https://openactive.io/route-guide/ns/alternativeSegmentTo/)|OPTIONAL|Array of schema:URL|An array of `@id` values pointing to Route Segment Guides describing alternative Route Segments that may be taken in preference to the declaring `Segment`.|
 
 <div class="note">
 The intention of the `position` attribute is to provide a guide regarding presentational order of the `Route Segments` to client applications, which will not necessarily correspond with the physical ordering of `Segments` along the Route. Ordering must thus be sequential even in cases where multiple alternative `Segments` exist.
@@ -938,40 +948,40 @@ The table below indicates which Route Guide properties should be viewed as inher
 |[schema:author](https://schema.org/author)|Yes|
 |[schema:datePublished](https://schema.org/datePublished)|Yes|
 |[schema:dateModified](https://schema.org/dateModified)|Yes|
-|[rt:verificationRecord](https://openactive.io/verificationRecord)|Yes|
+|[rt:verificationRecord](https://openactive.io/route-guide/ns/verificationRecord/)|Yes|
 |[schema:description](https://schema.org/description)|Yes|
 |[schema:headline](https://schema.org/headline)|Yes|
 |[oa:activity](https://openactive.io/activity)|Yes|
-|[rt:distance](https://openactive.io/distance)|No|
-|[rt:indicativeDuration](https://openactive.io/indicativeDuration)|No|
-|[rt:startPoint](https://openactive.io/startPoint)|No|
-|[rt:endPoint](https://openactive.io/endPoint)|No|
-|[rt:pointOfInterest](https://openactive.io/pointOfInterest)|No|
-|[rt:accessibiltyDescription](https://openactive.io/accessibiltyDescription)|Yes|
-|[rt:gradient](https://openactive.io/gradient)|No|
-|[rt:surface](https://openactive.io/surface)|Yes|
-|[rt:routeDifficulty](https://openactive.io/routeDifficulty)|Yes|
-|[rt:geoPath](https://openactive.io/geoPath)|Yes|
-|[rt:mapImage](https://openactive.io/mapImage)|Yes|
+|[rt:distance](https://openactive.io/route-guide/ns/distance/)|No|
+|[rt:indicativeDuration](https://openactive.io/route-guide/ns/indicativeDuration/)|No|
+|[rt:startPoint](https://openactive.io/route-guide/ns/startPoint/)|No|
+|[rt:endPoint](https://openactive.io/route-guide/ns/endPoint/)|No|
+|[rt:pointOfInterest](https://openactive.io/route-guide/ns/pointOfInterest/)|No|
+|[rt:accessibiltyDescription](https://openactive.io/route-guide/ns/accessibiltyDescription/)|Yes|
+|[rt:gradient](https://openactive.io/route-guide/ns/gradient/)|No|
+|[rt:surface](https://openactive.io/route-guide/ns/surface/)|Yes|
+|[rt:routeDifficulty](https://openactive.io/route-guide/ns/routeDifficulty/)|Yes|
+|[rt:geoPath](https://openactive.io/route-guide/ns/geoPath/)|Yes|
+|[rt:mapImage](https://openactive.io/route-guide/ns/mapImage/)|Yes|
 |[oa:category](https://openactive.io/category)|Yes|
-|[rt:additionalInformation](https://openactive.io/additionalInformation)|Yes|
+|[rt:additionalInformation](https://openactive.io/route-guide/ns/additionalInformation/)|Yes|
 |[schema:amenityFeature](https://schema.org/amenityFeature)|No|
-|[rt:isLoop](https://openactive.io/isLoop)|No|
-|[rt:isMaintained](https://openactive.io/isMaintained)|Yes|
-|[rt:isMaintainedBy](https://openactive.io/isMaintainedBy)|Yes|
-|[rt:riskInformation](https://openactive.io/riskInformation)|Yes|
-|[rt:legalAdvisory](https://openactive.io/legalAdvisory)|Yes|
-|[rt:routeAccessRestriction](https://openactive.io/routeAccessRestriction)|Yes|
+|[rt:isLoop](https://openactive.io/route-guide/ns/isLoop/)|No|
+|[rt:isMaintained](https://openactive.io/route-guide/ns/isMaintained/)|Yes|
+|[rt:isMaintainedBy](https://openactive.io/route-guide/ns/isMaintainedBy/)|Yes|
+|[rt:riskInformation](https://openactive.io/route-guide/ns/riskInformation/)|Yes|
+|[rt:legalAdvisory](https://openactive.io/route-guide/ns/legalAdvisory/)|Yes|
+|[rt:routeAccessRestriction](https://openactive.io/route-guide/ns/routeAccessRestriction/)|Yes|
 |[oa:suggestedEquipment](https://openactive.io/suggestedEquipment)|Yes|
 |[schema:image](https://schema.org/image)|Yes|
 |[schema:review](https://schema.org/review)|Yes|
 |[schema:contactPoint](https://schema.org/contactPoint)|Yes|
-|[rt:userGeneratedContent](https://openactive.io/userGeneratedContent)|No|
+|[rt:userGeneratedContent](https://openactive.io/route-guide/ns/userGeneratedContent/)|No|
 |[schema:isBasedOn](https://schema.org/isBasedOn)|Yes|
-|[rt:isJoinableThroughoutLength](https://openactive.io/isJoinableThroughoutLength)|Yes|
-|[rt:segments](https://openactive.io/segments)|N/A|
-|[rt:segmentGroups](https://openactive.io/segmentGroupings)|N/A|
-|[rt:alternativeSegmentTo](https://openactive.io/alternativeSegmentTo)|N/A|
+|[rt:isJoinableThroughoutLength](https://openactive.io/route-guide/ns/isJoinableThroughoutLength/)|Yes|
+|[rt:segments](https://openactive.io/route-guide/ns/segments/)|N/A|
+|[rt:segmentGroups](https://openactive.io/route-guide/ns/segmentGroups/)|N/A|
+|[rt:alternativeSegmentTo](https://openactive.io/route-guide/ns/alternativeSegmentTo/)|N/A|
 
 When it comes to cases where a property may be declared either at the level of the Route or Route Segment Guide, modelling decisions must simply be made on the basis of scope: properties declared at the Route Guide level apply to the Route as a whole, and hence of each Segment within it; those declared on a Segment apply ONLY to that particular Segment.
 
@@ -985,7 +995,7 @@ In the case of exceptionally lengthy routes (see e.g. ExploreKent's [Elham Valle
 |@id|RECOMMENDED|URI|A URI providing a unique, stable identifier for the resource. Note that an `@id` value is REQUIRED if `alternativeGroupTo` is supplied.|
 |[schema:name](https://schema.org/name)|REQUIRED|String|The name of the grouping.|
 |[schema:description](https://schema.org/description)|RECOMMENDED|String|A free text description of the grouping, and the rationale for seeing its member Route Segments as related in some way.|
-|[rt:includesSegments](https://openactive.io/includesSegments)|REQUIRED|Array of [URL](http://schema.org/URL)|The individual `RouteSegmentGuide` objects the `RouteSegmentGroup` comprises, as identified by the value of their `@id`.|
+|[rt:includesSegments](https://openactive.io/route-guide/ns/includesSegments/)|REQUIRED|Array of [URL](http://schema.org/URL)|The individual `RouteSegmentGuide` objects the `RouteSegmentGroup` comprises, as identified by the value of their `@id`.|
 |[alternativeGroupTo](https://openactive.io/isAlternativeGroupTo)|REQUIRED|Array of [URL](http://schema.org/URL)|Used to indicate that this `RouteSegmentGroup`'s collection of `RouteSegmentGuide`s serves as an alternative to the list of Route Segments given in this `Array` and expressed as a list of `RouteSegmentGuide` `@id`s. Where this value is provided, it is RECOMMENDED that the `description` supply reasons why one or another alternative (e.g. distance, accessibility) might be preferred.  |
 <p></p>
 
@@ -1039,7 +1049,7 @@ To assist users and curators, it is therefore RECOMMENDED to provide links back 
 |`@type`|REQUIRED|String|`CreativeWork`|
 |[schema:publisher](https://schema.org/publisher)|REQUIRED|[schema:Organization](https://schema.org/Organization) or [schema:Person](https://schema.org/Person)|The Organization or Person originally providing the information about the Route|
 |[schema:url](https://schema.org/url)|RECOMMENDED|[schema:URL](https://schema.org/URL)|Link to a webpage displaying the `RouteGuide`.|
-|[rt:version](https://openactive.io/version)|RECOMMENDED|[schema:Date](https://schema.org/Date) or [schema:DateTime](https://schema.org/DateTime)|The date upon which this `RouteGuide` information was harvested from the providing `schema:publisher`|
+|[schema:version](https://schema.org/version)|RECOMMENDED|[schema:Date](https://schema.org/Date) or [schema:DateTime](https://schema.org/DateTime)|The date upon which this `RouteGuide` information was harvested from the providing `schema:publisher`|
 |[schema:description](https://schema.org/description)|OPTIONAL|[schema:Text](https://schema.org/Text)|Any further information relevant to previous publications of the `RouteGuide` - e.g., any paper publications that might exist, etc.|
 
 # Worked Example - The Wildlife Walk at Attingham Park
@@ -1358,7 +1368,8 @@ publication of opportunity data.
 #### Defining and Using Custom Namespaces
 
 The data model described in this specification is defined in
-the [OpenActive JSON-LD context](https://openactive.io/ns/oa.jsonld) defined by [[OpenActive-Vocabulary]].
+the [Route Guide JSON-LD vocabulary](https://openactive.io/route-guide/ns/rt.jsonld) defined by [[Route-Guide-Vocabulary]],
+which builds on the [OpenActive JSON-LD context](https://openactive.io/ns/oa.jsonld) defined by [[OpenActive-Vocabulary]].
 
 Publishers who extend the data model <em class="rfc2119">SHOULD</em>:
 
