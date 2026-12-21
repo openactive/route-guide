@@ -632,7 +632,7 @@ Note that `RouteGuide` is a subclass of [`schema:CreativeWork`](https://schema.o
 |[schema:description](https://schema.org/description)|REQUIRED|[schema:Text](https://schema.org/Text)|A free text description of the Route.|
 |[schema:headline](https://schema.org/headline)|OPTIONAL|[schema:Text](https://schema.org/Text)|A short summary of the Route, for use as a tagline or preview.|
 |[oa:activity](https://openactive.io/activity)|REQUIRED|Array of [skos:Concept](https://www.w3.org/2009/08/skos-reference/skos.html#Concept)|Specifies one or more physical activities that will take place during an event. The activities should ideally be taken from an activity list. In the context of Route Guides, the activity specified will normally be one or more of https://openactive.io/activity-list#_4a19873e-118e-43f4-b86e-05acba8fb1de ("cycling"), https://openactive.io/activity-list#_95092977-5a20-4d6e-b312-8fddabe71544 ("walking") https://openactive.io/activity-list#_72ddb2dc-7d75-424e-880a-d90eabe91381 ("running"), https://openactive.io/activity-list#_45a372d9-baca-4f6c-859f-04de3efae742 ("Horse riding"), or a narrower term within these. For further guidance, see the Opportunity specification, [Describing Physical Activities](https://www.openactive.io/modelling-opportunity-data/EditorsDraft/#describing-physical-activities)|
-|[rt:distance](https://openactive.io/route-guide/ns/distance/)|REQUIRED|[schema:QuantitativeValue](https://schema.org/QuantitativeValue)|Length of Route. Must include both number and unit.|
+|[rt:distance](https://openactive.io/route-guide/ns/distance/)|REQUIRED|[schema:QuantitativeValue](https://schema.org/QuantitativeValue)|Length of Route. MUST include both `value` and `unitCode`. `unitCode` is a UN/CEFACT Common Code, e.g. `KMT` for kilometres. See [Distance units](#distance-units).|
 |[rt:indicativeDuration](https://openactive.io/route-guide/ns/indicativeDuration/)|RECOMMENDED|Array of [rt:IndicativeDuration](https://openactive.io/route-guide/ns/IndicativeDuration/)|See [Describing Indicative Duration](#describing-indicative-durations-rt-indicativeduration)|
 |[rt:startPoint](https://openactive.io/route-guide/ns/startPoint/)|REQUIRED|[rt:RoutePoint](https://openactive.io/route-guide/ns/RoutePoint/)|On modelling values here, see below: [Describing Route Points](#describing-route-points-start-end-and-of-interest-rt-routepoint).|
 |[rt:endPoint](https://openactive.io/route-guide/ns/endPoint/)|OPTIONAL|[rt:RoutePoint](https://openactive.io/route-guide/ns/RoutePoint/)|REQUIRED if isLoop is 'false'. On modelling values here, see below: [Describing Route Points](#describing-route-points-start-end-and-of-interest-rt-routepoint).|
@@ -661,6 +661,19 @@ Note that `RouteGuide` is a subclass of [`schema:CreativeWork`](https://schema.o
 |[rt:isJoinableThroughoutLength](https://openactive.io/route-guide/ns/isJoinableThroughoutLength/)|OPTIONAL|[schema:Boolean](https://schema.org/Boolean)|Indicates whether or not it is possible to join the Route at every point along its length - for instance, as in most urban streets and roads. In cases where joining the Route is only possible at selected points (as for instance in many rural Routes with restricted public thoroughfares), these should be modelled using `RoutePoint`s. Defaults to `false`.|
 |[rt:segments](https://openactive.io/route-guide/ns/segments/)|OPTIONAL|Array of [rt:RouteSegmentGuide](https://openactive.io/route-guide/ns/RouteSegmentGuide/)|See [Segmenting Routes](#segmenting-routes-routes-as-a-collection-of-sub-routes-rt-routesegmentguide)|
 |[rt:segmentGroups](https://openactive.io/route-guide/ns/segmentGroups/)|OPTIONAL|Array of [rt:RouteSegmentGroup](https://openactive.io/route-guide/ns/RouteSegmentGroup/)|See [Grouping Route Segments](#grouping-route-segments-rt-routesegmentgroup)
+
+<div class="note" title="Distance units" id="distance-units">
+<p>
+The `unitCode` of `rt:distance` is a UN/CEFACT Common Code. Codes for common units of distance are:
+</p>
+<ul>
+<li>`KMT`: kilometre</li>
+<li>`MTR`: metre</li>
+<li>`SMI`: mile (statute mile)</li>
+<li>`YRD`: yard</li>
+<li>`FOT`: foot</li>
+</ul>
+</div>
 
 ### Describing Maps: `rt:geoPath` and `rt:mapImage`
 

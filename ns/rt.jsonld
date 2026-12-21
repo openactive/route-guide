@@ -83,7 +83,7 @@
       "rdfs:label": "distance",
       "schema:domainIncludes": "rt:RouteGuide",
       "schema:rangeIncludes": "schema:QuantitativeValue",
-      "rdfs:comment": "Length of Route. Must include both number and unit."
+      "rdfs:comment": "Length of Route. MUST include both value and unitCode. unitCode is a UN/CEFACT Common Code, e.g. KMT for kilometres. See Distance units."
     },
     {
       "@id": "rt:endPoint",
