@@ -902,7 +902,7 @@ __Route Segment Guides__ are treated, for the purposes of this specification, as
 
 Route Segment Guides, then, are identical to Route Guides, with the following exceptions:
 
-1. The presence of a `position` attribute. The value of this attribute MUST be an integer, and the values of the `position` attribute MUST run consecutively for the Route Segments comprising a Route.
+1. The availability of a `position` attribute, giving the presentation order of the Route Segments within the parent Route. `position` is RECOMMENDED, and REQUIRED in cases where `RouteSegmentGroup`s are provided. Where `position` is provided, its value MUST be an integer, and the values of the `position` attribute MUST run consecutively for the Route Segments comprising a Route.
 
 1. The availability of an OPTIONAL `alternativeSegmentTo` attribute, in cases where the end user has two alternative `Route Segment`s or series thereof (e.g., a short and steep `Segment` alongside a longer, more leisurely, alternative) to complete their journey.
 
