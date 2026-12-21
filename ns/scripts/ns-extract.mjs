@@ -100,7 +100,8 @@ function parseTableRows(lines, startIndex) {
 function findFirstTableHeader(lines, fromIndex) {
   for (let i = fromIndex; i < lines.length; i++) {
     const t = lines[i].trim();
-    if (/^\|\s*Property\s*\|\s*Status\s*\|\s*Type\s*\|\s*Notes\s*\|\s*$/.test(t)) return i;
+    // The Notes column is optional (e.g. the RouteLegalAdvisory table has none).
+    if (/^\|\s*Property\s*\|\s*Status\s*\|\s*Type\s*\|(\s*Notes\s*\|)?\s*$/.test(t)) return i;
   }
   return -1;
 }
@@ -112,7 +113,9 @@ function isHeading(line) {
 function extractDescribingSections(lines) {
   const sections = [];
 
-  const headingRe = /^(#{2,3})\s+Describing\s+.*\(\s*`?rt:([A-Za-z0-9_]+)`?\s*\)\s*$/;
+  // Any ## or ### heading that ends by naming an rt: term, e.g.
+  // "Describing Route Points (`rt:RoutePoint`)" or "Grouping Route Segments (`rt:RouteSegmentGroup`)".
+  const headingRe = /^(#{2,3})\s+.*\(\s*`?rt:([A-Za-z0-9_]+)`?\s*\)\s*$/;
 
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i].trimEnd();
@@ -135,8 +138,9 @@ function extractDescribingSections(lines) {
       }
     }
 
+    // Do not skip to `end`: "Describing" sections are nested (the ### class
+    // sections sit inside "## Describing Route Guides"), and each needs its own entry.
     sections.push({ term, level, start, end, lines: lines.slice(start + 1, end) });
-    i = end - 1;
   }
 
   return sections;
@@ -268,7 +272,7 @@ async function main() {
 
   const jsonld = {
     "@context": {
-      rt: "https://openactive.io/route-guide/ns#",
+      rt: "https://openactive.io/route-guide/ns/",
       rdf: "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
       rdfs: "http://www.w3.org/2000/01/rdf-schema#",
       schema: "https://schema.org/",
