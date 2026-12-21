@@ -41,7 +41,7 @@
       "rdfs:label": "alternativeSegmentTo",
       "schema:domainIncludes": "rt:RouteSegmentGuide",
       "schema:rangeIncludes": "schema:URL",
-      "rdfs:comment": "An array of @id values pointing to Route Segment Guides describing alternative Route Segments that may be taken in preference to the declaring Segment."
+      "rdfs:comment": "An array of @id values pointing to Route Segment Guides describing alternative Route Segments that may be taken in preference to the declaring Segment. Each alternative has its own position value; see the note on position below."
     },
     {
       "@id": "rt:avgGradient",
