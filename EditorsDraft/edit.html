@@ -425,10 +425,13 @@ source vocabulary in which they have been defined. Terms have also been linked t
 The examples in each section use [[JSON-LD]] syntax and reference the [OpenActive JSON-LD context](https://openactive.io/ns/oa.jsonld) defined by [[OpenActive-Vocabulary]], which is accessible at `https://openactive.io/` when using an `Accept` header that includes `application/ld+json`.
 </p>
 <p>
-The context removes the need to use explicit namespace prefixes in the JSON documents. The context also maps the JSON-LD [@type](https://www.w3.org/TR/json-ld/#specifying-the-type) and [@id](https://www.w3.org/TR/json-ld/#node-identifiers) properties to simple keys (`type` and `id`). This further limits the amount of JSON-LD syntax exposed to developers.
+The OpenActive context removes the need to use explicit namespace prefixes for OpenActive and Schema.org terms in the JSON documents. The context also maps the JSON-LD [@type](https://www.w3.org/TR/json-ld/#specifying-the-type) and [@id](https://www.w3.org/TR/json-ld/#node-identifiers) properties to simple keys (`type` and `id`); the examples in this specification use `@type` and `@id`.
 </p>
 <p>
 Terms in the `rt:` namespace are defined by the [[Route-Guide-Vocabulary]]. Human-readable definitions are published at [`https://openactive.io/route-guide/ns/`](https://openactive.io/route-guide/ns/), and the vocabulary is available in JSON-LD at [`https://openactive.io/route-guide/ns/rt.jsonld`](https://openactive.io/route-guide/ns/rt.jsonld) for production use.
+</p>
+<p>
+Route Guide terms are not part of the OpenActive context, so the examples also reference the Route Guide context and use prefixed names for `rt:` terms, e.g. `rt:RouteGuide` and `rt:distance`. See [Publishing Route Guide Data](#publishing-route-guide-data).
 </p>
 </div>
 
@@ -482,9 +485,12 @@ public resource. For example a platform hosting opportunity data may need to ass
 
 <pre class="example" title="Simple route description"><code>
   {
-    "@context": "https://openactive.io/",
-    "type": "RouteGuide",
-    "id": "http://routes.openactive.io/id/12345",
+    "@context": [
+      "https://openactive.io/",
+      "https://openactive.io/route-guide/ns/rt.jsonld"
+    ],
+    "@type": "rt:RouteGuide",
+    "@id": "https://routes.openactive.io/id/12345",
     "url": "https://www.nationaltrust.org.uk/avebury/trails/avebury-archaeology-walk",
     "name": "Avebury Archaeology Walk"
   }
@@ -499,13 +505,18 @@ customer-specific domain.
 
 As [noted above](#realtime-paged-data-exchange-rpde), it is possible (and in many cases desirable) to publish Route Guide data as an RPDE feed. In this case, the Route Guide will necessarily be expressed in JSON in a manner conformant to the RPDE specification.
 
+When Route Guide data is published as [[JSON-LD]], publishers <em class="rfc2119">MUST</em> reference both the OpenActive context (`https://openactive.io/`) and the Route Guide context (`https://openactive.io/route-guide/ns/rt.jsonld`), and <em class="rfc2119">MUST</em> use prefixed names for types and properties defined in the Route Guide Vocabulary (for example `rt:RouteGuide`, `rt:startPoint`). Types and properties from the OpenActive Vocabulary and Schema.org are used without a prefix, as defined by the OpenActive context.
+
 However, the Route Guide specification is in itself format-agnostic. Route Guide data may be published through a variety of channels (downloaded in .zip file, embedded on a web-page, etc.) and in a variety of formats (JSON, XML, microformats, etc.). Considered in terms of the specification itself, the following two expressions are identical:
 
 <pre class="example" title="Simple route description as JSON">
 <code>
   {
-    "@context": "https://openactive.io/",
-    "@type": "RouteGuide",
+    "@context": [
+      "https://openactive.io/",
+      "https://openactive.io/route-guide/ns/rt.jsonld"
+    ],
+    "@type": "rt:RouteGuide",
     "@id": "https://routes.openactive.io/id/12345",
     "url": "https://www.nationaltrust.org.uk/avebury/trails/avebury-archaeology-walk",
     "name": "Avebury Archaeology Walk"
@@ -514,7 +525,7 @@ However, the Route Guide specification is in itself format-agnostic. Route Guide
 </pre>
 
 <pre class="example" title="Simple route description as XML">
-  &lt;rt:RouteGuide xmlns:oa="https://openactive.io/routes/" xmlns:schema="https://schema.org"&gt;
+  &lt;rt:RouteGuide xmlns:rt="https://openactive.io/route-guide/ns/" xmlns:oa="https://openactive.io/" xmlns:schema="https://schema.org/"&gt;
       &lt;oa:id&gt;https://routes.openactive.io/id/12345&lt;/oa:id&gt;
       &lt;schema:name&gt;Avebury Archaeology Walk&lt;/schema:name&gt;
       &lt;schema:url&gt;https://www.nationaltrust.org.uk/avebury/trails/avebury-archaeology-walk&lt;/schema:url&gt;
@@ -530,8 +541,11 @@ E.g.:
 <code>
   &lt;script type="application/json" id="example"&gt;
   {
-    "@context": "https://openactive.io/",
-    "@type": "RouteGuide",
+    "@context": [
+      "https://openactive.io/",
+      "https://openactive.io/route-guide/ns/rt.jsonld"
+    ],
+    "@type": "rt:RouteGuide",
     "@id": "https://routes.openactive.io/id/12345",
     "url": "https://www.nationaltrust.org.uk/avebury/trails/avebury-archaeology-walk",
     "name": "Avebury Archaeology Walk"
@@ -607,7 +621,7 @@ Note that `RouteGuide` is a subclass of [`schema:CreativeWork`](https://schema.o
 
 |Property|Status|Type|Notes|
 |--- |--- |--- |--- |
-|@type|REQUIRED|String|`RouteGuide`|
+|@type|REQUIRED|String|`rt:RouteGuide`|
 |@id|REQUIRED|[schema:url](https://schema.org/url)|A URI providing a unique identifier for the resource|
 |[schema:name](https://schema.org/name)|REQUIRED|[schema:Text](https://schema.org/Text)|The name of the Route|
 |[schema:url](https://schema.org/url)|OPTIONAL|[schema:url](https://schema.org/url)|A URL to a web page (or section of a page) describing the Route.|
@@ -662,7 +676,7 @@ The first kind of map should populate the `rt:geoPath` property; for the second,
 |[schema:mapType](https://schema.org/mapType)|OPTIONAL|A schema.org [`MapCategoryType`](https://schema.org/MapCategoryType) or OpenActive enumeration value (see 'Notes')|May be taken from the [`MapCategoryType`](https://schema.org/MapCategoryType) values defined by schema.org; alternatively, `https://openactive.io/RouteMap`, `https://openactive.io/ElevationMap`, or `https://openactive.io/CustomMap` may be used. If more than one `Map` value is provided for `rt:geoPath`, this property is REQUIRED for each `Map`|
 |[schema:url](https://schema.org/url)|REQUIRED|[`schema:URL`](https://schema.org/URL)|A link to the file containing the map.|
 |[schema:encodingFormat](https://schema.org/encodingFormat)|REQUIRED|[`schema:Text`](https://schema.org/Text) or [`schema:URL`](https://schema.org/URL)|The MIME format of the associated file.|
-|[schema:license](https://schema.org/license)|RECOMMENDED|[`schema:URL`](https://schema.org/URL)|The licence under which the linked file is published. REQUIRED where this differs from the licence of the dataset in which the `RouteGuide` is published. See [Licensing of linked maps](#licensing-of-linked-maps).|
+|[dc:license](http://purl.org/dc/terms/license)|RECOMMENDED|[`schema:URL`](https://schema.org/URL)|The licence under which the linked file is published. REQUIRED where this differs from the licence of the dataset in which the `RouteGuide` is published. See [Licensing of linked maps](#licensing-of-linked-maps).|
 |[schema:creditText](https://schema.org/creditText)|OPTIONAL|[`schema:Text`](https://schema.org/Text)|The attribution the licence requires, exactly as it must be displayed, for example "© OpenStreetMap contributors". REQUIRED where `license` is provided and that licence requires attribution.|
 
 #### `rt:mapImage`
@@ -673,22 +687,22 @@ The first kind of map should populate the `rt:geoPath` property; for the second,
 |[schema:mapType](https://schema.org/mapType)|OPTIONAL|A schema.org [`mapCategoryType`](https://schema.org/MapCategoryType) enumeration (though see 'Notes')|May be taken from the [`MapCategoryType`](https://schema.org/MapCategoryType) values defined by schema.org; alternatively, `https://openactive.io/RouteMap`, `https://openactive.io/ElevationMap`, and `https://openactive.io/CustomMap` may be used. If more than one `Map` value is provided for `rt:mapImage`, this property is REQUIRED for each `Map`|
 |[schema:image](https://schema.org/image)|REQUIRED|[`schema:URL`](https://schema.org/URL)|A link to the image file depicting the map.|
 |[schema:encodingFormat](https://schema.org/encodingFormat)|REQUIRED|[`schema:Text`](https://schema.org/Text) or [`schema:URL`](https://schema.org/URL)|The MIME format of the associated file.|
-|[schema:license](https://schema.org/license)|RECOMMENDED|[`schema:URL`](https://schema.org/URL)|The licence under which the linked file is published. REQUIRED where this differs from the licence of the dataset in which the `RouteGuide` is published. See [Licensing of linked maps](#licensing-of-linked-maps).|
+|[dc:license](http://purl.org/dc/terms/license)|RECOMMENDED|[`schema:URL`](https://schema.org/URL)|The licence under which the linked file is published. REQUIRED where this differs from the licence of the dataset in which the `RouteGuide` is published. See [Licensing of linked maps](#licensing-of-linked-maps).|
 |[schema:creditText](https://schema.org/creditText)|OPTIONAL|[`schema:Text`](https://schema.org/Text)|The attribution the licence requires, exactly as it must be displayed, for example "© OpenStreetMap contributors". REQUIRED where `license` is provided and that licence requires attribution.|
 
 #### Licensing of linked maps
 
 The licence declared for a dataset, in its dataset site and in each RPDE feed page, applies to the `RouteGuide` and its properties. Files linked from `rt:geoPath` and `rt:mapImage` are separate resources, and the dataset licence does not apply to them.
 
-Publishers MUST include `schema:license` on any `Map` whose linked file is published under a licence other than the dataset licence, and SHOULD include it on every `Map`. Where that licence requires attribution, publishers MUST include `schema:creditText`.
+Publishers MUST include `dc:license` on any `Map` whose linked file is published under a licence other than the dataset licence, and SHOULD include it on every `Map`. Where that licence requires attribution, publishers MUST include `schema:creditText`.
 
 Publishers MUST NOT present data as available under the dataset licence where its source does not permit this. This applies to property values within the `RouteGuide`, including the `schema:geo` coordinates of any `rt:RoutePoint`, as well as to linked files. In particular, data derived from OpenStreetMap is licensed under the Open Database Licence (ODbL) and MUST NOT be presented as CC BY.
 
 Publishers SHOULD NOT combine, within one linked file, geometry from sources published under different licences.
 
-Where a `RouteSegmentGuide` inherits `rt:geoPath` or `rt:mapImage` from its parent, the `schema:license` and `schema:creditText` of each `Map` are inherited with it.
+Where a `RouteSegmentGuide` inherits `rt:geoPath` or `rt:mapImage` from its parent, the `dc:license` and `schema:creditText` of each `Map` are inherited with it.
 
-Applications that display, redistribute or modify a linked file, or data derived from it, MUST comply with the licence given in `schema:license`. They MUST display the `schema:creditText` wherever the file or data derived from it is shown, and MUST NOT republish the file under the dataset licence. Where `schema:license` is absent, applications SHOULD NOT assume that the linked file is covered by the dataset licence.
+Applications that display, redistribute or modify a linked file, or data derived from it, MUST comply with the licence given in `dc:license`. They MUST display the `schema:creditText` wherever the file or data derived from it is shown, and MUST NOT republish the file under the dataset licence. Where `dc:license` is absent, applications SHOULD NOT assume that the linked file is covered by the dataset licence.
 
 <div class="note" title="OpenStreetMap and other mapping sources">
 <p>
@@ -744,7 +758,7 @@ Such points, for the purpose of describing Routes, are a specialisation and exte
 
 |Property|Status|Type|Notes|
 |--- |--- |--- |--- |
-|@type|REQUIRED|String|"RoutePoint"|
+|@type|REQUIRED|String|`rt:RoutePoint`|
 |[schema:name](https://schema.org/name)|OPTIONAL|[schema:Text](https://schema.org.Text)||
 |[schema:geo](https://schema.org/geo)|OPTIONAL|[schema:GeoCoordinates](https://schema.org/GeoCoordinates)|The geographic co-ordinates, specified as a latitude and longitude of a Place|
 |[rt:isAccessPoint](https://openactive.io/route-guide/ns/isAccessPoint/)|OPTIONAL|[schema:Boolean](https://schema.org/Boolean)|Whether or not it is possible to join the Route as a whole at this point.|
@@ -764,7 +778,7 @@ An `rt:MapReference` is simply a geographic reference specified in terms of some
 
 |Property|Status|Type|Notes|
 |--- |--- |--- |--- |
-|@type|REQUIRED|String|"MapReference"|
+|@type|REQUIRED|String|`rt:MapReference`|
 |[schema:publisher](https://schema.org/publisher)|REQUIRED|[schema:Organization](https://schema.org/Organization) or [schema:Person](https://schema.org/Person)||
 |[rt:mapSeries](https://openactive.io/route-guide/ns/mapSeries/)|OPTIONAL|[schema:Text](https://schema.org/Text)|e.g. 'Explorer', 'Landranger'|
 |[rt:mapNumber](https://openactive.io/route-guide/ns/mapNumber/)|OPTIONAL|[schema:Text](https://schema.org/Text)|REQUIRED if no gridReference supplied|
@@ -780,7 +794,7 @@ It is important that the gradient information conveyed by the `RouteGradient` ob
 
 |Property|Status|Type|Notes|
 |--- |--- |--- |--- |
-|@type|REQUIRED|String|"RouteGradient"|
+|@type|REQUIRED|String|`rt:RouteGradient`|
 |[rt:maxGradient](https://openactive.io/route-guide/ns/maxGradient/)|RECOMMENDED|[schema:Text](https://schema.org/Text)|e.g. "7.5%", "4.2°"|
 |[rt:avgGradient](https://openactive.io/route-guide/ns/avgGradient/)|RECOMMENDED|[schema:Text](https://schema.org/Text)||
 |[rt:totalElevationGain](https://openactive.io/route-guide/ns/totalElevationGain/)|OPTIONAL|Integer|Unit is metres.|
@@ -793,7 +807,7 @@ It is important that the gradient information conveyed by the `RouteGradient` ob
 
 |Property|Status|Type|Notes|
 |--- |--- |--- |--- |
-|@type|REQUIRED|String|"TransportNote"|
+|@type|REQUIRED|String|`rt:TransportNote`|
 |[rt:transportMode](https://openactive.io/route-guide/ns/transportMode/)|REQUIRED|[schema:Text](https://schema.org/Text)|It is RECOMMENDED that the value of `rt:transportMode` be taken from the following list: https://openactive.io/Bus, https://openactive.io/Rail, https://openactive.io/Bicycle, https://openactive.io/Road, or https://openactive.io/Foot.|
 |[schema:description](https://schema.org/description)|REQUIRED|[schema:Text](https://schema.org/Text)|Instructions for navigation to the destination by means of the `rt:transportMode`|
 
@@ -810,7 +824,7 @@ Data publishers are advised that prospective Route users - and in particular nov
 
 |Property|Status|Type|Notes|
 |--- |--- |--- |--- |
-|@type|REQUIRED|String|"RouteDifficulty"|
+|@type|REQUIRED|String|`rt:RouteDifficulty`|
 |[rt:difficultyTerm](https://openactive.io/route-guide/ns/difficultyTerm/)|OPTIONAL|[schema:Text](https://schema.org/Text)|e.g., 'Easy', 'Strenuous'. If this value is taken from a controlled vocabulary, a `rt:difficultyDefinitionURL` SHOULD be provided pointing to the definition of these terms.|
 |[oa:activity](https://openactive.io/activity)|OPTIONAL|[skos:Concept](https://www.w3.org/2009/08/skos-reference/skos.html#Concept)](https://www.w3.org/2009/08/skos-reference/skos.html#Concept)|Specifies the physical activity for which the [rt:RouteDifficulty](https://schema.org/duration) is relevant. This activity SHOULD ideally be taken from an activity list.|
 |[schema:description](https://schema.org/description)|OPTIONAL|[schema:Text](https://schema.org/Text)||
@@ -822,7 +836,7 @@ Users of Routes, particularly in rural areas, need to be apprised of their legal
 
 |Property|Status|Type|
 |--- |--- |--- |
-|@type|REQUIRED|String|"RouteLegalAdvisory"|
+|@type|REQUIRED|String|`rt:RouteLegalAdvisory`|
 |[rt:routeDesignation](https://openactive.io/route-guide/ns/routeDesignation/)|RECOMMENDED|[rt:RouteDesignation](https://openactive.io/route-guide/ns/RouteDesignation/)|
 |[schema:description](https://schema.org/description)|OPTIONAL|[schema:Text](https://schema.org/Text)|
 |[rt:legalInformationURL](https://openactive.io/route-guide/ns/legalInformationURL/)|OPTIONAL|[schema:URL](https://schema.org/URL)|
@@ -833,7 +847,7 @@ Being able to complete a Route within a given period is important to many users,
 
 |Property|Status|Type|Notes|
 |--- |--- |--- |--- |
-|@type|REQUIRED|String|"IndicativeDuration"|
+|@type|REQUIRED|String|`rt:IndicativeDuration`|
 |[oa:activity](https://openactive.io/activity)|REQUIRED|[skos:Concept](https://www.w3.org/2009/08/skos-reference/skos.html#Concept)(https://www.w3.org/2009/08/skos-reference/skos.html#Concept)|Specifies the physical activity for which the [schema:duration](https://schema.org/duration) is relevant. This activity SHOULD ideally be taken from an activity list.|
 |[schema:duration](https://schema.org/duration)|REQUIRED|String|The duration of the event given in [[ISO8601]] format.  Durations MUST NOT be zero length.|
 
@@ -843,7 +857,7 @@ An `rt:RouteDesignation` is a formal, legal declaration of the status of a given
 
 |Property|Status|Type|Notes|
 |--- |--- |--- |--- |
-|@type|REQUIRED|String|"RouteDesignation"|
+|@type|REQUIRED|String|`rt:RouteDesignation`|
 |[rt:routeDesignationTerm](https://openactive.io/route-guide/ns/routeDesignationTerm/)|REQUIRED|[schema:Text](https://schema.org/Text)|See example below.|
 |[schema:description](https://schema.org/description)|OPTIONAL|[schema:Text](https://schema.org/Text)|See example below.|
 |[schema:url](https://schema.org/url)|OPTIONAL|[schema:URL](https://schema.org/URL)|See example below.|
@@ -899,9 +913,9 @@ To avoid potential confusion between absence of risk information and absence of 
 </p>
 <code>
 {
-     "@type": "RouteRiskAdvisory",
-     "identifiedRisk": "No risk information available",
-     "riskDescription": "No active monitoring or risk-assessment activities have been undertaken for this area."
+     "@type": "rt:RouteRiskAdvisory",
+     "rt:identifiedRisk": "No risk information available",
+     "rt:riskDescription": "No active monitoring or risk-assessment activities have been undertaken for this area."
 }
 </code>
 </div>
@@ -912,10 +926,10 @@ Data publishers should be aware that the legal and/or recommended use of recreat
 </p>
 <code>
 {
-     "@type": "RouteRiskAdvisory",
-     "identifiedRisk": "COVID-19 Risk",
-     "riskDescription": "Official government guidance regarding participation in outdoor activities changes in accordance with the severity of local epidemic conditions. Individuals wishing to use this trail are advised to check all relevant guidance and ensure that they are complying with all applicable restrictions.",
-     "riskInformationURL": "https://www.gov.uk/guidance/local-covid-alert-levels-what-you-need-to-know"
+     "@type": "rt:RouteRiskAdvisory",
+     "rt:identifiedRisk": "COVID-19 Risk",
+     "rt:riskDescription": "Official government guidance regarding participation in outdoor activities changes in accordance with the severity of local epidemic conditions. Individuals wishing to use this trail are advised to check all relevant guidance and ensure that they are complying with all applicable restrictions.",
+     "rt:riskInformationURL": "https://www.gov.uk/guidance/local-covid-alert-levels-what-you-need-to-know"
 
 }
 </code>
@@ -923,7 +937,7 @@ Data publishers should be aware that the legal and/or recommended use of recreat
 
 |Property|Status|Type|Notes|
 |--- |--- |--- |--- |
-|@type|REQUIRED|String|"RouteRiskAdvisory"|
+|@type|REQUIRED|String|`rt:RouteRiskAdvisory`|
 |[rt:identifiedRisk](https://openactive.io/route-guide/ns/identifiedRisk/)|OPTIONAL|[schema:Text](https://schema.org/Text)|e.g., "crime incidence","harassment reported", "shared with heavy traffic"|
 |[rt:riskModifiers](https://openactive.io/route-guide/ns/riskModifiers/)|OPTIONAL|Array of [schema:Text](https://schema.org/Text)|Contextual factors influencing identifiedRisks, e.g. "time of day", "season"|
 |[rt:riskMitigators](https://openactive.io/route-guide/ns/riskMitigators/)|OPTIONAL|Array of [schema:Text](https://schema.org/Text)|Contextual factors reducing identifiedRisks, e.g. "guardrails provided", "well-lit"|
@@ -938,7 +952,7 @@ Route Access Restrictions convey information regarding restrictions on use of or
 
 |Property|Status|Type|Notes|
 |--- |--- |--- |--- |
-|@type|REQUIRED|String|"RouteAccessRestriction"|
+|@type|REQUIRED|String|`rt:RouteAccessRestriction`|
 |[rt:routeAccessRestrictionTerm](https://openactive.io/route-guide/ns/routeAccessRestrictionTerm/)|OPTIONAL|[schema:Text](https://schema.org/Text)|e.g. "Routine maintenance", "Closed in deer mating season", "Dogs not allowed"|
 |[schema:description](https://schema.org/description)|RECOMMENDED|[schema:Text](https://schema.org/Text)|Further information regarding the nature of the restriction, in the event that the `routeAccessRestrictionTerm` is not sufficiently clear or full on its own.|
 |[rt:routeAccessRestrictionInformationURL](https://openactive.io/route-guide/ns/routeAccessRestrictionInformationURL/)|OPTIONAL|[schema:URL](https://schema.org/URL)|Should point to further advice about the restriction, e.g. https://canalrivertrust.org.uk/notices/winter|
@@ -982,7 +996,7 @@ In addition, the following structural constraints apply:
 
 |Property|Status|Type|Notes|
 |--- |--- |--- |--- |
-|@type|REQUIRED|"RouteSegmentGuide"||
+|@type|REQUIRED|String|`rt:RouteSegmentGuide`||
 |[schema:position](https://schema.org/position)|RECOMMENDED|Integer|Indicates the presentation order of `Route Segment`s within the parent Route. This ordering should normally be present, except for unusual situations such as e.g., modelling `RouteGuide`s that are otherwise unsegmented but for access points. In cases where `RouteSegmentGroup`s are provided, this property is REQUIRED (See below, [Grouping Route Segments](#grouping-route-segments-rt-routesegmentgroup)).|
 |[rt:alternativeSegmentTo](https://openactive.io/route-guide/ns/alternativeSegmentTo/)|OPTIONAL|Array of schema:URL|An array of `@id` values pointing to Route Segment Guides describing alternative Route Segments that may be taken in preference to the declaring `Segment`. Each alternative has its own `position` value; see the note on `position` below.|
 
@@ -1055,7 +1069,7 @@ In the case of exceptionally lengthy routes (see e.g. ExploreKent's [Elham Valle
 
 |Property|Status|Type|Notes|
 |--- |--- |--- |--- |
-|@type|REQUIRED|String|"RouteSegmentGroup"|
+|@type|REQUIRED|String|`rt:RouteSegmentGroup`|
 |@id|RECOMMENDED|URI|A URI providing a unique, stable identifier for the resource. Note that an `@id` value is REQUIRED if `alternativeGroupTo` is supplied.|
 |[schema:name](https://schema.org/name)|REQUIRED|String|The name of the grouping.|
 |[schema:description](https://schema.org/description)|RECOMMENDED|String|A free text description of the grouping, and the rationale for seeing its member Route Segments as related in some way.|
@@ -1540,10 +1554,11 @@ the following example shows how to use this extension:
 <pre class="example" title="Example of a custom context"><code>
   {
     "@context": [
-"https://openactive.io/",
-"https://example.org/custom.jsonld"
+      "https://openactive.io/",
+      "https://openactive.io/route-guide/ns/rt.jsonld",
+      "https://example.org/custom.jsonld"
     ],
-    "type": "Event",
+    "@type": "rt:RouteGuide",
     "ext:myCustomProperty": "foo"
   }
 </code></pre>
