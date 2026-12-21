@@ -972,7 +972,7 @@ The table below indicates which Route Guide properties should be viewed as inher
 |[rt:riskInformation](https://openactive.io/route-guide/ns/riskInformation/)|Yes|
 |[rt:legalAdvisory](https://openactive.io/route-guide/ns/legalAdvisory/)|Yes|
 |[rt:routeAccessRestriction](https://openactive.io/route-guide/ns/routeAccessRestriction/)|Yes|
-|[oa:suggestedEquipment](https://openactive.io/suggestedEquipment)|Yes|
+|[rt:suggestedEquipment](https://openactive.io/route-guide/ns/suggestedEquipment/)|Yes|
 |[schema:image](https://schema.org/image)|Yes|
 |[schema:review](https://schema.org/review)|Yes|
 |[schema:contactPoint](https://schema.org/contactPoint)|Yes|
@@ -996,7 +996,7 @@ In the case of exceptionally lengthy routes (see e.g. ExploreKent's [Elham Valle
 |[schema:name](https://schema.org/name)|REQUIRED|String|The name of the grouping.|
 |[schema:description](https://schema.org/description)|RECOMMENDED|String|A free text description of the grouping, and the rationale for seeing its member Route Segments as related in some way.|
 |[rt:includesSegments](https://openactive.io/route-guide/ns/includesSegments/)|REQUIRED|Array of [URL](http://schema.org/URL)|The individual `RouteSegmentGuide` objects the `RouteSegmentGroup` comprises, as identified by the value of their `@id`.|
-|[alternativeGroupTo](https://openactive.io/isAlternativeGroupTo)|REQUIRED|Array of [URL](http://schema.org/URL)|Used to indicate that this `RouteSegmentGroup`'s collection of `RouteSegmentGuide`s serves as an alternative to the list of Route Segments given in this `Array` and expressed as a list of `RouteSegmentGuide` `@id`s. Where this value is provided, it is RECOMMENDED that the `description` supply reasons why one or another alternative (e.g. distance, accessibility) might be preferred.  |
+|[rt:alternativeGroupTo](https://openactive.io/route-guide/ns/alternativeGroupTo/)|OPTIONAL|Array of [URL](http://schema.org/URL)|Used to indicate that this `RouteSegmentGroup`'s collection of `RouteSegmentGuide`s serves as an alternative to the list of Route Segments given in this `Array` and expressed as a list of `RouteSegmentGuide` `@id`s. Where this value is provided, it is RECOMMENDED that the `description` supply reasons why one or another alternative (e.g. distance, accessibility) might be preferred.  |
 <p></p>
 
 ### Providing additional historical, scientific, or cultural information (`schema:Article`)

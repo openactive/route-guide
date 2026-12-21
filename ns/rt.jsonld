@@ -28,6 +28,14 @@
       "rdfs:comment": "Historical, scientific, or any other information providing interesting background detail regarding the RoutePoint."
     },
     {
+      "@id": "rt:alternativeGroupTo",
+      "@type": "rdf:Property",
+      "rdfs:label": "alternativeGroupTo",
+      "schema:domainIncludes": "rt:RouteSegmentGroup",
+      "schema:rangeIncludes": "schema:URL",
+      "rdfs:comment": "Used to indicate that this RouteSegmentGroup's collection of RouteSegmentGuides serves as an alternative to the list of Route Segments given in this Array and expressed as a list of RouteSegmentGuide @ids. Where this value is provided, it is RECOMMENDED that the description supply reasons why one or another alternative (e.g. distance, accessibility) might be preferred."
+    },
+    {
       "@id": "rt:alternativeSegmentTo",
       "@type": "rdf:Property",
       "rdfs:label": "alternativeSegmentTo",
