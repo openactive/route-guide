@@ -296,10 +296,11 @@ Generally, the most convenient form for publishing `RouteGuide` data will be as 
 
 For further information, see the [Realtime Paged Data Exchange 1.0](https://www.w3.org/2017/08/realtime-paged-data-exchange/) specification.
 
-Note two specific implications of publishing RouteGuide data:
+Note three specific implications of publishing RouteGuide data as an RPDE feed:
 
 1. The `kind` attribute of the RPDE wrapper **must** be `RouteGuide`.
-1. The `lastModfied` attribute **must** be populated, and its value **must** be made available as a Unix 'epoch' value in the `modified` attribute of the RPDE wrapper.
+1. The [`schema:dateModified`](https://schema.org/dateModified) property of the `RouteGuide` **must** be populated, giving the last point at which route information was added or edited.
+1. The `modified` attribute of the RPDE wrapper follows the RPDE specification: its value **must** change whenever the item is updated or deleted. It is a feed-ordering value, and need not be derived from `schema:dateModified`.
 
 ### The Activity List
 
