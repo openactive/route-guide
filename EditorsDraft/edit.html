@@ -185,7 +185,7 @@ font-size: 220%;
 padding-top: 0px !important;
     }
     .remove {
-background-colour: yellow;
+background-color: yellow;
     }
     code {
   color: #C83500;
@@ -268,7 +268,7 @@ The purpose of the OpenActive initiative is to increase participation in physica
 
 Reflecting the wide variety of tools and platforms in use, and also that the sector is at an
 early stage in sharing its data more widely, this specification does not prescribe specific
-data formats or APIs. Ideally opportunity data could be published as JSON, XML, CSV or other formats.
+data formats or APIs. Ideally route guide data could be published as JSON, XML, CSV or other formats.
 
 ### Create an extensible framework
 
@@ -371,7 +371,7 @@ numbered "Example" header in khaki. Examples are always informative.
 The content of the example is in monospace font and may be syntax colored.
 </pre>
 <div class="advisement">
-  <div role="heading" class="note-title marker" id="h-note" aria-level="3"><span>Advisement</span></div>
+  <div role="heading" class="note-title marker" id="h-note-advisement" aria-level="3"><span>Advisement</span></div>
 Advisements are used to highlight important normative statements, in particular best practices.
 </div>
 
@@ -381,7 +381,7 @@ Advisements are used to highlight important normative statements, in particular 
 
 The data model described in the following sections reuses existing standards and vocabularies which
 have then been extended to cover the additional requirements needs to support the publication of
-opportunity data.
+route guide data.
 
 The Simple Knowledge Organisation System ([[SKOS]]) is a W3C standard for publishing taxonomies and
 category schemes. It can be used to help publish and organise Activity Lists and to describe
@@ -447,7 +447,7 @@ definitions in SKOS, Schema.org, the OpenActive Vocabulary ([[OpenActive-Vocabul
 |--- |--- |--- |
 |Activity List|[skos:ConceptScheme](https://www.w3.org/2009/08/skos-reference/skos.html#ConceptScheme)|Activity lists are controlled vocabularies and map well to the definition of a SKOS Concept Scheme.|
 |Physical Activity|[skos:Concept](https://www.w3.org/2009/08/skos-reference/skos.html#Concept)|Individual Physical Activities can be represented as individual SKOS concepts|
-|Place|[schema:Place](https://schema.org/Place)|As well as the general definition of a Place, Schema.org defines sub-types including
+|Place|[schema:Place](https://schema.org/Place)|As well as the general definition of a Place, Schema.org defines sub-types including [schema:Park](https://schema.org/Park), [schema:TouristAttraction](https://schema.org/TouristAttraction) and [schema:Landform](https://schema.org/Landform) which can be used where appropriate|
 |Organization|[schema:Organization](https://schema.org/Organization)|Covers all types of organisations, including companies, clubs, etc|
 |Person|[schema:Person](https://schema.org/Person)|An individual person|
 
@@ -471,7 +471,7 @@ This specification provides three properties for identifying resources:
 
 * `@id` - is used to [assign a globally unique URI to a resource](https://www.w3.org/TR/json-ld/#node-identifiers). This may resolve to further machine-readable
  information about the resource, e.g. as a reference to an API endpoint. When supplied, this URI <em class="rfc2119">MUST</em> be stable and unchanging over time. Applications harvesting and
- indexing opportunity data <em class="rfc2119">SHOULD</em> use this as the unique identifier for the resource
+ indexing route guide data <em class="rfc2119">SHOULD</em> use this as the unique identifier for the resource
 * [schema:url](https://schema.org/url) - provides a link to a public web page about the resource. Further machine-readable metadata
 <em class="rfc2119">MAY</em> be discoverable from that web page. Applications <em class="rfc2119">MUST</em> be able to use this URL as a means for providing users with a link to more information about a resource
 * [schema:identifier](https://schema.org/identifier) - provides a means of sharing other identifiers for a resource, e.g. a company or registration number for an Organization, or an internal identifier for an Event. Other public identifiers can be provided via a [schema:PropertyValue](https://schema.org/PropertyValue). Applications <em class="rfc2119">MAY</em> use this
@@ -484,7 +484,7 @@ If applicable then publishers may choose to use the same URI for these two prope
 applications <em class="rfc2119">MAY</em> choose to rely on the value of the [schema:url](https://schema.org/url) property as a unique identifier.
 
 The option to use two different URLs is useful when there is a need to distinguish between a unique identifier and a
-public resource. For example a platform hosting opportunity data may need to assign a unique identifier to a resource that is separate to its public web page.
+public resource. For example a platform hosting route guide data may need to assign a unique identifier to a resource that is separate to its public web page.
 
 <pre class="example" title="Simple route description"><code>
   {
@@ -581,7 +581,7 @@ Data publishers <em class="rfc2119">MAY</em> include additional properties,
 e.g. from Schema.org or other vocabularies when helpful to describe their data.
 See the section on **Extending the Model** for more information.
 
-Applications that consume opportunity data <em class="rfc2119">MUST</em> ignore
+Applications that consume route guide data <em class="rfc2119">MUST</em> ignore
 any properties that they don't understand. This allows data publishing practices
 within the sector to evolve as required.
 
@@ -625,7 +625,7 @@ Note that `RouteGuide` is a subclass of [`schema:CreativeWork`](https://schema.o
 |Property|Status|Type|Notes|
 |--- |--- |--- |--- |
 |@type|REQUIRED|String|`rt:RouteGuide`|
-|@id|REQUIRED|[schema:url](https://schema.org/url)|A URI providing a unique identifier for the resource|
+|@id|REQUIRED|URI|A URI providing a unique identifier for the resource|
 |[schema:name](https://schema.org/name)|REQUIRED|[schema:Text](https://schema.org/Text)|The name of the Route|
 |[schema:url](https://schema.org/url)|OPTIONAL|[schema:url](https://schema.org/url)|A URL to a web page (or section of a page) describing the Route.|
 |[schema:author](https://schema.org/author)|OPTIONAL|Array of [schema:Person](https://schema.org/Person) or [schema:Organization](https://schema.org/Organization)|Individual(s) or group(s) responsible for creating the original Route Guide information|
@@ -634,7 +634,7 @@ Note that `RouteGuide` is a subclass of [`schema:CreativeWork`](https://schema.o
 |[rt:verificationRecord](https://openactive.io/route-guide/ns/verificationRecord/)|RECOMMENDED|[`rt:VerificationRecord`](https://openactive.io/route-guide/ns/VerificationRecord/)|See below, [Describing Route Verification](#describing-route-verification-rt-verificationrecord).|
 |[schema:description](https://schema.org/description)|REQUIRED|[schema:Text](https://schema.org/Text)|A free text description of the Route.|
 |[schema:headline](https://schema.org/headline)|OPTIONAL|[schema:Text](https://schema.org/Text)|A short summary of the Route, for use as a tagline or preview.|
-|[oa:activity](https://openactive.io/activity)|REQUIRED|Array of [skos:Concept](https://www.w3.org/2009/08/skos-reference/skos.html#Concept)|Specifies one or more physical activities that will take place during an event. The activities should ideally be taken from an activity list. In the context of Route Guides, the activity specified will normally be one or more of https://openactive.io/activity-list#_4a19873e-118e-43f4-b86e-05acba8fb1de ("cycling"), https://openactive.io/activity-list#_95092977-5a20-4d6e-b312-8fddabe71544 ("walking") https://openactive.io/activity-list#_72ddb2dc-7d75-424e-880a-d90eabe91381 ("running"), https://openactive.io/activity-list#_45a372d9-baca-4f6c-859f-04de3efae742 ("Horse riding"), or a narrower term within these. For further guidance, see the Opportunity specification, [Describing Physical Activities](https://www.openactive.io/modelling-opportunity-data/EditorsDraft/#describing-physical-activities)|
+|[oa:activity](https://openactive.io/activity)|REQUIRED|Array of [skos:Concept](https://www.w3.org/2009/08/skos-reference/skos.html#Concept)|Specifies one or more physical activities for which the Route is suitable. The activities should ideally be taken from an activity list. In the context of Route Guides, the activity specified will normally be one or more of https://openactive.io/activity-list#_4a19873e-118e-43f4-b86e-05acba8fb1de ("cycling"), https://openactive.io/activity-list#_95092977-5a20-4d6e-b312-8fddabe71544 ("walking") https://openactive.io/activity-list#_72ddb2dc-7d75-424e-880a-d90eabe91381 ("running"), https://openactive.io/activity-list#_45a372d9-baca-4f6c-859f-04de3efae742 ("Horse riding"), or a narrower term within these. For further guidance, see the Opportunity specification, [Describing Physical Activities](https://www.openactive.io/modelling-opportunity-data/EditorsDraft/#describing-physical-activities)|
 |[rt:distance](https://openactive.io/route-guide/ns/distance/)|REQUIRED|[schema:QuantitativeValue](https://schema.org/QuantitativeValue)|Length of Route. MUST include both `value` and `unitCode`. `unitCode` is a UN/CEFACT Common Code, e.g. `KMT` for kilometres. See [Distance units](#distance-units).|
 |[rt:indicativeDuration](https://openactive.io/route-guide/ns/indicativeDuration/)|RECOMMENDED|Array of [rt:IndicativeDuration](https://openactive.io/route-guide/ns/IndicativeDuration/)|See [Describing Indicative Duration](#describing-indicative-durations-rt-indicativeduration)|
 |[rt:startPoint](https://openactive.io/route-guide/ns/startPoint/)|REQUIRED|[rt:RoutePoint](https://openactive.io/route-guide/ns/RoutePoint/)|On modelling values here, see below: [Describing Route Points](#describing-route-points-start-end-and-of-interest-rt-routepoint).|
@@ -775,7 +775,7 @@ Such points, for the purpose of describing Routes, are a specialisation and exte
 |Property|Status|Type|Notes|
 |--- |--- |--- |--- |
 |@type|REQUIRED|String|`rt:RoutePoint`|
-|[schema:name](https://schema.org/name)|OPTIONAL|[schema:Text](https://schema.org.Text)||
+|[schema:name](https://schema.org/name)|OPTIONAL|[schema:Text](https://schema.org/Text)||
 |[schema:geo](https://schema.org/geo)|OPTIONAL|[schema:GeoCoordinates](https://schema.org/GeoCoordinates)|The geographic co-ordinates, specified as a latitude and longitude of a Place|
 |[rt:isAccessPoint](https://openactive.io/route-guide/ns/isAccessPoint/)|OPTIONAL|[schema:Boolean](https://schema.org/Boolean)|Whether or not it is possible to join the Route as a whole at this point.|
 |[rt:isRecommendedAccessPoint](https://openactive.io/route-guide/ns/isRecommendedAccessPoint/)|OPTIONAL|[schema:Boolean](https://schema.org/Boolean)|Whether or not it is recommended to join the Route as a whole at this point, because of e.g. particular amenities at this point, or because the `RouteGuide` has been specifically tailored to facilitate this particular experience of it. On `RouteGuide` `startPoint` and `endPoint` attributes this defaults to `true`; otherwise it defaults to `false`.|
@@ -786,7 +786,7 @@ Such points, for the purpose of describing Routes, are a specialisation and exte
 |[schema:amenityFeature](https://schema.org/amenityFeature)|RECOMMENDED|Array of [schema:LocationFeatureSpecification](https://schema.org/LocationFeatureSpecification)|Used to indicate whether specific amenities are available at a location. The value of this property will be an array of [schema:LocationFeatureSpecification](https://schema.org/LocationFeatureSpecification) objects. For examples and further information see ["Describing Amenities"](https://www.openactive.io/modelling-opportunity-data/#describing-amenities) in the Modelling Opportunity Data specification. Other examples of amenities in a `RouteGuide` context might be a cafe or bicycle parking.|
 |[rt:additionalInformation](https://openactive.io/route-guide/ns/additionalInformation/)|OPTIONAL|Array of [schema:Article](https://schema.org/Article)|Historical, scientific, or any other information providing interesting background detail regarding the RoutePoint.|
 |[rt:userGeneratedContent](https://openactive.io/route-guide/ns/userGeneratedContent/)|OPTIONAL|Array of [schema:CreativeWork](https://schema.org/CreativeWork)|Links to user-generated content, such as e.g. images, video, or descriptions of the RoutePoint, etc. If this field is populated, it is recommended that the data-publisher have some means of filtering and otherwise curating user-generated content prior to publication.|
-|[schema:sameAs](https://schema.org/sameAd)|OPTIONAL|[schema:URL](https://schema.org/URL)|URL of a reference Web page that unambiguously indicates the Place's identity. E.g. the URL of the item's Wikipedia page, Wikidata entry, or official website.|
+|[schema:sameAs](https://schema.org/sameAs)|OPTIONAL|[schema:URL](https://schema.org/URL)|URL of a reference Web page that unambiguously indicates the Place's identity. E.g. the URL of the item's Wikipedia page, Wikidata entry, or official website.|
 
 ### Describing Map References (`rt:MapReference`)
 
@@ -832,7 +832,7 @@ It is important that the gradient information conveyed by the `RouteGradient` ob
 The `rt:RouteDifficulty` model describes the effort and level of fitness required to successfully complete a Route. Such assessments necessarily contain a strong subjective component, and data publishers are therefore encouraged to use the [`schema:description`](https://schema.org/description) field to ground their assessment in more concrete terms such as `rt:distance`, `rt:gradient`, or `rt:indicativeDuration`, and/or to provide a `difficultyDefinitionURL` further explaining the rationale behind their assessment of difficulty. In addition, values provided in `oa:category` (such as e.g. 'pushchair-friendly') may provide valuable additional context.
 
 <div class="advisement">
-  <div role="heading" class="note-title marker" id="h-note" aria-level="3"><span>Difficulty Level and Novice Users</span></div>
+  <div role="heading" class="note-title marker" id="h-note-difficulty-novice" aria-level="3"><span>Difficulty Level and Novice Users</span></div>
 Data publishers are advised that prospective Route users - and in particular novice or beginning walkers - often have difficulty assessing the degree of challenge involved in traversing a Route, either being readily discouraged from Routes they are in fact capable of or, more rarely, finding themselves exhausted or lost in the midst of difficult Routes they are as yet unprepared for. Publishers are accordingly recommended to devote care and attention to the difficulty information they provide, in particular to articulating the significance of the different components (gradient, distance, conditions, etc.) involved in accurately conveying difficulty.
 </div>
 
@@ -842,7 +842,7 @@ Data publishers are advised that prospective Route users - and in particular nov
 |--- |--- |--- |--- |
 |@type|REQUIRED|String|`rt:RouteDifficulty`|
 |[rt:difficultyTerm](https://openactive.io/route-guide/ns/difficultyTerm/)|OPTIONAL|[schema:Text](https://schema.org/Text)|e.g., 'Easy', 'Strenuous'. If this value is taken from a controlled vocabulary, a `rt:difficultyDefinitionURL` SHOULD be provided pointing to the definition of these terms.|
-|[oa:activity](https://openactive.io/activity)|OPTIONAL|[skos:Concept](https://www.w3.org/2009/08/skos-reference/skos.html#Concept)](https://www.w3.org/2009/08/skos-reference/skos.html#Concept)|Specifies the physical activity for which the [rt:RouteDifficulty](https://schema.org/duration) is relevant. This activity SHOULD ideally be taken from an activity list.|
+|[oa:activity](https://openactive.io/activity)|OPTIONAL|[skos:Concept](https://www.w3.org/2009/08/skos-reference/skos.html#Concept)|Specifies the physical activity for which the [rt:RouteDifficulty](https://schema.org/duration) is relevant. This activity SHOULD ideally be taken from an activity list.|
 |[schema:description](https://schema.org/description)|OPTIONAL|[schema:Text](https://schema.org/Text)||
 |[rt:difficultyDefinitionURL](https://openactive.io/route-guide/ns/difficultyDefinitionURL/)|OPTIONAL|[schema:URL](https://schema.org/URL)|e.g. https://www.ramblers.org.uk/go-walking/about-group-walks/walks-difficulty.aspx|
 
@@ -865,7 +865,7 @@ Being able to complete a Route within a given period is important to many users,
 |--- |--- |--- |--- |
 |@type|REQUIRED|String|`rt:IndicativeDuration`|
 |[oa:activity](https://openactive.io/activity)|REQUIRED|[skos:Concept](https://www.w3.org/2009/08/skos-reference/skos.html#Concept)(https://www.w3.org/2009/08/skos-reference/skos.html#Concept)|Specifies the physical activity for which the [schema:duration](https://schema.org/duration) is relevant. This activity SHOULD ideally be taken from an activity list.|
-|[schema:duration](https://schema.org/duration)|REQUIRED|String|The duration of the event given in [[ISO8601]] format.  Durations MUST NOT be zero length.|
+|[schema:duration](https://schema.org/duration)|REQUIRED|String|The indicative time taken to complete the Route for the given activity, in [[ISO8601]] format.  Durations MUST NOT be zero length.|
 
 ### Describing Route Designations (`rt:RouteDesignation`)
 
@@ -984,6 +984,7 @@ Because the condition and maintenance status of Routes can change over time, it 
 
 |Property|Status|Type|Notes|
 |--- |--- |--- |--- |
+|@type|REQUIRED|String|`rt:VerificationRecord`|
 |[rt:verifiedBy](https://openactive.io/route-guide/ns/verifiedBy/)|REQUIRED|Array of [schema:Person](https://schema.org/Person) or [schema:Organization](https://schema.org/Organization)|Person or organisation who has confirmed accuracy of Route information|
 |[rt:dateVerified](https://openactive.io/route-guide/ns/dateVerified/)|REQUIRED|[schema:Date](https://schema.org/Date) or [schema:DateTime](https://schema.org/DateTime)|The most recent date upon which accuracy of Route information was verified by the [schema:Person](https://schema.org/Person) or [schema:Organization](https://schema.org/Organization) responsible. |
 
@@ -1000,7 +1001,7 @@ Route Segment Guides, then, are identical to Route Guides, with the following ex
 
 1. The availability of an OPTIONAL `alternativeSegmentTo` attribute, in cases where the end user has two alternative `Route Segment`s or series thereof (e.g., a short and steep `Segment` alongside a longer, more leisurely, alternative) to complete their journey.
 
-1. Segments MUST NOT themselves contain Segments. That is to say, the `segments` attribute is FORBIDDEN for Route Segment Guides.
+1. Segments MUST NOT themselves contain Segments. That is to say, the `segments` attribute MUST NOT be used on Route Segment Guides.
 
 1. Because the parent Route Guide can be assumed to convey the necessary information to users, all attributes are OPTIONAL for Route Segment Guides, even those that are marked as REQUIRED for Route Guides.
 
@@ -1012,7 +1013,8 @@ In addition, the following structural constraints apply:
 
 |Property|Status|Type|Notes|
 |--- |--- |--- |--- |
-|@type|REQUIRED|String|`rt:RouteSegmentGuide`||
+|@type|REQUIRED|String|`rt:RouteSegmentGuide`|
+|@id|RECOMMENDED|URI|A URI providing a unique, stable identifier for the Route Segment Guide. `@id` is not inherited from the parent Route Guide. An `@id` value is REQUIRED if the Segment is referenced by `alternativeSegmentTo` or `includesSegments`.|
 |[schema:position](https://schema.org/position)|RECOMMENDED|Integer|Indicates the presentation order of `Route Segment`s within the parent Route. This ordering should normally be present, except for unusual situations such as e.g., modelling `RouteGuide`s that are otherwise unsegmented but for access points. In cases where `RouteSegmentGroup`s are provided, this property is REQUIRED (See below, [Grouping Route Segments](#grouping-route-segments-rt-routesegmentgroup)).|
 |[rt:alternativeSegmentTo](https://openactive.io/route-guide/ns/alternativeSegmentTo/)|OPTIONAL|Array of schema:URL|An array of `@id` values pointing to Route Segment Guides describing alternative Route Segments that may be taken in preference to the declaring `Segment`. Each alternative has its own `position` value; see the note on `position` below.|
 
@@ -1021,7 +1023,7 @@ The `position` attribute gives client applications the order in which to present
 </div>
 
 <div class="advisement">
-  <div role="heading" class="note-title marker" id="h-note" aria-level="3"><span>Alternative Segments and Route Properties</span></div>
+  <div role="heading" class="note-title marker" id="h-note-alternative-segments" aria-level="3"><span>Alternative Segments and Route Properties</span></div>
 Data publishers are cautioned to ensure that properties defined for the `RouteGuide` as a whole - in particular, `routeDifficulty` - remain applicable even once alternative segments are taken into account. If, for instance, one segment is quite difficult and another fairly easy, this SHOULD be indicated clearly at both the Route and Route Segment levels.
 </div>
 
@@ -1036,7 +1038,7 @@ The table below indicates which Route Guide properties should be viewed as inher
 |Property|Inherited?|
 |--- |--- |
 |`@type`|No|
-|`@id`|Yes|
+|`@id`|No|
 |[schema:name](https://schema.org/name)|Yes|
 |[schema:url](https://schema.org/url)|Yes|
 |[schema:author](https://schema.org/author)|Yes|
@@ -1089,8 +1091,8 @@ In the case of exceptionally lengthy routes (see e.g. ExploreKent's [Elham Valle
 |@id|RECOMMENDED|URI|A URI providing a unique, stable identifier for the resource. Note that an `@id` value is REQUIRED if `alternativeGroupTo` is supplied.|
 |[schema:name](https://schema.org/name)|REQUIRED|String|The name of the grouping.|
 |[schema:description](https://schema.org/description)|RECOMMENDED|String|A free text description of the grouping, and the rationale for seeing its member Route Segments as related in some way.|
-|[rt:includesSegments](https://openactive.io/route-guide/ns/includesSegments/)|REQUIRED|Array of [URL](http://schema.org/URL)|The individual `RouteSegmentGuide` objects the `RouteSegmentGroup` comprises, as identified by the value of their `@id`.|
-|[rt:alternativeGroupTo](https://openactive.io/route-guide/ns/alternativeGroupTo/)|OPTIONAL|Array of [URL](http://schema.org/URL)|Used to indicate that this `RouteSegmentGroup`'s collection of `RouteSegmentGuide`s serves as an alternative to the list of Route Segments given in this `Array` and expressed as a list of `RouteSegmentGuide` `@id`s. Where this value is provided, it is RECOMMENDED that the `description` supply reasons why one or another alternative (e.g. distance, accessibility) might be preferred.  |
+|[rt:includesSegments](https://openactive.io/route-guide/ns/includesSegments/)|REQUIRED|Array of [URL](https://schema.org/URL)|The individual `RouteSegmentGuide` objects the `RouteSegmentGroup` comprises, as identified by the value of their `@id`.|
+|[rt:alternativeGroupTo](https://openactive.io/route-guide/ns/alternativeGroupTo/)|OPTIONAL|Array of [URL](https://schema.org/URL)|Used to indicate that this `RouteSegmentGroup`'s collection of `RouteSegmentGuide`s serves as an alternative to the list of Route Segments given in this `Array` and expressed as a list of `RouteSegmentGuide` `@id`s. Where this value is provided, it is RECOMMENDED that the `description` supply reasons why one or another alternative (e.g. distance, accessibility) might be preferred.  |
 <p></p>
 
 ### Providing additional historical, scientific, or cultural information (`schema:Article`)
@@ -1102,9 +1104,9 @@ In the context of RouteGuides, such pieces are modelled as [schema:Articles](htt
 |Property|Status|Type|Notes|
 |--- |--- |--- |--- |
 |[schema:headline](https://schema.org/headline)|RECOMMENDED|[schema:Text](https://schema.org/Text)|The title, or headline, of the piece|
-|[schema:image]((https://schema.org/image)|OPTIONAL|Array of [schema:URL](https://schema.org/URL) or [schema:ImageObject](https://schema.org/ImageObject)|Images relevant to the text of the Article.|
-|[schema:author]((https://schema.org/author)|OPTIONAL|[schema:Text](https://schema.org/Text)|The author of the Article.|
-|[schema:articleBody]((https://schema.org/articleBody)|REQUIRED|[schema:Text](https://schema.org/Text)|The actual content of the Article.|
+|[schema:image](https://schema.org/image)|OPTIONAL|Array of [schema:URL](https://schema.org/URL) or [schema:ImageObject](https://schema.org/ImageObject)|Images relevant to the text of the Article.|
+|[schema:author](https://schema.org/author)|OPTIONAL|[schema:Text](https://schema.org/Text)|The author of the Article.|
+|[schema:articleBody](https://schema.org/articleBody)|REQUIRED|[schema:Text](https://schema.org/Text)|The actual content of the Article.|
 
 ### Describing Reviews (`schema:Review`)
 
@@ -1114,7 +1116,7 @@ Of the many attributes defined for use with `schema:Review`s, the following are 
 
 |Property|Status|Type|Notes|
 |--- |--- |--- |--- |
-|[schema:reviewBody](https://schema.org/Review)|RECOMMENDED|[schema:Text](https://schema.org/Text)|A short freetext review of the Route or RouteSegment.|
+|[schema:reviewBody](https://schema.org/reviewBody)|RECOMMENDED|[schema:Text](https://schema.org/Text)|A short freetext review of the Route or RouteSegment.|
 |[schema:reviewRating](https://schema.org/reviewRating)|RECOMMENDED|[schema:Text](https://schema.org/Text)|A numerical rating (typically out of five) for the Route or RouteGuide.|
 |[schema:author](https://schema.org/author)|RECOMMENDED|[schema:Person](https://schema.org/Person)|The person responsible for the review.|
 
@@ -1127,10 +1129,10 @@ The `schema:CreativeWork` model is extremely flexible, and implementers are enco
 |Property|Status|Type|Notes|
 |--- |--- |--- |--- |
 |@type|REQUIRED|String|"CreativeWork"|
-|[schema:creator](https://schema.org/creator)|RECOMMENDED|[Person](http://schema.org/Person)|The individual, howsoever identified (e.g. full name, user handle), responsible for creating the content.|
-|[schema:accountablePerson](http://schema.org/accountablePerson)|RECOMMENDED|[Person](http://schema.org/Person)|In the context of user-generated content, the `accountablePerson` is the editor, curator, or reviewer who approves and if necessary edits the user-contributed submissions prior to publication.|
+|[schema:creator](https://schema.org/creator)|RECOMMENDED|[Person](https://schema.org/Person)|The individual, howsoever identified (e.g. full name, user handle), responsible for creating the content.|
+|[schema:accountablePerson](https://schema.org/accountablePerson)|RECOMMENDED|[Person](https://schema.org/Person)|In the context of user-generated content, the `accountablePerson` is the editor, curator, or reviewer who approves and if necessary edits the user-contributed submissions prior to publication.|
 |[schema:spatialCoverage](https://schema.org/spatialCoverage)|REQUIRED|`schema:Place`|The spatialCoverage of a CreativeWork indicates the place(s) which are the focus of the content - typically, in this context, the location of the Route, or points along it.|
-|[schema:associatedMedia](https://schema.org/spatialCoverage)|REQUIRED|`schema:MediaObject`|The video, photograph, or other digital object contributed by the user.|
+|[schema:associatedMedia](https://schema.org/associatedMedia)|REQUIRED|`schema:MediaObject`|The video, photograph, or other digital object contributed by the user.|
 
 ### Describing `RouteGuide` Provenance (`schema:isBasedOn`)
 
@@ -1470,7 +1472,7 @@ All example data provided by kind permission of the National Trust.
 
 ## Extending the Model
 
-The previous sections describe how to publish opportunity data using a combination of existing and new vocabularies.
+The previous sections describe how to publish route guide data using a combination of existing and new vocabularies.
 But this approach may not address every requirement. Specific applications may need custom extensions and the community may need to
 revise or improve the core model presented here.
 
@@ -1478,9 +1480,9 @@ Future versions of the specification may have a wider scope, e.g. to meet the ne
 or of new data users.
 
 With this in mind, the following sections briefly outline some expected ways in which this specification and the practice of
-publishing of opportunity data may evolve.
+publishing of route guide data may evolve.
 
-To support changing practice, consumers of opportunity data <em class="rfc2119">SHOULD</em> be liberal in what they accept
+To support changing practice, consumers of route guide data <em class="rfc2119">SHOULD</em> be liberal in what they accept
 from data publishers, to allow the use of additional properties.
 
 ### Versioning Policy
@@ -1503,7 +1505,7 @@ that are not directly referenced in this document.
 Rather than reflect the whole of these specifications in this document, we have
 chosen to include those types and properties that:
 
-* are necessary to document a basic framework for publishing opportunity data
+* are necessary to document a basic framework for publishing route guide data
 * are useful to highlight to encourage consistent usage across the community
 * have stricter conformance rules than those used by [[SCHEMA-ORG]]. For example where
 we have agreed to specific uses of properties to increase quality and consistency
@@ -1521,7 +1523,7 @@ to this specification.
 ### Defining Custom Vocabularies
 
 Individual publishers, or members of the community may identify new requirements
-for publishing opportunity data that are not covered by this specification or
+for publishing route guide data that are not covered by this specification or
 [[SCHEMA-ORG]].
 
 These new requirements might result in:
@@ -1536,7 +1538,7 @@ and their data users
 
 In all of these cases we encourage discussion of requirements and extensions via
 the OpenActive Community Group, as the primary forum for standardising the
-publication of opportunity data.
+publication of route guide data.
 
 #### Defining and Using Custom Namespaces
 
