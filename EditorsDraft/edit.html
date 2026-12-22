@@ -711,7 +711,7 @@ Publishers SHOULD NOT combine, within one linked file, geometry from sources pub
 
 Where a `RouteSegmentGuide` inherits `rt:geoPath` or `rt:mapImage` from its parent, the `dc:license` and `schema:creditText` of each `Map` are inherited with it.
 
-Applications that display, redistribute or modify a linked file, or data derived from it, MUST comply with the licence given in `dc:license`. They MUST display the `schema:creditText` wherever the file or data derived from it is shown, and MUST NOT republish the file under the dataset licence. Where `dc:license` is absent, applications SHOULD NOT assume that the linked file is covered by the dataset licence.
+Applications that display, redistribute or modify a linked file, or data derived from it, MUST comply with the licence given in `dc:license`. They MUST display the `schema:creditText` wherever the file or data derived from it is shown, and MUST NOT republish the file under the dataset licence unless the licence given in `dc:license` permits this. Where `dc:license` is absent, applications SHOULD NOT assume that the linked file is covered by the dataset licence.
 
 <div class="note" title="OpenStreetMap and other mapping sources">
 <p>
@@ -763,7 +763,7 @@ The example is trimmed to the map properties. A conformant `RouteGuide` also nee
 
 Routes are typically characterised by a number of points of special significance along their path. At a minimum, a looping Route will require at least a single `startPoint` to be usable. Often, however, Routes will also have an `endPoint` and sometimes various other points of interest (`pointOfInterest`) along the way.
 
-Such points, for the purpose of describing Routes, are a specialisation and extension of Schema.org's  [Place](https://schema.org/Place) type. While all properties defined for [schema:Place](https://schema.org/Place) are thus available to implementers, those listed below are considered to be most applicable to `RouteGuide`s.
+Such points, for the purpose of describing Routes, are a specialisation and extension of Schema.org's Place type: `RoutePoint` is a subclass of [`schema:Place`](https://schema.org/Place). While all properties defined for [schema:Place](https://schema.org/Place) are thus available to implementers, those listed below are considered to be most applicable to `RouteGuide`s.
 
 |Property|Status|Type|Notes|
 |--- |--- |--- |--- |
@@ -985,7 +985,7 @@ Because the condition and maintenance status of Routes can change over time, it 
 
 In practice, Routes are often broken down into a series of smaller units - so that, for instance, a scenic walk may be described in terms of traversals to various landmarks, or a multi-day cycle tour broken down into individual day or half-day progressions. These smaller units are here referred to as __Route Segments__, and they are described by __Route Segment Guides__.
 
-__Route Segment Guides__ are treated, for the purposes of this specification, as essentially identical to __Route Guides__: that is to say, they are themselves simply small __Route Guides__ that happen to fall in a particular sequence and thereby comprise a larger whole.
+`RouteSegmentGuide` is a subclass of [`rt:RouteGuide`](https://openactive.io/route-guide/ns/RouteGuide/). __Route Segment Guides__ are treated, for the purposes of this specification, as essentially identical to __Route Guides__: that is to say, they are themselves simply small __Route Guides__ that happen to fall in a particular sequence and thereby comprise a larger whole.
 
 Route Segment Guides, then, are identical to Route Guides, with the following exceptions:
 

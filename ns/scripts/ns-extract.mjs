@@ -295,6 +295,11 @@ async function main() {
       schema: "https://schema.org/",
       skos: "http://www.w3.org/2004/02/skos/core#",
       xsd: "http://www.w3.org/2001/XMLSchema#",
+      // Treat class and property references as IRIs, not literals.
+      // Values stay compact strings, as ns-build reads them.
+      "rdfs:subClassOf": { "@type": "@id" },
+      "schema:domainIncludes": { "@type": "@id" },
+      "schema:rangeIncludes": { "@type": "@id" },
     },
     "@graph": graph,
   };

@@ -5,7 +5,16 @@
     "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
     "schema": "https://schema.org/",
     "skos": "http://www.w3.org/2004/02/skos/core#",
-    "xsd": "http://www.w3.org/2001/XMLSchema#"
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "rdfs:subClassOf": {
+      "@type": "@id"
+    },
+    "schema:domainIncludes": {
+      "@type": "@id"
+    },
+    "schema:rangeIncludes": {
+      "@type": "@id"
+    }
   },
   "@graph": [
     {
@@ -417,6 +426,7 @@
       "@id": "rt:RoutePoint",
       "@type": "rdfs:Class",
       "rdfs:label": "RoutePoint",
+      "rdfs:subClassOf": "schema:Place",
       "rdfs:comment": "Routes are typically characterised by a number of points of special significance along their path. At a minimum, a looping Route will require at least a single startPoint to be usable. Often, however, Routes will also have an endPoint and sometimes various other points of interest (pointOfInterest) along the way."
     },
     {
@@ -435,6 +445,7 @@
       "@id": "rt:RouteSegmentGuide",
       "@type": "rdfs:Class",
       "rdfs:label": "RouteSegmentGuide",
+      "rdfs:subClassOf": "rt:RouteGuide",
       "rdfs:comment": "In practice, Routes are often broken down into a series of smaller units - so that, for instance, a scenic walk may be described in terms of traversals to various landmarks, or a multi-day cycle tour broken down into individual day or half-day progressions. These smaller units are here referred to as Route Segments, and they are described by Route Segment Guides."
     },
     {
