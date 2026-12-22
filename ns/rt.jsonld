@@ -9,14 +9,6 @@
   },
   "@graph": [
     {
-      "@id": "rt:accessibiltyDescription",
-      "@type": "rdf:Property",
-      "rdfs:label": "accessibiltyDescription",
-      "schema:domainIncludes": "rt:RouteGuide",
-      "schema:rangeIncludes": "schema:Text",
-      "rdfs:comment": "e.g. 'wheelchair friendly', 'hearing loop'"
-    },
-    {
       "@id": "rt:additionalInformation",
       "@type": "rdf:Property",
       "rdfs:label": "additionalInformation",

@@ -633,7 +633,7 @@ Note that `RouteGuide` is a subclass of [`schema:CreativeWork`](https://schema.o
 |[rt:startPoint](https://openactive.io/route-guide/ns/startPoint/)|REQUIRED|[rt:RoutePoint](https://openactive.io/route-guide/ns/RoutePoint/)|On modelling values here, see below: [Describing Route Points](#describing-route-points-start-end-and-of-interest-rt-routepoint).|
 |[rt:endPoint](https://openactive.io/route-guide/ns/endPoint/)|OPTIONAL|[rt:RoutePoint](https://openactive.io/route-guide/ns/RoutePoint/)|REQUIRED if isLoop is 'false'. On modelling values here, see below: [Describing Route Points](#describing-route-points-start-end-and-of-interest-rt-routepoint).|
 |[rt:pointOfInterest](https://openactive.io/route-guide/ns/pointOfInterest/)|OPTIONAL|Array of [rt:RoutePoint](https://openactive.io/route-guide/ns/RoutePoint/)|Noteworthy points along the Route. On modelling values here, see below: [Describing Route Points](#describing-route-points-start-end-and-of-interest-rt-routepoint).|
-|[rt:accessibiltyDescription](https://openactive.io/route-guide/ns/accessibiltyDescription/)|RECOMMENDED|Array of [schema:Text](https://schema.org/Text)|e.g. 'wheelchair friendly', 'hearing loop'|
+|[oa:accessibilityInformation](https://openactive.io/accessibilityInformation)|RECOMMENDED|[schema:Text](https://schema.org/Text)|Free text describing how the Route does or does not support people with disabilities or impairments, e.g. 'Step-free throughout; hearing loop at the visitor centre.'|
 |[rt:gradient](https://openactive.io/route-guide/ns/gradient/)|RECOMMENDED|[rt:RouteGradient](https://openactive.io/route-guide/ns/RouteGradient/)||
 |[rt:surface](https://openactive.io/route-guide/ns/surface/)|RECOMMENDED|Array of [schema:Text](https://schema.org/Text)|Should be drawn from the values "Gravel", "Paved", "Bare Earth or Bedrock", "Short Vegetation", "Rough Vegetation or Crop", "Hard Surface (Stony)", "Hard Surface (Sealed)", or "Boardwalk or Timber".|
 |[rt:routeDifficulty](https://openactive.io/route-guide/ns/routeDifficulty/)|OPTIONAL|Array of [rt:RouteDifficulty](https://openactive.io/route-guide/ns/RouteDifficulty/)|Although typically only one `RouteDifficulty` is expected, Routes suitable for more than one kind of activity (e.g., walking and horse-riding) may require multiple values here.|
@@ -1045,7 +1045,7 @@ The table below indicates which Route Guide properties should be viewed as inher
 |[rt:startPoint](https://openactive.io/route-guide/ns/startPoint/)|No|
 |[rt:endPoint](https://openactive.io/route-guide/ns/endPoint/)|No|
 |[rt:pointOfInterest](https://openactive.io/route-guide/ns/pointOfInterest/)|No|
-|[rt:accessibiltyDescription](https://openactive.io/route-guide/ns/accessibiltyDescription/)|Yes|
+|[oa:accessibilityInformation](https://openactive.io/accessibilityInformation)|Yes|
 |[rt:gradient](https://openactive.io/route-guide/ns/gradient/)|No|
 |[rt:surface](https://openactive.io/route-guide/ns/surface/)|Yes|
 |[rt:routeDifficulty](https://openactive.io/route-guide/ns/routeDifficulty/)|Yes|
@@ -1083,8 +1083,8 @@ In the case of exceptionally lengthy routes (see e.g. ExploreKent's [Elham Valle
 |@id|RECOMMENDED|URI|A URI providing a unique, stable identifier for the resource. Note that an `@id` value is REQUIRED if `alternativeGroupTo` is supplied.|
 |[schema:name](https://schema.org/name)|REQUIRED|String|The name of the grouping.|
 |[schema:description](https://schema.org/description)|RECOMMENDED|String|A free text description of the grouping, and the rationale for seeing its member Route Segments as related in some way.|
-|[rt:includesSegments](https://openactive.io/route-guide/ns/includesSegments/)|REQUIRED|Array of [URL](https://schema.org/URL)|The individual `RouteSegmentGuide` objects the `RouteSegmentGroup` comprises, as identified by the value of their `@id`.|
-|[rt:alternativeGroupTo](https://openactive.io/route-guide/ns/alternativeGroupTo/)|OPTIONAL|Array of [URL](https://schema.org/URL)|Used to indicate that this `RouteSegmentGroup`'s collection of `RouteSegmentGuide`s serves as an alternative to the list of Route Segments given in this `Array` and expressed as a list of `RouteSegmentGuide` `@id`s. Where this value is provided, it is RECOMMENDED that the `description` supply reasons why one or another alternative (e.g. distance, accessibility) might be preferred.  |
+|[rt:includesSegments](https://openactive.io/route-guide/ns/includesSegments/)|REQUIRED|Array of [schema:URL](https://schema.org/URL)|The individual `RouteSegmentGuide` objects the `RouteSegmentGroup` comprises, as identified by the value of their `@id`.|
+|[rt:alternativeGroupTo](https://openactive.io/route-guide/ns/alternativeGroupTo/)|OPTIONAL|Array of [schema:URL](https://schema.org/URL)|Used to indicate that this `RouteSegmentGroup`'s collection of `RouteSegmentGuide`s serves as an alternative to the list of Route Segments given in this `Array` and expressed as a list of `RouteSegmentGuide` `@id`s. Where this value is provided, it is RECOMMENDED that the `description` supply reasons why one or another alternative (e.g. distance, accessibility) might be preferred.  |
 <p></p>
 
 ### Providing additional historical, scientific, or cultural information (`schema:Article`)
@@ -1202,11 +1202,7 @@ As will be evident from what follows, the intention of the example is not to dem
       "Gravel",
       "Bare Earth or Bedrock"
    ],
-   "rt:accessibiltyDescription": [
-      "Paths may be uneven in places and may not be suitable for buggies or mobility scooters in muddy conditions.",
-      "For buggies (in muddy conditions) and mobility scooters, a signed shortcut avoids part of the deer park.",
-      "Mobility scooters are available to borrow (first come, first served)."
-   ],
+   "accessibilityInformation": "Paths may be uneven in places and may not be suitable for buggies or mobility scooters in muddy conditions. For buggies (in muddy conditions) and mobility scooters, a signed shortcut avoids part of the deer park. Mobility scooters are available to borrow (first come, first served).",
    "rt:isLoop": true,
    "rt:startPoint": {
       "@type": "rt:RoutePoint",
