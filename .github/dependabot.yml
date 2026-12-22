@@ -1,0 +1,15 @@
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    # Security updates only: 0 turns off version updates for npm.
+    # Security updates have their own fixed limit and still run.
+    open-pull-requests-limit: 0
+    groups:
+      # Raise all npm security fixes as one pull request, not one per package.
+      npm-security:
+        applies-to: security-updates
+        patterns:
+          - "*"
