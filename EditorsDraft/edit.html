@@ -95,6 +95,27 @@
     github: "https://github.com/openactive/route-guide/",
     format: "markdown",
     localBiblio: {
+"ISO8601": {
+    "title": "Date and time format - ISO 8601",
+    "href": "https://www.iso.org/iso-8601-date-and-time-format.html",
+    "publisher": "International Organization for Standardization (ISO)",
+},
+"RFC2119": {
+    "title": "Key words for use in RFCs to Indicate Requirement Levels",
+    "href": "https://www.rfc-editor.org/rfc/rfc2119",
+    "authors": ["S. Bradner"],
+    "date": "March 1997",
+    "status": "Best Current Practice",
+    "publisher": "IETF",
+},
+"RFC8174": {
+    "title": "Ambiguity of Uppercase vs Lowercase in RFC 2119 Key Words",
+    "href": "https://www.rfc-editor.org/rfc/rfc8174",
+    "authors": ["B. Leiba"],
+    "date": "May 2017",
+    "status": "Best Current Practice",
+    "publisher": "IETF",
+},
 "JSON-LD": {
     "href": "https://www.w3.org/TR/json-ld/",
     "title": "JSON-LD 1.0",
@@ -871,7 +892,7 @@ An `rt:RouteDesignation` is a formal, legal declaration of the status of a given
 |[schema:description](https://schema.org/description)|OPTIONAL|[schema:Text](https://schema.org/Text)|See example below.|
 |[schema:url](https://schema.org/url)|OPTIONAL|[schema:URL](https://schema.org/URL)|See example below.|
 
-<div class="example" title="Route Designations in the UK">
+<aside class="example" title="Route Designations in the UK">
   <p>
 In the UK, the number of legal statuses a Route might have is quite small,
 and all Routes will therefore be some assortment of:
@@ -904,7 +925,7 @@ The `routeDesignationTerm` field is reserved for strictly-defined terms such as 
 <p>
 The `url` property is intended to hold a link resolving to a definition or further explanation of this term: see for instance <a href="https://www.ordnancesurvey.co.uk/blog/2011/08/rights-of-way/">https://www.ordnancesurvey.co.uk/blog/2011/08/rights-of-way/</a>.
 </p>
-</div>
+</aside>
 
 ### Describing Route Risk Advisories (`rt:RouteRiskAdvisory`)
 
