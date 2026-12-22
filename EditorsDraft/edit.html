@@ -510,7 +510,7 @@ As [noted above](#realtime-paged-data-exchange-rpde), it is possible (and in man
 
 When Route Guide data is published as [[JSON-LD]], publishers <em class="rfc2119">MUST</em> reference both the OpenActive context (`https://openactive.io/`) and the Route Guide context (`https://openactive.io/route-guide/ns/rt.jsonld`), and <em class="rfc2119">MUST</em> use prefixed names for types and properties defined in the Route Guide Vocabulary (for example `rt:RouteGuide`, `rt:startPoint`). Types and properties from the OpenActive Vocabulary and Schema.org are used without a prefix, as defined by the OpenActive context.
 
-However, the Route Guide specification is in itself format-agnostic. Route Guide data may be published through a variety of channels (downloaded in .zip file, embedded on a web-page, etc.) and in a variety of formats (JSON, XML, microformats, etc.). Considered in terms of the specification itself, the following two expressions are identical:
+However, the Route Guide specification is in itself format-agnostic. Route Guide data may be published through a variety of channels (downloaded in .zip file, embedded on a web-page, etc.) and in a variety of formats (JSON, XML, microformats, etc.). The following example is given in JSON; the same information could equally be expressed in XML or another format.
 
 <pre class="example" title="Simple route description as JSON">
 <code>
@@ -527,13 +527,6 @@ However, the Route Guide specification is in itself format-agnostic. Route Guide
 </code>
 </pre>
 
-<pre class="example" title="Simple route description as XML">
-  &lt;rt:RouteGuide xmlns:rt="https://openactive.io/route-guide/ns/" xmlns:oa="https://openactive.io/" xmlns:schema="https://schema.org/"&gt;
-      &lt;oa:id&gt;https://routes.openactive.io/id/12345&lt;/oa:id&gt;
-      &lt;schema:name&gt;Avebury Archaeology Walk&lt;/schema:name&gt;
-      &lt;schema:url&gt;https://www.nationaltrust.org.uk/avebury/trails/avebury-archaeology-walk&lt;/schema:url&gt;
-  &lt;/rt:RouteGuide&gt;
-</pre>
 It is expected that data publishers will adopt whatever format best suits their use-case and supports their frequency of updating.
 
 <div class="note" title="Embedding RouteGuide JSON in an HTML 5 page">
@@ -660,7 +653,7 @@ Note that `RouteGuide` is a subclass of [`schema:CreativeWork`](https://schema.o
 |[schema:review](https://schema.org/review)|OPTIONAL|Array of [schema:Review](https://schema.org/Review)|User-submitted ratings of the Route.|
 |[schema:contactPoint](https://schema.org/contactPoint)|RECOMMENDED|[schema:ContactPoint](https://schema.org/ContactPoint)|Contact details for those responsible for managing and maintaining the Route. While data-publishers may of course use any attributes of `schema:contactPoint` they judge useful, `ContactPoint.telephone`, `ContactPoint.email` and `ContactPoint.url` should be provided as a minimum.|
 |[rt:userGeneratedContent](https://openactive.io/route-guide/ns/userGeneratedContent/)|OPTIONAL|Array of [schema:CreativeWork](https://schema.org/CreativeWork)|Links to user-generated content, such as e.g. images or descriptions of the Route, video or path-recordings of their traversal of the Route, etc. If this field is populated, it is recommended that the data-publisher have some means of filtering and otherwise curating user-generated content prior to publication.|
-|[schema:isBasedOn](https://schema.org/isBasedOn)|RECOMMENDED|Array of [rt:RouteGuide](https://openactive.io/route-guide/ns/RouteGuide/)|Provides a means of linking back to the `RouteGuide`s originating site and providing context. See [Describing `RouteGuide` Provenance](#describing-routeguide-provenance-schema-isbasedon), below.|
+|[schema:isBasedOn](https://schema.org/isBasedOn)|RECOMMENDED|Array of [schema:CreativeWork](https://schema.org/CreativeWork)|Provides a means of linking back to the `RouteGuide`s originating site and providing context. See [Describing `RouteGuide` Provenance](#describing-routeguide-provenance-schema-isbasedon), below.|
 |[rt:isJoinableThroughoutLength](https://openactive.io/route-guide/ns/isJoinableThroughoutLength/)|OPTIONAL|[schema:Boolean](https://schema.org/Boolean)|Indicates whether or not it is possible to join the Route at every point along its length - for instance, as in most urban streets and roads. In cases where joining the Route is only possible at selected points (as for instance in many rural Routes with restricted public thoroughfares), these should be modelled using `RoutePoint`s. Defaults to `false`.|
 |[rt:segments](https://openactive.io/route-guide/ns/segments/)|OPTIONAL|Array of [rt:RouteSegmentGuide](https://openactive.io/route-guide/ns/RouteSegmentGuide/)|See [Segmenting Routes](#segmenting-routes-routes-as-a-collection-of-sub-routes-rt-routesegmentguide)|
 |[rt:segmentGroups](https://openactive.io/route-guide/ns/segmentGroups/)|OPTIONAL|Array of [rt:RouteSegmentGroup](https://openactive.io/route-guide/ns/RouteSegmentGroup/)|See [Grouping Route Segments](#grouping-route-segments-rt-routesegmentgroup)
@@ -878,8 +871,7 @@ An `rt:RouteDesignation` is a formal, legal declaration of the status of a given
 |[schema:description](https://schema.org/description)|OPTIONAL|[schema:Text](https://schema.org/Text)|See example below.|
 |[schema:url](https://schema.org/url)|OPTIONAL|[schema:URL](https://schema.org/URL)|See example below.|
 
-<div class="example">
-  <strong>Example: Route Designations in the UK</strong>
+<div class="example" title="Route Designations in the UK">
   <p>
 In the UK, the number of legal statuses a Route might have is quite small,
 and all Routes will therefore be some assortment of:
@@ -1105,7 +1097,7 @@ In the context of RouteGuides, such pieces are modelled as [schema:Articles](htt
 |--- |--- |--- |--- |
 |[schema:headline](https://schema.org/headline)|RECOMMENDED|[schema:Text](https://schema.org/Text)|The title, or headline, of the piece|
 |[schema:image](https://schema.org/image)|OPTIONAL|Array of [schema:URL](https://schema.org/URL) or [schema:ImageObject](https://schema.org/ImageObject)|Images relevant to the text of the Article.|
-|[schema:author](https://schema.org/author)|OPTIONAL|[schema:Text](https://schema.org/Text)|The author of the Article.|
+|[schema:author](https://schema.org/author)|OPTIONAL|[schema:Person](https://schema.org/Person) or [schema:Text](https://schema.org/Text)|The author of the Article.|
 |[schema:articleBody](https://schema.org/articleBody)|REQUIRED|[schema:Text](https://schema.org/Text)|The actual content of the Article.|
 
 ### Describing Reviews (`schema:Review`)
@@ -1117,7 +1109,7 @@ Of the many attributes defined for use with `schema:Review`s, the following are 
 |Property|Status|Type|Notes|
 |--- |--- |--- |--- |
 |[schema:reviewBody](https://schema.org/reviewBody)|RECOMMENDED|[schema:Text](https://schema.org/Text)|A short freetext review of the Route or RouteSegment.|
-|[schema:reviewRating](https://schema.org/reviewRating)|RECOMMENDED|[schema:Text](https://schema.org/Text)|A numerical rating (typically out of five) for the Route or RouteGuide.|
+|[schema:reviewRating](https://schema.org/reviewRating)|RECOMMENDED|[schema:Rating](https://schema.org/Rating)|A rating for the Route or Route Segment, given as a `schema:Rating` with a numeric `ratingValue`. Where the scale is not out of five, `bestRating` SHOULD also be given.|
 |[schema:author](https://schema.org/author)|RECOMMENDED|[schema:Person](https://schema.org/Person)|The person responsible for the review.|
 
 ### Describing User Contributed Content (`rt:userGeneratedContent`)
@@ -1129,8 +1121,8 @@ The `schema:CreativeWork` model is extremely flexible, and implementers are enco
 |Property|Status|Type|Notes|
 |--- |--- |--- |--- |
 |@type|REQUIRED|String|"CreativeWork"|
-|[schema:creator](https://schema.org/creator)|RECOMMENDED|[Person](https://schema.org/Person)|The individual, howsoever identified (e.g. full name, user handle), responsible for creating the content.|
-|[schema:accountablePerson](https://schema.org/accountablePerson)|RECOMMENDED|[Person](https://schema.org/Person)|In the context of user-generated content, the `accountablePerson` is the editor, curator, or reviewer who approves and if necessary edits the user-contributed submissions prior to publication.|
+|[schema:creator](https://schema.org/creator)|RECOMMENDED|[schema:Person](https://schema.org/Person)|The individual, howsoever identified (e.g. full name, user handle), responsible for creating the content.|
+|[schema:accountablePerson](https://schema.org/accountablePerson)|RECOMMENDED|[schema:Person](https://schema.org/Person)|In the context of user-generated content, the `accountablePerson` is the editor, curator, or reviewer who approves and if necessary edits the user-contributed submissions prior to publication.|
 |[schema:spatialCoverage](https://schema.org/spatialCoverage)|REQUIRED|`schema:Place`|The spatialCoverage of a CreativeWork indicates the place(s) which are the focus of the content - typically, in this context, the location of the Route, or points along it.|
 |[schema:associatedMedia](https://schema.org/associatedMedia)|REQUIRED|`schema:MediaObject`|The video, photograph, or other digital object contributed by the user.|
 
@@ -1138,7 +1130,7 @@ The `schema:CreativeWork` model is extremely flexible, and implementers are enco
 
 As noted above, `RouteGuide`s are often highly curated, with new information being added by Route maintainers, by users, or by other authors and editors. Because of this, there is a considerable chance of divergence in cases where a single `RouteGuide` has been republished by various organisations or on different websites.
 
-To assist users and curators, it is therefore RECOMMENDED to provide links back to any earlier publications of the `RouteGuide` from which information has been harvested.  Because each earlier publication is also a `RouteGuide`, and hence a [`schema:CreativeWork`](https://schema.org/CreativeWork), any of the properties characteristic of a `schema:CreativeWork` may be used here. The list below provides a recommended minimum.
+To assist users and curators, it is therefore RECOMMENDED to provide links back to any earlier publications of the `RouteGuide` from which information has been harvested.  Each earlier publication is described as a [`schema:CreativeWork`](https://schema.org/CreativeWork), so any of the properties characteristic of a `schema:CreativeWork` may be used here. The list below provides a recommended minimum.
 
 |Property|Status|Format|Notes|
 |--- |--- |--- |--- |
