@@ -1,28 +1,82 @@
 {
   "@context": {
-    "rt": "https://openactive.io/route-guide/ns#",
+    "rt": "https://openactive.io/route-guide/ns/",
     "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
     "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
     "schema": "https://schema.org/",
     "skos": "http://www.w3.org/2004/02/skos/core#",
-    "xsd": "http://www.w3.org/2001/XMLSchema#"
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "rdfs:subClassOf": {
+      "@type": "@id"
+    },
+    "schema:domainIncludes": {
+      "@type": "@id"
+    },
+    "schema:rangeIncludes": {
+      "@type": "@id"
+    }
   },
   "@graph": [
-    {
-      "@id": "rt:accessibiltyDescription",
-      "@type": "rdf:Property",
-      "rdfs:label": "accessibiltyDescription",
-      "schema:domainIncludes": "rt:RouteGuide",
-      "schema:rangeIncludes": "schema:Text",
-      "rdfs:comment": "e.g. 'wheelchair friendly', 'hearing loop'"
-    },
     {
       "@id": "rt:additionalInformation",
       "@type": "rdf:Property",
       "rdfs:label": "additionalInformation",
-      "schema:domainIncludes": "rt:RouteGuide",
+      "schema:domainIncludes": [
+        "rt:RouteGuide",
+        "rt:RoutePoint"
+      ],
       "schema:rangeIncludes": "schema:Article",
-      "rdfs:comment": "Historical, scientific, or any other information providing interesting background detail regarding the Route. If this information relates to a specific point or structure along the Route, it may be more appropriate to attach this information to a pointOfInterest."
+      "rdfs:comment": "Historical, scientific, or any other information providing interesting background detail regarding the RoutePoint."
+    },
+    {
+      "@id": "rt:alternativeGroupTo",
+      "@type": "rdf:Property",
+      "rdfs:label": "alternativeGroupTo",
+      "schema:domainIncludes": "rt:RouteSegmentGroup",
+      "schema:rangeIncludes": "schema:URL",
+      "rdfs:comment": "Used to indicate that this RouteSegmentGroup's collection of RouteSegmentGuides serves as an alternative to the list of Route Segments given in this Array and expressed as a list of RouteSegmentGuide @ids. Where this value is provided, it is RECOMMENDED that the description supply reasons why one or another alternative (e.g. distance, accessibility) might be preferred."
+    },
+    {
+      "@id": "rt:alternativeSegmentTo",
+      "@type": "rdf:Property",
+      "rdfs:label": "alternativeSegmentTo",
+      "schema:domainIncludes": "rt:RouteSegmentGuide",
+      "schema:rangeIncludes": "schema:URL",
+      "rdfs:comment": "An array of @id values pointing to Route Segment Guides describing alternative Route Segments that may be taken in preference to the declaring Segment. Each alternative has its own position value; see the note on position below."
+    },
+    {
+      "@id": "rt:avgGradient",
+      "@type": "rdf:Property",
+      "rdfs:label": "avgGradient",
+      "schema:domainIncludes": "rt:RouteGradient",
+      "schema:rangeIncludes": "schema:Text"
+    },
+    {
+      "@id": "rt:dateVerified",
+      "@type": "rdf:Property",
+      "rdfs:label": "dateVerified",
+      "schema:domainIncludes": "rt:VerificationRecord",
+      "schema:rangeIncludes": [
+        "schema:Date",
+        "schema:DateTime"
+      ],
+      "rdfs:comment": "The most recent date upon which accuracy of Route information was verified by the schema:Person or schema:Organization responsible."
+    },
+    {
+      "@id": "rt:difficultyDefinitionURL",
+      "@type": "rdf:Property",
+      "rdfs:label": "difficultyDefinitionURL",
+      "schema:domainIncludes": "rt:RouteDifficulty",
+      "schema:rangeIncludes": "schema:URL",
+      "rdfs:comment": "e.g. https://www.ramblers.org.uk/go-walking/about-group-walks/walks-difficulty.aspx"
+    },
+    {
+      "@id": "rt:difficultyTerm",
+      "@type": "rdf:Property",
+      "rdfs:label": "difficultyTerm",
+      "schema:domainIncludes": "rt:RouteDifficulty",
+      "schema:rangeIncludes": "schema:Text",
+      "rdfs:comment": "e.g., 'Easy', 'Strenuous'. If this value is taken from a controlled vocabulary, a rt:difficultyDefinitionURL SHOULD be provided pointing to the definition of these terms."
     },
     {
       "@id": "rt:distance",
@@ -30,7 +84,7 @@
       "rdfs:label": "distance",
       "schema:domainIncludes": "rt:RouteGuide",
       "schema:rangeIncludes": "schema:QuantitativeValue",
-      "rdfs:comment": "Length of Route. Must include both number and unit."
+      "rdfs:comment": "Length of Route. MUST include both value and unitCode. unitCode is a UN/CEFACT Common Code, e.g. KMT for kilometres. See Distance units."
     },
     {
       "@id": "rt:endPoint",
@@ -56,12 +110,67 @@
       "schema:rangeIncludes": "rt:RouteGradient"
     },
     {
+      "@id": "rt:gradientDefinitionURL",
+      "@type": "rdf:Property",
+      "rdfs:label": "gradientDefinitionURL",
+      "schema:domainIncludes": "rt:RouteGradient",
+      "schema:rangeIncludes": "schema:URL",
+      "rdfs:comment": "This will typically be a link to a page describing the meaning of the gradientTerm in more detail."
+    },
+    {
+      "@id": "rt:gradientTerm",
+      "@type": "rdf:Property",
+      "rdfs:label": "gradientTerm",
+      "schema:domainIncludes": "rt:RouteGradient",
+      "schema:rangeIncludes": "schema:Text",
+      "rdfs:comment": "e.g. \"Easy\", \"Moderate\", \"3\""
+    },
+    {
+      "@id": "rt:gridReference",
+      "@type": "rdf:Property",
+      "rdfs:label": "gridReference",
+      "schema:domainIncludes": "rt:MapReference",
+      "schema:rangeIncludes": "schema:Text",
+      "rdfs:comment": "REQUIRED if no mapNumber supplied"
+    },
+    {
+      "@id": "rt:identifiedRisk",
+      "@type": "rdf:Property",
+      "rdfs:label": "identifiedRisk",
+      "schema:domainIncludes": "rt:RouteRiskAdvisory",
+      "schema:rangeIncludes": "schema:Text",
+      "rdfs:comment": "e.g., \"crime incidence\",\"harassment reported\", \"shared with heavy traffic\""
+    },
+    {
+      "@id": "rt:includesSegments",
+      "@type": "rdf:Property",
+      "rdfs:label": "includesSegments",
+      "schema:domainIncludes": "rt:RouteSegmentGroup",
+      "schema:rangeIncludes": "schema:URL",
+      "rdfs:comment": "The individual RouteSegmentGuide objects the RouteSegmentGroup comprises, as identified by the value of their @id."
+    },
+    {
       "@id": "rt:indicativeDuration",
       "@type": "rdf:Property",
       "rdfs:label": "indicativeDuration",
       "schema:domainIncludes": "rt:RouteGuide",
       "schema:rangeIncludes": "rt:IndicativeDuration",
       "rdfs:comment": "See Describing Indicative Duration"
+    },
+    {
+      "@id": "rt:IndicativeDuration",
+      "@type": "rdfs:Class",
+      "rdfs:label": "IndicativeDuration",
+      "rdfs:subClassOf": "schema:Thing",
+      "rdfs:comment": "Being able to complete a Route within a given period is important to many users, particularly those who engage infrequently in outdoor activities because they feel pressed for time. While there is considerable variance in individual activity speed, a rough indication of how much time to allow is valued information for many users."
+    },
+    {
+      "@id": "rt:isAccessPoint",
+      "@type": "rdf:Property",
+      "rdfs:label": "isAccessPoint",
+      "schema:domainIncludes": "rt:RoutePoint",
+      "schema:rangeIncludes": "schema:Boolean",
+      "rdfs:comment": "Whether or not it is possible to join the Route as a whole at this point."
     },
     {
       "@id": "rt:isJoinableThroughoutLength",
@@ -96,7 +205,15 @@
         "schema:Person",
         "schema:Organization"
       ],
-      "rdfs:comment": "The Organization or or Person responsible for maintaining the Route. MUST NOT have a value if isMaintained is 'false'."
+      "rdfs:comment": "The Organization or Person responsible for maintaining the Route. MUST NOT have a value if isMaintained is 'false'."
+    },
+    {
+      "@id": "rt:isRecommendedAccessPoint",
+      "@type": "rdf:Property",
+      "rdfs:label": "isRecommendedAccessPoint",
+      "schema:domainIncludes": "rt:RoutePoint",
+      "schema:rangeIncludes": "schema:Boolean",
+      "rdfs:comment": "Whether or not it is recommended to join the Route as a whole at this point, because of e.g. particular amenities at this point, or because the RouteGuide has been specifically tailored to facilitate this particular experience of it. On RouteGuide startPoint and endPoint attributes this defaults to true; otherwise it defaults to false."
     },
     {
       "@id": "rt:legalAdvisory",
@@ -104,6 +221,13 @@
       "rdfs:label": "legalAdvisory",
       "schema:domainIncludes": "rt:RouteGuide",
       "schema:rangeIncludes": "rt:RouteLegalAdvisory"
+    },
+    {
+      "@id": "rt:legalInformationURL",
+      "@type": "rdf:Property",
+      "rdfs:label": "legalInformationURL",
+      "schema:domainIncludes": "rt:RouteLegalAdvisory",
+      "schema:rangeIncludes": "schema:URL"
     },
     {
       "@id": "rt:mapImage",
@@ -114,6 +238,44 @@
       "rdfs:comment": "REQUIRED if no geoPath is provided."
     },
     {
+      "@id": "rt:mapNumber",
+      "@type": "rdf:Property",
+      "rdfs:label": "mapNumber",
+      "schema:domainIncludes": "rt:MapReference",
+      "schema:rangeIncludes": "schema:Text",
+      "rdfs:comment": "REQUIRED if no gridReference supplied"
+    },
+    {
+      "@id": "rt:mapReference",
+      "@type": "rdf:Property",
+      "rdfs:label": "mapReference",
+      "schema:domainIncludes": "rt:RoutePoint",
+      "schema:rangeIncludes": "rt:MapReference"
+    },
+    {
+      "@id": "rt:MapReference",
+      "@type": "rdfs:Class",
+      "rdfs:label": "MapReference",
+      "rdfs:subClassOf": "schema:Thing",
+      "rdfs:comment": "An rt:MapReference is simply a geographic reference specified in terms of some widely-used map or series of maps. In the UK, for instance, the Ordnance Survey Explorer and Landranger maps are frequently used to indicate the boundaries within which a geographic entity falls."
+    },
+    {
+      "@id": "rt:mapSeries",
+      "@type": "rdf:Property",
+      "rdfs:label": "mapSeries",
+      "schema:domainIncludes": "rt:MapReference",
+      "schema:rangeIncludes": "schema:Text",
+      "rdfs:comment": "e.g. 'Explorer', 'Landranger'"
+    },
+    {
+      "@id": "rt:maxGradient",
+      "@type": "rdf:Property",
+      "rdfs:label": "maxGradient",
+      "schema:domainIncludes": "rt:RouteGradient",
+      "schema:rangeIncludes": "schema:Text",
+      "rdfs:comment": "e.g. \"7.5%\", \"4.2°\""
+    },
+    {
       "@id": "rt:pointOfInterest",
       "@type": "rdf:Property",
       "rdfs:label": "pointOfInterest",
@@ -122,11 +284,42 @@
       "rdfs:comment": "Noteworthy points along the Route. On modelling values here, see below: Describing Route Points."
     },
     {
+      "@id": "rt:riskDescription",
+      "@type": "rdf:Property",
+      "rdfs:label": "riskDescription",
+      "schema:domainIncludes": "rt:RouteRiskAdvisory",
+      "schema:rangeIncludes": "schema:Text"
+    },
+    {
       "@id": "rt:riskInformation",
       "@type": "rdf:Property",
       "rdfs:label": "riskInformation",
       "schema:domainIncludes": "rt:RouteGuide",
       "schema:rangeIncludes": "rt:RouteRiskAdvisory"
+    },
+    {
+      "@id": "rt:riskInformationURL",
+      "@type": "rdf:Property",
+      "rdfs:label": "riskInformationURL",
+      "schema:domainIncludes": "rt:RouteRiskAdvisory",
+      "schema:rangeIncludes": "schema:URL",
+      "rdfs:comment": "Should point to a formal definition outlining risk and mitigating factors, e.g. https://vscg.org/guiding-principles/risk-control"
+    },
+    {
+      "@id": "rt:riskMitigators",
+      "@type": "rdf:Property",
+      "rdfs:label": "riskMitigators",
+      "schema:domainIncludes": "rt:RouteRiskAdvisory",
+      "schema:rangeIncludes": "schema:Text",
+      "rdfs:comment": "Contextual factors reducing identifiedRisks, e.g. \"guardrails provided\", \"well-lit\""
+    },
+    {
+      "@id": "rt:riskModifiers",
+      "@type": "rdf:Property",
+      "rdfs:label": "riskModifiers",
+      "schema:domainIncludes": "rt:RouteRiskAdvisory",
+      "schema:rangeIncludes": "schema:Text",
+      "rdfs:comment": "Contextual factors influencing identifiedRisks, e.g. \"time of day\", \"season\""
     },
     {
       "@id": "rt:routeAccessRestriction",
@@ -137,12 +330,90 @@
       "rdfs:comment": "Restrictions on or obstacles to use of the route"
     },
     {
+      "@id": "rt:RouteAccessRestriction",
+      "@type": "rdfs:Class",
+      "rdfs:label": "RouteAccessRestriction",
+      "rdfs:subClassOf": "schema:Thing",
+      "rdfs:comment": "Route Access Restrictions convey information regarding restrictions on use of or access to the Route that arise from reasons other than legal status, e.g., social convention, wildlife protection, or seasonal factors."
+    },
+    {
+      "@id": "rt:routeAccessRestrictionInformationURL",
+      "@type": "rdf:Property",
+      "rdfs:label": "routeAccessRestrictionInformationURL",
+      "schema:domainIncludes": "rt:RouteAccessRestriction",
+      "schema:rangeIncludes": "schema:URL",
+      "rdfs:comment": "Should point to further advice about the restriction, e.g. https://canalrivertrust.org.uk/notices/winter"
+    },
+    {
+      "@id": "rt:routeAccessRestrictionTerm",
+      "@type": "rdf:Property",
+      "rdfs:label": "routeAccessRestrictionTerm",
+      "schema:domainIncludes": "rt:RouteAccessRestriction",
+      "schema:rangeIncludes": "schema:Text",
+      "rdfs:comment": "e.g. \"Routine maintenance\", \"Closed in deer mating season\", \"Dogs not allowed\""
+    },
+    {
+      "@id": "rt:routeAccessRestrictionTimeSpan",
+      "@type": "rdf:Property",
+      "rdfs:label": "routeAccessRestrictionTimeSpan",
+      "schema:domainIncludes": "rt:RouteAccessRestriction",
+      "schema:rangeIncludes": "schema:Text",
+      "rdfs:comment": "Brief text indicating when the AccessRestriction applies, e.g. \"Winter\", \"2020-01-01 to 2020-03-31\""
+    },
+    {
+      "@id": "rt:routeDesignation",
+      "@type": "rdf:Property",
+      "rdfs:label": "routeDesignation",
+      "schema:domainIncludes": "rt:RouteLegalAdvisory",
+      "schema:rangeIncludes": "rt:RouteDesignation"
+    },
+    {
+      "@id": "rt:RouteDesignation",
+      "@type": "rdfs:Class",
+      "rdfs:label": "RouteDesignation",
+      "rdfs:subClassOf": "schema:Thing",
+      "rdfs:comment": "An rt:RouteDesignation is a formal, legal declaration of the status of a given Route or Route Segment. As such, any given jurisdiction will define only a finite (usually quite small) number of possible Designations."
+    },
+    {
+      "@id": "rt:routeDesignationTerm",
+      "@type": "rdf:Property",
+      "rdfs:label": "routeDesignationTerm",
+      "schema:domainIncludes": "rt:RouteDesignation",
+      "schema:rangeIncludes": "schema:Text",
+      "rdfs:comment": "See example below."
+    },
+    {
       "@id": "rt:routeDifficulty",
       "@type": "rdf:Property",
       "rdfs:label": "routeDifficulty",
       "schema:domainIncludes": "rt:RouteGuide",
       "schema:rangeIncludes": "rt:RouteDifficulty",
-      "rdfs:comment": "Although typically only one RouteDiffulty is expected, Routes suitable for more than one kind of activity (e.g., walking and horse-riding) may require multiple values here."
+      "rdfs:comment": "Although typically only one RouteDifficulty is expected, Routes suitable for more than one kind of activity (e.g., walking and horse-riding) may require multiple values here."
+    },
+    {
+      "@id": "rt:RouteDifficulty",
+      "@type": "rdfs:Class",
+      "rdfs:label": "RouteDifficulty",
+      "rdfs:subClassOf": "schema:Thing",
+      "rdfs:comment": "The rt:RouteDifficulty model describes the effort and level of fitness required to successfully complete a Route. Such assessments necessarily contain a strong subjective component, and data publishers are therefore encouraged to use the schema:description field to ground their assessment in more concrete terms such as rt:distance, rt:gradient, or rt:indicativeDuration, and/or to provide a difficultyDefinitionURL further explaining the rationale behind their assessment of difficulty. In addition, values provided in oa:category (such as e.g. 'pushchair-friendly') may provide valuable additional context."
+    },
+    {
+      "@id": "rt:RouteGradient",
+      "@type": "rdfs:Class",
+      "rdfs:label": "RouteGradient",
+      "rdfs:subClassOf": "schema:Thing",
+      "rdfs:comment": "An rt:RouteGradient captures the steepness of climb and descent along a Route. Data providers should bear in mind that many descriptors of gradient are mathematical and/or unstandardised in nature (e.g., when specified in terms of percentages), and may convey little to novice users. The provision of a gradient description is therefore RECOMMENDED."
+    },
+    {
+      "@id": "rt:routeGuide",
+      "@type": "rdf:Property",
+      "rdfs:label": "routeGuide",
+      "rdfs:comment": "A route or trail used by the Event. The RouteGuide data object may be fully represented as the value of this property, or the value may be a URL that resolves to such a data object.",
+      "schema:domainIncludes": "schema:Event",
+      "schema:rangeIncludes": [
+        "rt:RouteGuide",
+        "schema:URL"
+      ]
     },
     {
       "@id": "rt:RouteGuide",
@@ -150,6 +421,41 @@
       "rdfs:label": "RouteGuide",
       "rdfs:subClassOf": "schema:CreativeWork",
       "rdfs:comment": "The purpose of the Route Guide model is to describe a Route: that is to say, while it concerns and points to geographic information, it is not itself a geo-information type."
+    },
+    {
+      "@id": "rt:RouteLegalAdvisory",
+      "@type": "rdfs:Class",
+      "rdfs:label": "RouteLegalAdvisory",
+      "rdfs:subClassOf": "schema:Thing",
+      "rdfs:comment": "Users of Routes, particularly in rural areas, need to be apprised of their legal status - that is to say, whether and under what conditions they are legally allowed to avail themselves of all sections of the Route. In most cases this can be done concisely by indicating the rt:routeDesignation. Further nuances or exceptional cases should be dealt with in more detail using the description and legalInformationURL fields."
+    },
+    {
+      "@id": "rt:RoutePoint",
+      "@type": "rdfs:Class",
+      "rdfs:label": "RoutePoint",
+      "rdfs:subClassOf": "schema:Place",
+      "rdfs:comment": "Routes are typically characterised by a number of points of special significance along their path. At a minimum, a looping Route will require at least a single startPoint to be usable. Often, however, Routes will also have an endPoint and sometimes various other points of interest (pointOfInterest) along the way."
+    },
+    {
+      "@id": "rt:RouteRiskAdvisory",
+      "@type": "rdfs:Class",
+      "rdfs:label": "RouteRiskAdvisory",
+      "rdfs:subClassOf": "schema:Thing",
+      "rdfs:comment": "The purpose of the rt:RouteRiskAdvisory model is to describe risks in sufficient detail that users are able to weigh these and feel they are making an adequately-informed choice when deciding to avail themselves of a Route."
+    },
+    {
+      "@id": "rt:RouteSegmentGroup",
+      "@type": "rdfs:Class",
+      "rdfs:label": "RouteSegmentGroup",
+      "rdfs:subClassOf": "schema:Thing",
+      "rdfs:comment": "In the case of exceptionally lengthy routes (see e.g. ExploreKent's Elham Valley Way walk), individual Route Segment Guides may be grouped together into larger wholes to indicate, e.g., which Segments should ideally be covered in a single day, link together significant sites along the route, etc. In such cases, these larger groupings should be indicated using rt:RouteSegmentGroup objects."
+    },
+    {
+      "@id": "rt:RouteSegmentGuide",
+      "@type": "rdfs:Class",
+      "rdfs:label": "RouteSegmentGuide",
+      "rdfs:subClassOf": "rt:RouteGuide",
+      "rdfs:comment": "In practice, Routes are often broken down into a series of smaller units - so that, for instance, a scenic walk may be described in terms of traversals to various landmarks, or a multi-day cycle tour broken down into individual day or half-day progressions. These smaller units are here referred to as Route Segments, and they are described by Route Segment Guides."
     },
     {
       "@id": "rt:segmentGroups",
@@ -188,15 +494,71 @@
       "rdfs:label": "surface",
       "schema:domainIncludes": "rt:RouteGuide",
       "schema:rangeIncludes": "schema:Text",
-      "rdfs:comment": "Should be drawn from the values \"Gravel\", \"Paved\", \"Bare Earth or Bedrock\", \"Short Vegetation\", \"Rough Vegetation or Crop\", \"Hard Surface (Stoney)\", \"Hard Surface (Sealed)\", or \"Boardwalk or Timber\"."
+      "rdfs:comment": "Should be drawn from the values \"Gravel\", \"Paved\", \"Bare Earth or Bedrock\", \"Short Vegetation\", \"Rough Vegetation or Crop\", \"Hard Surface (Stony)\", \"Hard Surface (Sealed)\", or \"Boardwalk or Timber\"."
+    },
+    {
+      "@id": "rt:totalElevationGain",
+      "@type": "rdf:Property",
+      "rdfs:label": "totalElevationGain",
+      "schema:domainIncludes": "rt:RouteGradient",
+      "schema:rangeIncludes": "schema:Integer",
+      "rdfs:comment": "Unit is metres."
+    },
+    {
+      "@id": "rt:totalElevationLoss",
+      "@type": "rdf:Property",
+      "rdfs:label": "totalElevationLoss",
+      "schema:domainIncludes": "rt:RouteGradient",
+      "schema:rangeIncludes": "schema:Integer",
+      "rdfs:comment": "Unit is metres."
+    },
+    {
+      "@id": "rt:trafficDescription",
+      "@type": "rdf:Property",
+      "rdfs:label": "trafficDescription",
+      "schema:domainIncludes": "rt:RouteRiskAdvisory",
+      "schema:rangeIncludes": "schema:Text",
+      "rdfs:comment": "A freetext description of the kinds of traffic (e.g. foot, bicycle, equestrian) likely to be encountered on the route, along with any other relevant information - e.g., busy or peak periods, etc."
+    },
+    {
+      "@id": "rt:transportMode",
+      "@type": "rdf:Property",
+      "rdfs:label": "transportMode",
+      "schema:domainIncludes": "rt:TransportNote",
+      "schema:rangeIncludes": "schema:Text",
+      "rdfs:comment": "It is RECOMMENDED that the value of rt:transportMode be taken from the following list: https://openactive.io/Bus, https://openactive.io/Rail, https://openactive.io/Bicycle, https://openactive.io/Road, or https://openactive.io/Foot."
+    },
+    {
+      "@id": "rt:transportNote",
+      "@type": "rdf:Property",
+      "rdfs:label": "transportNote",
+      "schema:domainIncludes": "rt:RoutePoint",
+      "schema:rangeIncludes": "rt:TransportNote",
+      "rdfs:comment": "Information about how to reach the RoutePoint."
+    },
+    {
+      "@id": "rt:TransportNote",
+      "@type": "rdfs:Class",
+      "rdfs:label": "TransportNote",
+      "rdfs:subClassOf": "schema:Thing"
     },
     {
       "@id": "rt:userGeneratedContent",
       "@type": "rdf:Property",
       "rdfs:label": "userGeneratedContent",
-      "schema:domainIncludes": "rt:RouteGuide",
+      "schema:domainIncludes": [
+        "rt:RouteGuide",
+        "rt:RoutePoint"
+      ],
       "schema:rangeIncludes": "schema:CreativeWork",
-      "rdfs:comment": "Links to user-generated content, such as e.g. images or descriptions of the Route, video or path-recordings of their traversal of the Route, etc. If this field is populated, it is recommended that the data-publisher have some means of filtering and otherwise curating user-generated content prior to publication."
+      "rdfs:comment": "Users are often prolific in creating a wide range of supplemental material – e.g images, descriptions, GPX track recordings – for Routes, and such contributions can often considerably enrich RouteGuide data. The sheer – and open-ended – variety of possible contributions means that they are modelled using schema:CreativeWork."
+    },
+    {
+      "@id": "rt:userSafetyFeedback",
+      "@type": "rdf:Property",
+      "rdfs:label": "userSafetyFeedback",
+      "schema:domainIncludes": "rt:RouteRiskAdvisory",
+      "schema:rangeIncludes": "schema:Review"
     },
     {
       "@id": "rt:verificationRecord",
@@ -205,6 +567,24 @@
       "schema:domainIncludes": "rt:RouteGuide",
       "schema:rangeIncludes": "rt:VerificationRecord",
       "rdfs:comment": "See below, Describing Route Verification."
+    },
+    {
+      "@id": "rt:VerificationRecord",
+      "@type": "rdfs:Class",
+      "rdfs:label": "VerificationRecord",
+      "rdfs:subClassOf": "schema:Thing",
+      "rdfs:comment": "Because the condition and maintenance status of Routes can change over time, it is important where possible to provide information about the currency of Route information."
+    },
+    {
+      "@id": "rt:verifiedBy",
+      "@type": "rdf:Property",
+      "rdfs:label": "verifiedBy",
+      "schema:domainIncludes": "rt:VerificationRecord",
+      "schema:rangeIncludes": [
+        "schema:Person",
+        "schema:Organization"
+      ],
+      "rdfs:comment": "Person or organisation who has confirmed accuracy of Route information"
     }
   ]
 }

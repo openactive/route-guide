@@ -100,7 +100,8 @@ function parseTableRows(lines, startIndex) {
 function findFirstTableHeader(lines, fromIndex) {
   for (let i = fromIndex; i < lines.length; i++) {
     const t = lines[i].trim();
-    if (/^\|\s*Property\s*\|\s*Status\s*\|\s*Type\s*\|\s*Notes\s*\|\s*$/.test(t)) return i;
+    // The Notes column is optional (e.g. the RouteLegalAdvisory table has none).
+    if (/^\|\s*Property\s*\|\s*Status\s*\|\s*Type\s*\|(\s*Notes\s*\|)?\s*$/.test(t)) return i;
   }
   return -1;
 }
@@ -112,7 +113,9 @@ function isHeading(line) {
 function extractDescribingSections(lines) {
   const sections = [];
 
-  const headingRe = /^(#{2,3})\s+Describing\s+.*\(\s*`?rt:([A-Za-z0-9_]+)`?\s*\)\s*$/;
+  // Any ## or ### heading that ends by naming an rt: term, e.g.
+  // "Describing Route Points (`rt:RoutePoint`)" or "Grouping Route Segments (`rt:RouteSegmentGroup`)".
+  const headingRe = /^(#{2,3})\s+.*\(\s*`?rt:([A-Za-z0-9_]+)`?\s*\)\s*$/;
 
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i].trimEnd();
@@ -135,8 +138,9 @@ function extractDescribingSections(lines) {
       }
     }
 
+    // Do not skip to `end`: "Describing" sections are nested (the ### class
+    // sections sit inside "## Describing Route Guides"), and each needs its own entry.
     sections.push({ term, level, start, end, lines: lines.slice(start + 1, end) });
-    i = end - 1;
   }
 
   return sections;
@@ -190,8 +194,9 @@ async function main() {
         "rdfs:label": term,
       };
 
-      const subClassOf = parseSubClassOf(joinedSection);
-      if (subClassOf) node["rdfs:subClassOf"] = subClassOf;
+      // The spec's Data Model Overview says every rt: class is a subclass of
+      // schema:Thing unless its section names a more specific superclass.
+      node["rdfs:subClassOf"] = parseSubClassOf(joinedSection) ?? "schema:Thing";
 
       if (intro) node["rdfs:comment"] = intro;
 
@@ -249,6 +254,23 @@ async function main() {
 
       if (intro) propertyNode["rdfs:comment"] = intro;
 
+      // e.g. "`rt:routeGuide`, a property of [`schema:Event`](...)"
+      const domainMatch = /property of\s+\[?\s*`?([A-Za-z][A-Za-z0-9_-]*:[A-Za-z0-9_]+)`?/i.exec(joinedSection);
+      if (domainMatch) propertyNode["schema:domainIncludes"] = normalizeQname(domainMatch[1]);
+
+      // A property section may have its own table with a row for the property itself.
+      const ownTableIndex = findFirstTableHeader(section.lines, 0);
+      if (ownTableIndex >= 0) {
+        const { rows } = parseTableRows(section.lines, ownTableIndex);
+        const ownRow = rows.find((r) => new RegExp(`rt:${term}\\b`).test(r.property));
+        if (ownRow) {
+          const ranges = parseRangeIncludes(ownRow.type);
+          if (ranges.length) propertyNode["schema:rangeIncludes"] = ranges.length === 1 ? ranges[0] : ranges;
+          const notes = stripMarkdown(ownRow.notes);
+          if (notes) propertyNode["rdfs:comment"] = notes;
+        }
+      }
+
       const modelled = parseModelledUsingRange(joinedSection);
       if (modelled) {
         const existing = propertyNode["schema:rangeIncludes"];
@@ -268,12 +290,17 @@ async function main() {
 
   const jsonld = {
     "@context": {
-      rt: "https://openactive.io/route-guide/ns#",
+      rt: "https://openactive.io/route-guide/ns/",
       rdf: "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
       rdfs: "http://www.w3.org/2000/01/rdf-schema#",
       schema: "https://schema.org/",
       skos: "http://www.w3.org/2004/02/skos/core#",
       xsd: "http://www.w3.org/2001/XMLSchema#",
+      // Treat class and property references as IRIs, not literals.
+      // Values stay compact strings, as ns-build reads them.
+      "rdfs:subClassOf": { "@type": "@id" },
+      "schema:domainIncludes": { "@type": "@id" },
+      "schema:rangeIncludes": { "@type": "@id" },
     },
     "@graph": graph,
   };

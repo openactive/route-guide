@@ -1,6 +1,6 @@
 # Route Guide Namespace
 
-`ns/rt.jsonld` is the authoritative JSON-LD vocabulary file for the Route Guide namespace (`rt:` = `https://openactive.io/route-guide/ns#`).
+`ns/rt.jsonld` is the authoritative JSON-LD vocabulary file for the Route Guide namespace (`rt:` = `https://openactive.io/route-guide/ns/`, so a term IRI such as `rt:RouteGuide` expands to `https://openactive.io/route-guide/ns/RouteGuide`).
 
 ## Regenerating `ns/rt.jsonld`
 
@@ -30,3 +30,10 @@ Outputs:
 ## Publishing
 
 `deploy.sh` runs `npm run ns:build` during the GitHub Pages build, so `out/ns/**` is included in what gets pushed to `gh-pages`.
+
+This follows the core OpenActive vocabulary, which publishes human-readable pages at `https://openactive.io/ns/` and the JSON-LD at `https://openactive.io/ns/oa.jsonld`:
+
+- `https://openactive.io/route-guide/ns/`: human-readable Route Guide vocabulary, one page per term (e.g. `https://openactive.io/route-guide/ns/endPoint/`)
+- `https://openactive.io/route-guide/ns/rt.jsonld`: the vocabulary in JSON-LD, for production use
+
+The spec (`EditorsDraft/edit.html`) links each `rt:` term to its page under `https://openactive.io/route-guide/ns/`.
