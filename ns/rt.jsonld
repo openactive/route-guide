@@ -161,6 +161,7 @@
       "@id": "rt:IndicativeDuration",
       "@type": "rdfs:Class",
       "rdfs:label": "IndicativeDuration",
+      "rdfs:subClassOf": "schema:Thing",
       "rdfs:comment": "Being able to complete a Route within a given period is important to many users, particularly those who engage infrequently in outdoor activities because they feel pressed for time. While there is considerable variance in individual activity speed, a rough indication of how much time to allow is valued information for many users."
     },
     {
@@ -255,6 +256,7 @@
       "@id": "rt:MapReference",
       "@type": "rdfs:Class",
       "rdfs:label": "MapReference",
+      "rdfs:subClassOf": "schema:Thing",
       "rdfs:comment": "An rt:MapReference is simply a geographic reference specified in terms of some widely-used map or series of maps. In the UK, for instance, the Ordnance Survey Explorer and Landranger maps are frequently used to indicate the boundaries within which a geographic entity falls."
     },
     {
@@ -331,6 +333,7 @@
       "@id": "rt:RouteAccessRestriction",
       "@type": "rdfs:Class",
       "rdfs:label": "RouteAccessRestriction",
+      "rdfs:subClassOf": "schema:Thing",
       "rdfs:comment": "Route Access Restrictions convey information regarding restrictions on use of or access to the Route that arise from reasons other than legal status, e.g., social convention, wildlife protection, or seasonal factors."
     },
     {
@@ -368,6 +371,7 @@
       "@id": "rt:RouteDesignation",
       "@type": "rdfs:Class",
       "rdfs:label": "RouteDesignation",
+      "rdfs:subClassOf": "schema:Thing",
       "rdfs:comment": "An rt:RouteDesignation is a formal, legal declaration of the status of a given Route or Route Segment. As such, any given jurisdiction will define only a finite (usually quite small) number of possible Designations."
     },
     {
@@ -390,12 +394,14 @@
       "@id": "rt:RouteDifficulty",
       "@type": "rdfs:Class",
       "rdfs:label": "RouteDifficulty",
+      "rdfs:subClassOf": "schema:Thing",
       "rdfs:comment": "The rt:RouteDifficulty model describes the effort and level of fitness required to successfully complete a Route. Such assessments necessarily contain a strong subjective component, and data publishers are therefore encouraged to use the schema:description field to ground their assessment in more concrete terms such as rt:distance, rt:gradient, or rt:indicativeDuration, and/or to provide a difficultyDefinitionURL further explaining the rationale behind their assessment of difficulty. In addition, values provided in oa:category (such as e.g. 'pushchair-friendly') may provide valuable additional context."
     },
     {
       "@id": "rt:RouteGradient",
       "@type": "rdfs:Class",
       "rdfs:label": "RouteGradient",
+      "rdfs:subClassOf": "schema:Thing",
       "rdfs:comment": "An rt:RouteGradient captures the steepness of climb and descent along a Route. Data providers should bear in mind that many descriptors of gradient are mathematical and/or unstandardised in nature (e.g., when specified in terms of percentages), and may convey little to novice users. The provision of a gradient description is therefore RECOMMENDED."
     },
     {
@@ -420,6 +426,7 @@
       "@id": "rt:RouteLegalAdvisory",
       "@type": "rdfs:Class",
       "rdfs:label": "RouteLegalAdvisory",
+      "rdfs:subClassOf": "schema:Thing",
       "rdfs:comment": "Users of Routes, particularly in rural areas, need to be apprised of their legal status - that is to say, whether and under what conditions they are legally allowed to avail themselves of all sections of the Route. In most cases this can be done concisely by indicating the rt:routeDesignation. Further nuances or exceptional cases should be dealt with in more detail using the description and legalInformationURL fields."
     },
     {
@@ -433,12 +440,14 @@
       "@id": "rt:RouteRiskAdvisory",
       "@type": "rdfs:Class",
       "rdfs:label": "RouteRiskAdvisory",
+      "rdfs:subClassOf": "schema:Thing",
       "rdfs:comment": "The purpose of the rt:RouteRiskAdvisory model is to describe risks in sufficient detail that users are able to weigh these and feel they are making an adequately-informed choice when deciding to avail themselves of a Route."
     },
     {
       "@id": "rt:RouteSegmentGroup",
       "@type": "rdfs:Class",
       "rdfs:label": "RouteSegmentGroup",
+      "rdfs:subClassOf": "schema:Thing",
       "rdfs:comment": "In the case of exceptionally lengthy routes (see e.g. ExploreKent's Elham Valley Way walk), individual Route Segment Guides may be grouped together into larger wholes to indicate, e.g., which Segments should ideally be covered in a single day, link together significant sites along the route, etc. In such cases, these larger groupings should be indicated using rt:RouteSegmentGroup objects."
     },
     {
@@ -530,7 +539,8 @@
     {
       "@id": "rt:TransportNote",
       "@type": "rdfs:Class",
-      "rdfs:label": "TransportNote"
+      "rdfs:label": "TransportNote",
+      "rdfs:subClassOf": "schema:Thing"
     },
     {
       "@id": "rt:userGeneratedContent",
@@ -562,6 +572,7 @@
       "@id": "rt:VerificationRecord",
       "@type": "rdfs:Class",
       "rdfs:label": "VerificationRecord",
+      "rdfs:subClassOf": "schema:Thing",
       "rdfs:comment": "Because the condition and maintenance status of Routes can change over time, it is important where possible to provide information about the currency of Route information."
     },
     {

@@ -194,8 +194,9 @@ async function main() {
         "rdfs:label": term,
       };
 
-      const subClassOf = parseSubClassOf(joinedSection);
-      if (subClassOf) node["rdfs:subClassOf"] = subClassOf;
+      // The spec's Data Model Overview says every rt: class is a subclass of
+      // schema:Thing unless its section names a more specific superclass.
+      node["rdfs:subClassOf"] = parseSubClassOf(joinedSection) ?? "schema:Thing";
 
       if (intro) node["rdfs:comment"] = intro;
 

@@ -317,20 +317,41 @@ Generally, the most convenient form for publishing `RouteGuide` data will be as 
 
 For further information, see the [Realtime Paged Data Exchange 1.0](https://www.w3.org/2017/08/realtime-paged-data-exchange/) specification.
 
-Note three specific implications of publishing RouteGuide data as an RPDE feed:
+Note two specific implications of publishing RouteGuide data as an RPDE feed:
 
 1. The `kind` attribute of the RPDE wrapper **must** be `RouteGuide`.
-1. The [`schema:dateModified`](https://schema.org/dateModified) property of the `RouteGuide` **must** be populated, giving the last point at which route information was added or edited.
 1. The `modified` attribute of the RPDE wrapper follows the RPDE specification: its value **must** change whenever the item is updated or deleted. It is a feed-ordering value, and need not be derived from `schema:dateModified`.
+
+<pre class="example" title="A Route Guide as an item in an RPDE feed"><code>
+  {
+    "state": "updated",
+    "kind": "RouteGuide",
+    "id": "12345",
+    "modified": 1797933600,
+    "data": {
+      "@context": [
+        "https://openactive.io/",
+        "https://openactive.io/route-guide/ns/rt.jsonld"
+      ],
+      "@type": "rt:RouteGuide",
+      "@id": "https://routes.openactive.io/id/12345",
+      "name": "Avebury Archaeology Walk",
+      "dateModified": "2026-12-22T10:00:00Z"
+    }
+  }
+</code>
+</pre>
+
+`kind`, `id`, `modified` and `state` belong to the RPDE wrapper. Where [`schema:dateModified`](https://schema.org/dateModified) is given, it belongs to the `RouteGuide` in `data`, not to the wrapper; it is RECOMMENDED, as for any `RouteGuide` (see [Describing Route Guides](#describing-route-guides-rt-routeguide)).
 
 ### The Activity List
 
 The [OpenActive Activity List](https://www.openactive.io/activity-list/) is a curated list of canonical identifiers for use across the physical activity sector. It is RECOMMENDED that data-publishers align their activity descriptions with this where appropriate. It is anticipated that the activities most relevant to `RouteGuide`s will typically be:
 
-* [Walking](https://activity-list-editor.openactive.io/en/concepts/_95092977-5a20-4d6e-b312-8fddabe71544.html)
-* [Running](https://activity-list-editor.openactive.io/en/concepts/_72ddb2dc-7d75-424e-880a-d90eabe91381.html)
-* [Cycling](https://activity-list-editor.openactive.io/en/concepts/_4a19873e-118e-43f4-b86e-05acba8fb1de.html)
-* [Equestrian](https://activity-list-editor.openactive.io/en/concepts/_45a372d9-baca-4f6c-859f-04de3efae742.html)
+* [Walking](https://openactive.io/activity-list#95092977-5a20-4d6e-b312-8fddabe71544)
+* [Running](https://openactive.io/activity-list#72ddb2dc-7d75-424e-880a-d90eabe91381)
+* [Cycling](https://openactive.io/activity-list#4a19873e-118e-43f4-b86e-05acba8fb1de)
+* [Equestrian](https://openactive.io/activity-list#45a372d9-baca-4f6c-859f-04de3efae742)
 
 Various sub-classes of these top-level concepts may also be appropriate.
 
@@ -352,9 +373,9 @@ Modelling booking can be complex. Readers with this use-case in mind are advised
 
 This specification is divided into three main sections:
 
-1. **Introduction** - provides a broad definition of Route Guide data and goals for this specification
-2. **Data Model** - a data model that maps the key concepts to some standard vocabularies
-3. **Worked Example** - in order to ground the specification and illustrate its application, an extensive worked example (The Wildlife Walk at Attingham Park) is provided.
+1. **[Introduction](#introduction)** - provides a broad definition of Route Guide data and goals for this specification
+2. **[Data Model](#data-model)** - a data model that maps the key concepts to some standard vocabularies
+3. **[Worked Example](#worked-example-the-wildlife-walk-at-attingham-park)** - in order to ground the specification and illustrate its application, an extensive worked example (The Wildlife Walk at Attingham Park) is provided.
 
   </section>
 
@@ -460,6 +481,8 @@ Route Guide terms are not part of the OpenActive context, so the examples also r
 </div>
 
 ## Data Model Overview
+
+Each class in the `rt:` namespace is a subclass of [`schema:Thing`](https://schema.org/Thing), unless its section names a more specific superclass.
 
 The following table provides a high-level summary of how the concepts introduced in the previous sections map to
 definitions in SKOS, Schema.org, the OpenActive Vocabulary ([[OpenActive-Vocabulary]]) and the Route Guide Vocabulary ([[Route-Guide-Vocabulary]]).
@@ -644,11 +667,11 @@ Note that `RouteGuide` is a subclass of [`schema:CreativeWork`](https://schema.o
 |[schema:url](https://schema.org/url)|OPTIONAL|[schema:url](https://schema.org/url)|A URL to a web page (or section of a page) describing the Route.|
 |[schema:author](https://schema.org/author)|OPTIONAL|Array of [schema:Person](https://schema.org/Person) or [schema:Organization](https://schema.org/Organization)|Individual(s) or group(s) responsible for creating the original Route Guide information|
 |[schema:datePublished](https://schema.org/datePublished)|RECOMMENDED|[schema:Date](https://schema.org/Date)|Date the Route Guide was originally published|
-|[schema:dateModified](https://schema.org/dateModified)|RECOMMENDED|[schema:Date](https://schema.org/Date) or [schema:DateTime](https://schema.org/DateTime)|Last point at which route information was added or edited. If this RouteGuide forms an item in an [RPDE feed](https://developer.openactive.io/publishing-data/data-feeds) this value is REQUIRED.|
+|[schema:dateModified](https://schema.org/dateModified)|RECOMMENDED|[schema:Date](https://schema.org/Date) or [schema:DateTime](https://schema.org/DateTime)|Last point at which route information was added or edited.|
 |[rt:verificationRecord](https://openactive.io/route-guide/ns/verificationRecord/)|RECOMMENDED|[`rt:VerificationRecord`](https://openactive.io/route-guide/ns/VerificationRecord/)|See below, [Describing Route Verification](#describing-route-verification-rt-verificationrecord).|
 |[schema:description](https://schema.org/description)|REQUIRED|[schema:Text](https://schema.org/Text)|A free text description of the Route.|
 |[schema:headline](https://schema.org/headline)|OPTIONAL|[schema:Text](https://schema.org/Text)|A short summary of the Route, for use as a tagline or preview.|
-|[oa:activity](https://openactive.io/activity)|REQUIRED|Array of [skos:Concept](https://www.w3.org/2009/08/skos-reference/skos.html#Concept)|Specifies one or more physical activities for which the Route is suitable. The activities should ideally be taken from an activity list. In the context of Route Guides, the activity specified will normally be one or more of https://openactive.io/activity-list#_4a19873e-118e-43f4-b86e-05acba8fb1de ("cycling"), https://openactive.io/activity-list#_95092977-5a20-4d6e-b312-8fddabe71544 ("walking") https://openactive.io/activity-list#_72ddb2dc-7d75-424e-880a-d90eabe91381 ("running"), https://openactive.io/activity-list#_45a372d9-baca-4f6c-859f-04de3efae742 ("Horse riding"), or a narrower term within these. For further guidance, see the Opportunity specification, [Describing Physical Activities](https://www.openactive.io/modelling-opportunity-data/EditorsDraft/#describing-physical-activities)|
+|[oa:activity](https://openactive.io/activity)|REQUIRED|Array of [skos:Concept](https://www.w3.org/2009/08/skos-reference/skos.html#Concept)|Specifies one or more physical activities for which the Route is suitable. The activities should ideally be taken from an activity list. In the context of Route Guides, the activity specified will normally be one or more of https://openactive.io/activity-list#4a19873e-118e-43f4-b86e-05acba8fb1de ("cycling"), https://openactive.io/activity-list#95092977-5a20-4d6e-b312-8fddabe71544 ("walking"), https://openactive.io/activity-list#72ddb2dc-7d75-424e-880a-d90eabe91381 ("running"), https://openactive.io/activity-list#45a372d9-baca-4f6c-859f-04de3efae742 ("equestrian"), or a narrower term within these. For further guidance, see the Opportunity specification, [Describing Physical Activities](https://www.openactive.io/modelling-opportunity-data/EditorsDraft/#describing-physical-activities)|
 |[rt:distance](https://openactive.io/route-guide/ns/distance/)|REQUIRED|[schema:QuantitativeValue](https://schema.org/QuantitativeValue)|Length of Route. MUST include both `value` and `unitCode`. `unitCode` is a UN/CEFACT Common Code, e.g. `KMT` for kilometres. See [Distance units](#distance-units).|
 |[rt:indicativeDuration](https://openactive.io/route-guide/ns/indicativeDuration/)|RECOMMENDED|Array of [rt:IndicativeDuration](https://openactive.io/route-guide/ns/IndicativeDuration/)|See [Describing Indicative Duration](#describing-indicative-durations-rt-indicativeduration)|
 |[rt:startPoint](https://openactive.io/route-guide/ns/startPoint/)|REQUIRED|[rt:RoutePoint](https://openactive.io/route-guide/ns/RoutePoint/)|On modelling values here, see below: [Describing Route Points](#describing-route-points-start-end-and-of-interest-rt-routepoint).|
@@ -1186,7 +1209,7 @@ As will be evident from what follows, the intention of the example is not to dem
    "activity": [
       {
          "@type": "Concept",
-         "@id": "https://openactive.io/activity-list#_95092977-5a20-4d6e-b312-8fddabe71544",
+         "@id": "https://openactive.io/activity-list#95092977-5a20-4d6e-b312-8fddabe71544",
          "prefLabel": "Walking",
          "inScheme": "https://openactive.io/activity-list"
       }
@@ -1204,7 +1227,7 @@ As will be evident from what follows, the intention of the example is not to dem
          "@type": "rt:IndicativeDuration",
          "activity": {
             "@type": "Concept",
-            "@id": "https://openactive.io/activity-list#_95092977-5a20-4d6e-b312-8fddabe71544",
+            "@id": "https://openactive.io/activity-list#95092977-5a20-4d6e-b312-8fddabe71544",
             "prefLabel": "Walking",
             "inScheme": "https://openactive.io/activity-list"
          },
