@@ -237,7 +237,7 @@ background-attachment: fixed !important;
 This specification introduces a data model to support the publication of data describing
 paths and trails for recreational use. In broad terms it models the kind of information found in a guidebook or trail guide regarding the navigation, use, and enjoyment of recreational routes.
 
-Within this and related documents, the paths, trails, and routes that form the subject of this information are referred to generically as Routes.
+While different audiences use different terms such as trail, path, bridleway or ride, within this and related documents, these are referred to generically as *Routes* and the descriptive information that this specification models is referred to as a *Route Guide*.
 
 The specification is intended to support the publication of such data as open data
 for anyone to access, use and share. It will also guide reusers of this data,
@@ -311,18 +311,33 @@ While `RouteGuide`s may (and in most cases will) be associated with and point to
 
 Many publishers of `RouteGuide`s will have only this kind of data, and there is no barrier to publishing `RouteGuide`s as standalone data objects in whatever format the publisher deems appropriate. However, for many use-cases data-publishers may find it useful to integrate their `RouteGuide` data with other OpenActive standards.
 
+### The Activity List
+
+The [OpenActive Activity List](https://www.openactive.io/activity-list/) is a curated list of canonical identifiers for use across the physical activity sector. It is RECOMMENDED that data-publishers align their activity descriptions with this where appropriate. It is anticipated that the activities most relevant to `RouteGuide`s will typically be:
+
+* [Walking](https://openactive.io/activity-list#95092977-5a20-4d6e-b312-8fddabe71544)
+* [Running](https://openactive.io/activity-list#72ddb2dc-7d75-424e-880a-d90eabe91381)
+* [Cycling](https://openactive.io/activity-list#4a19873e-118e-43f4-b86e-05acba8fb1de)
+* [Equestrian](https://openactive.io/activity-list#45a372d9-baca-4f6c-859f-04de3efae742)
+
+Various sub-classes of these top-level concepts may also be appropriate.
+
 ### Realtime Paged Data Exchange (RPDE)
 
 Generally, the most convenient form for publishing `RouteGuide` data will be as an RPDE feed. This is particularly true in cases where `RouteGuide` data is to be harvested alongside other OpenActive data and/or is frequently updated.
 
 For further information, see the [Realtime Paged Data Exchange 1.0](https://www.w3.org/2017/08/realtime-paged-data-exchange/) specification.
 
-Note two specific implications of publishing RouteGuide data as an RPDE feed:
+Note four specific implications of publishing RouteGuide data as an RPDE feed:
 
-1. The `kind` attribute of the RPDE wrapper **must** be `RouteGuide`.
-1. The `modified` attribute of the RPDE wrapper follows the RPDE specification: its value **must** change whenever the item is updated or deleted. It is a feed-ordering value, and need not be derived from `schema:dateModified`.
+1. The `state` property of the RPDE wrapper **must** be `updated` or `deleted`. A deleted `RouteGuide` remains in the feed with `state` set to `deleted` and no `data`, so that data consumers can remove it.
+1. The `kind` property of the RPDE wrapper **must** be `RouteGuide`.
+1. The `id` property of the RPDE wrapper **must** uniquely identify the `RouteGuide` within the feed: two items **must not** share the same `id`. RPDE does not prescribe a format, and the value need not be the same as the `@id` of the `RouteGuide`.
+1. The `modified` property of the RPDE wrapper follows the RPDE specification: its value **must** change whenever the item is updated or deleted. It is a feed-ordering value, and need not be derived from `schema:dateModified`.
 
-<pre class="example" title="A Route Guide as an item in an RPDE feed"><code>
+The following example shows a `RouteGuide` with walking as its activity, published as an item in an RPDE feed.
+
+<pre class="example" title="A walking Route Guide as an item in an RPDE feed"><code>
   {
     "state": "updated",
     "kind": "RouteGuide",
@@ -336,24 +351,21 @@ Note two specific implications of publishing RouteGuide data as an RPDE feed:
       "@type": "rt:RouteGuide",
       "@id": "https://routes.openactive.io/id/12345",
       "name": "Avebury Archaeology Walk",
+      "activity": [
+        {
+          "@type": "Concept",
+          "@id": "https://openactive.io/activity-list#95092977-5a20-4d6e-b312-8fddabe71544",
+          "prefLabel": "Walking",
+          "inScheme": "https://openactive.io/activity-list"
+        }
+      ],
       "dateModified": "2026-12-22T10:00:00Z"
     }
   }
 </code>
 </pre>
 
-`kind`, `id`, `modified` and `state` belong to the RPDE wrapper. Where [`schema:dateModified`](https://schema.org/dateModified) is given, it belongs to the `RouteGuide` in `data`, not to the wrapper; it is RECOMMENDED, as for any `RouteGuide` (see [Describing Route Guides](#describing-route-guides-rt-routeguide)).
-
-### The Activity List
-
-The [OpenActive Activity List](https://www.openactive.io/activity-list/) is a curated list of canonical identifiers for use across the physical activity sector. It is RECOMMENDED that data-publishers align their activity descriptions with this where appropriate. It is anticipated that the activities most relevant to `RouteGuide`s will typically be:
-
-* [Walking](https://openactive.io/activity-list#95092977-5a20-4d6e-b312-8fddabe71544)
-* [Running](https://openactive.io/activity-list#72ddb2dc-7d75-424e-880a-d90eabe91381)
-* [Cycling](https://openactive.io/activity-list#4a19873e-118e-43f4-b86e-05acba8fb1de)
-* [Equestrian](https://openactive.io/activity-list#45a372d9-baca-4f6c-859f-04de3efae742)
-
-Various sub-classes of these top-level concepts may also be appropriate.
+`kind`, `id`, `modified` and `state` belong to the RPDE wrapper. Where [`schema:dateModified`](https://schema.org/dateModified) is given, it belongs to a `RouteGuide` in `data`, not to the wrapper.
 
 ### Modelling Opportunity Data (`rt:routeGuide`)
 
@@ -657,7 +669,7 @@ The purpose of the __Route Guide__ model is to describe a __Route__: that is to 
 
 Route Guides are often generated over an extended period of curation: that is to say, initially sparse information about a Route is  augmented over time, until a full description of the Route emerges. While the Route Guide model is rich, then, the number of REQUIRED fields is relatively small, in keeping with this curation workflow.
 
-Note that `RouteGuide` is a subclass of [`schema:CreativeWork`](https://schema.org/CreativeWork). While any of the properties defined for `CreativeWork` are therefore available for use, the subset listed below, when complemented by the additional OpenActive (`oa:`)- or Routes (`rt:`)-defined properties provided, are proposed as those most applicable to `RouteGuide` modelling.
+Note that `RouteGuide` is a subclass of [`schema:CreativeWork`](https://schema.org/CreativeWork). While any of the properties defined for `CreativeWork` are therefore available for use, the subset listed below, when complemented by the additional OpenActive (`oa:`)- or Route Guide (`rt:`)-defined properties provided, are proposed as those most applicable to `RouteGuide` modelling.
 
 |Property|Status|Type|Notes|
 |--- |--- |--- |--- |
@@ -695,7 +707,7 @@ Note that `RouteGuide` is a subclass of [`schema:CreativeWork`](https://schema.o
 |[rt:suggestedEquipment](https://openactive.io/route-guide/ns/suggestedEquipment/)|OPTIONAL|Array of [schema:Text](https://schema.org/Text)|Items users of the Route are advised to bring. For Routes intended for novice use, advice on footwear, bicycle frame, etc. may not be out of place here.|
 |[schema:image](https://schema.org/image)|OPTIONAL|Array of [schema:ImageObject](https://schema.org/ImageObject)|Images of the Route.|
 |[schema:review](https://schema.org/review)|OPTIONAL|Array of [schema:Review](https://schema.org/Review)|User-submitted ratings of the Route.|
-|[schema:contactPoint](https://schema.org/contactPoint)|RECOMMENDED|[schema:ContactPoint](https://schema.org/ContactPoint)|Contact details for those responsible for managing and maintaining the Route. While data-publishers may of course use any attributes of `schema:contactPoint` they judge useful, `ContactPoint.telephone`, `ContactPoint.email` and `ContactPoint.url` should be provided as a minimum.|
+|[schema:contactPoint](https://schema.org/contactPoint)|RECOMMENDED|[schema:ContactPoint](https://schema.org/ContactPoint)|Contact details for those responsible for managing and maintaining the Route. While data-publishers may of course use any properties of `schema:contactPoint` they judge useful, `ContactPoint.telephone`, `ContactPoint.email` and `ContactPoint.url` should be provided as a minimum.|
 |[rt:userGeneratedContent](https://openactive.io/route-guide/ns/userGeneratedContent/)|OPTIONAL|Array of [schema:CreativeWork](https://schema.org/CreativeWork)|Links to user-generated content, such as e.g. images or descriptions of the Route, video or path-recordings of their traversal of the Route, etc. If this field is populated, it is recommended that the data-publisher have some means of filtering and otherwise curating user-generated content prior to publication.|
 |[schema:isBasedOn](https://schema.org/isBasedOn)|RECOMMENDED|Array of [schema:CreativeWork](https://schema.org/CreativeWork)|Provides a means of linking back to the `RouteGuide`s originating site and providing context. See [Describing `RouteGuide` Provenance](#describing-routeguide-provenance-schema-isbasedon), below.|
 |[rt:isJoinableThroughoutLength](https://openactive.io/route-guide/ns/isJoinableThroughoutLength/)|OPTIONAL|[schema:Boolean](https://schema.org/Boolean)|Indicates whether or not it is possible to join the Route at every point along its length - for instance, as in most urban streets and roads. In cases where joining the Route is only possible at selected points (as for instance in many rural Routes with restricted public thoroughfares), these should be modelled using `RoutePoint`s. Defaults to `false`.|
@@ -815,7 +827,7 @@ Such points, for the purpose of describing Routes, are a specialisation and exte
 |[schema:name](https://schema.org/name)|OPTIONAL|[schema:Text](https://schema.org/Text)||
 |[schema:geo](https://schema.org/geo)|OPTIONAL|[schema:GeoCoordinates](https://schema.org/GeoCoordinates)|The geographic co-ordinates, specified as a latitude and longitude of a Place|
 |[rt:isAccessPoint](https://openactive.io/route-guide/ns/isAccessPoint/)|OPTIONAL|[schema:Boolean](https://schema.org/Boolean)|Whether or not it is possible to join the Route as a whole at this point.|
-|[rt:isRecommendedAccessPoint](https://openactive.io/route-guide/ns/isRecommendedAccessPoint/)|OPTIONAL|[schema:Boolean](https://schema.org/Boolean)|Whether or not it is recommended to join the Route as a whole at this point, because of e.g. particular amenities at this point, or because the `RouteGuide` has been specifically tailored to facilitate this particular experience of it. On `RouteGuide` `startPoint` and `endPoint` attributes this defaults to `true`; otherwise it defaults to `false`.|
+|[rt:isRecommendedAccessPoint](https://openactive.io/route-guide/ns/isRecommendedAccessPoint/)|OPTIONAL|[schema:Boolean](https://schema.org/Boolean)|Whether or not it is recommended to join the Route as a whole at this point, because of e.g. particular amenities at this point, or because the `RouteGuide` has been specifically tailored to facilitate this particular experience of it. On `RouteGuide` `startPoint` and `endPoint` properties this defaults to `true`; otherwise it defaults to `false`.|
 |[rt:mapReference](https://openactive.io/route-guide/ns/mapReference/)|OPTIONAL|Array of [rt:MapReference](https://openactive.io/route-guide/ns/MapReference/)||
 |[rt:transportNote](https://openactive.io/route-guide/ns/transportNote/)|OPTIONAL|Array of [rt:TransportNote](https://openactive.io/route-guide/ns/TransportNote/)|Information about how to reach the `RoutePoint`.|
 |[schema:headline](https://schema.org/headline)|OPTIONAL|[schema:Text](https://schema.org/Text)|A short summary description of the RoutePoint, for use as a tagline or preview.|
@@ -1033,13 +1045,13 @@ In practice, Routes are often broken down into a series of smaller units - so th
 
 Route Segment Guides, then, are identical to Route Guides, with the following exceptions:
 
-1. The availability of a `position` attribute, giving the presentation order of the Route Segments within the parent Route. `position` is RECOMMENDED, and REQUIRED in cases where `RouteSegmentGroup`s are provided. Where `position` is provided, its value MUST be an integer, and the values of the `position` attribute MUST run consecutively for the Route Segments comprising a Route.
+1. The availability of a `position` property, giving the presentation order of the Route Segments within the parent Route. `position` is RECOMMENDED, and REQUIRED in cases where `RouteSegmentGroup`s are provided. Where `position` is provided, its value MUST be an integer, and the values of the `position` property MUST run consecutively for the Route Segments comprising a Route.
 
-1. The availability of an OPTIONAL `alternativeSegmentTo` attribute, in cases where the end user has two alternative `Route Segment`s or series thereof (e.g., a short and steep `Segment` alongside a longer, more leisurely, alternative) to complete their journey.
+1. The availability of an OPTIONAL `alternativeSegmentTo` property, in cases where the end user has two alternative `Route Segment`s or series thereof (e.g., a short and steep `Segment` alongside a longer, more leisurely, alternative) to complete their journey.
 
-1. Segments MUST NOT themselves contain Segments. That is to say, the `segments` attribute MUST NOT be used on Route Segment Guides.
+1. Segments MUST NOT themselves contain Segments. That is to say, the `segments` property MUST NOT be used on Route Segment Guides.
 
-1. Because the parent Route Guide can be assumed to convey the necessary information to users, all attributes are OPTIONAL for Route Segment Guides, even those that are marked as REQUIRED for Route Guides.
+1. Because the parent Route Guide can be assumed to convey the necessary information to users, all properties are OPTIONAL for Route Segment Guides, even those that are marked as REQUIRED for Route Guides.
 
 In addition, the following structural constraints apply:
 
@@ -1055,7 +1067,7 @@ In addition, the following structural constraints apply:
 |[rt:alternativeSegmentTo](https://openactive.io/route-guide/ns/alternativeSegmentTo/)|OPTIONAL|Array of schema:URL|An array of `@id` values pointing to Route Segment Guides describing alternative Route Segments that may be taken in preference to the declaring `Segment`. Each alternative has its own `position` value; see the note on `position` below.|
 
 <div class="note">
-The `position` attribute gives client applications the order in which to present Route Segments. This need not match the physical order of Segments along the Route. Alternative Segments are numbered in the same sequence as all other Segments: each Route Segment Guide, including each alternative, has its own `position` value, and no two Route Segment Guides within a Route share a value. The relationship between alternatives is given by `alternativeSegmentTo`, not by `position`.
+The `position` property gives client applications the order in which to present Route Segments. This need not match the physical order of Segments along the Route. Alternative Segments are numbered in the same sequence as all other Segments: each Route Segment Guide, including each alternative, has its own `position` value, and no two Route Segment Guides within a Route share a value. The relationship between alternatives is given by `alternativeSegmentTo`, not by `position`.
 </div>
 
 <div class="advisement">
@@ -1135,7 +1147,7 @@ In the case of exceptionally lengthy routes (see e.g. ExploreKent's [Elham Valle
 
 Many Routes are designed around locations of particular historical, scientific, or cultural interest - or may even link a number of such locations together (as in the case, e.g., of the Canterbury pilgrimage). In such cases, deeper and contextual information in the form of short notes or essays can be central to the visitor experience.
 
-In the context of RouteGuides, such pieces are modelled as [schema:Articles](https://schema.org/Article). While any of the attributes of `schema:Article` are available for modelling purposes, the below are seen as a useful and simple minimum.
+In the context of RouteGuides, such pieces are modelled as [schema:Articles](https://schema.org/Article). While any of the properties of `schema:Article` are available for modelling purposes, the below are seen as a useful and simple minimum.
 
 |Property|Status|Type|Notes|
 |--- |--- |--- |--- |
@@ -1148,7 +1160,7 @@ In the context of RouteGuides, such pieces are modelled as [schema:Articles](htt
 
 User reviews are central to many applications, and are described using schema.org's `Review` model.
 
-Of the many attributes defined for use with `schema:Review`s, the following are anticipated to be the most useful:
+Of the many properties defined for use with `schema:Review`s, the following are anticipated to be the most useful:
 
 |Property|Status|Type|Notes|
 |--- |--- |--- |--- |
